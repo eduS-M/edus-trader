@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduS Trader — Daily Strategic Game Plan | 17 DIC 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #142d37;
+    --navy-dark: #0d1f26;
+    --teal: #279995;
+    --gold: #b38665;
+    --gold-light: #d4a982;
+    --bg: #f2f0eb;
+    --surface: #ffffff;
+    --surface2: #f8f6f0;
+    --border: #e0dbd0;
+    --text: #1a1814;
+    --text-muted: #7a7468;
+    --bull: #279995;
+    --bull-bg: #e6f5f4;
+    --bear: #c0392b;
+    --bear-bg: #fdf0ee;
+    --chop: #b38665;
+    --chop-bg: #f6efe8;
+    --shadow: 0 2px 20px rgba(13,31,38,0.10);
+    --radius: 10px;
+    --header-gradient: linear-gradient(135deg, #142d37 0%, #034649 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .header {
+    background: var(--header-gradient);
+    color: white;
+    padding: 24px 40px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 1;
+  }
+  .header-left .logo-img {
+    height: 68px;
+    width: auto;
+    display: block;
+  }
+  .header-left .brand {
+    display: flex;
+    flex-direction: column;
+  }
+  .header-left .brand-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: white;
+    line-height: 1;
+  }
+  .header-left .brand-name .gold {
+    color: var(--gold);
+  }
+  .header-left .brand-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+  .header-right {
+    text-align: right;
+    z-index: 1;
+  }
+  .header-right .date {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .header-right .time {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 2px;
+  }
+  .header-right .prices {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .price-chip {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(179,134,101,0.35);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: white;
+  }
+  .price-chip span { color: var(--gold-light); font-weight: 700; }
+  .price-chip .chg-pos { color: var(--teal); }
+  .price-chip .chg-neg { color: #e87373; }
+  .vix-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 4px;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+  }
+  .vix-bajo { background: rgba(39,153,149,0.25); color: #6bcfcb; }
+  .vix-media { background: rgba(179,134,101,0.25); color: var(--gold-light); }
+  .vix-alta { background: rgba(224,130,50,0.25); color: #f5a623; }
+  .vix-extrema { background: rgba(224,82,82,0.25); color: #f07070; }
+  .vix-super { background: rgba(180,40,40,0.35); color: #ff5050; }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    margin-top: 36px;
+    position: relative;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin-left: 4px;
+  }
+  .section-title .step {
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 1.5px;
+    border: 1px solid rgba(179,134,101,0.3);
+  }
+  .section-title h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--navy);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead tr { background: var(--navy); color: white; }
+  thead th {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    color: var(--gold-light);
+  }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface2); }
+  tbody td { padding: 10px 14px; font-size: 13px; vertical-align: top; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Space Mono', monospace;
+  }
+  .badge-high { background: var(--bear-bg); color: var(--bear); }
+  .badge-med  { background: var(--chop-bg); color: var(--chop); }
+  .badge-low  { background: var(--bull-bg); color: var(--bull); }
+  .sentiment-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .sentiment-bar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 5px;
+  }
+  .sentiment-bar.s-risk-on::before { background: var(--bull); }
+  .sentiment-bar.s-risk-off::before { background: var(--bear); }
+  .sentiment-bar.s-mixed::before { background: var(--gold); }
+  .sentiment-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .sentiment-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+  .sentiment-value.s-risk-on { color: var(--bull); }
+  .sentiment-value.s-risk-off { color: var(--bear); }
+  .sentiment-value.s-mixed { color: var(--gold); }
+  .sentiment-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    flex: 1;
+    border-left: 1px solid var(--border);
+    padding-left: 20px;
+  }
+  .sentiment-desc strong { color: var(--text); }
+  .zones-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .zone-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .zone-header {
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px;
+    letter-spacing: 2px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .zone-header .ticker { color: white; font-family: 'DM Sans', sans-serif; font-size: 13px; letter-spacing: 0; }
+  .zone-header .price-ref {
+    margin-left: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+  }
+  .zone-body { padding: 12px 16px; }
+  .zone-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .zone-row:last-child { border-bottom: none; }
+  .zone-row .label { color: var(--text-muted); font-size: 12px; }
+  .zone-row .value {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .value-res { color: var(--bear); }
+  .value-sup { color: var(--bull); }
+  .value-poc { color: var(--navy); }
+  .value-neutral { color: var(--text); }
+  .zone-type {
+    font-size: 9px;
+    font-family: 'Space Mono', monospace;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 4px;
+  }
+  .type-hvn { background: var(--bull-bg); color: var(--bull); }
+  .type-lvn { background: var(--bear-bg); color: var(--bear); }
+  .type-poc { background: #e8edf7; color: var(--navy); }
+  .zone-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-left: 3px solid var(--gold);
+    padding: 8px 12px;
+    line-height: 1.5;
+  }
+  .zone-note strong { color: var(--navy); }
+  .prob-bar-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .prob-bar-container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--bull), var(--gold), var(--bear));
+  }
+  .prob-bar-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .prob-bar {
+    height: 16px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+  }
+  .prob-segment-bull { background: var(--bull); }
+  .prob-segment-bear { background: var(--bear); }
+  .prob-segment-chop { background: var(--gold); }
+  .prob-labels {
+    display: flex;
+    margin-top: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+  }
+  .prob-lbl { display: flex; align-items: center; gap: 5px; margin-right: 18px; }
+  .prob-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .scenarios-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .scenario-card {
+    border-radius: var(--radius);
+    border: 1.5px solid;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .scenario-card.bull { border-color: var(--bull); }
+  .scenario-card.bear { border-color: var(--bear); }
+  .scenario-card.chop { border-color: var(--gold); }
+  .scenario-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .scenario-card.bull .scenario-header { background: var(--bull-bg); }
+  .scenario-card.bear .scenario-header { background: var(--bear-bg); }
+  .scenario-card.chop .scenario-header { background: var(--chop-bg); }
+  .scenario-icon { font-size: 20px; }
+  .scenario-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px;
+    letter-spacing: 1.5px;
+  }
+  .scenario-card.bull .scenario-label { color: var(--bull); }
+  .scenario-card.bear .scenario-label { color: var(--bear); }
+  .scenario-card.chop .scenario-label { color: var(--gold); }
+  .scenario-prob {
+    margin-left: auto;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+  }
+  .scenario-card.bull .scenario-prob { color: var(--bull); }
+  .scenario-card.bear .scenario-prob { color: var(--bear); }
+  .scenario-card.chop .scenario-prob { color: var(--gold); }
+  .scenario-body {
+    background: var(--surface);
+    padding: 14px 16px;
+  }
+  .scenario-body-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  .scenario-row { margin-bottom: 8px; }
+  .scenario-row .s-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .scenario-row .s-value {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .targets-grid {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .target-group-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .target-list { display: flex; gap: 4px; flex-wrap: wrap; }
+  .target-chip {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .bull .target-chip { background: var(--bull-bg); color: var(--bull); }
+  .bear .target-chip { background: var(--bear-bg); color: var(--bear); }
+  .chop .target-chip { background: var(--chop-bg); color: var(--gold); }
+  .scenario-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 8px 10px;
+    border-radius: 6px;
+    line-height: 1.5;
+    border-left: 3px solid var(--gold);
+  }
+  .scenario-note strong { color: var(--text); }
+  .mag7-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .mag7-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .mag7-chip .ticker {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .mag7-chip .price { font-size: 13px; font-weight: 600; margin-top: 4px; }
+  .mag7-chip .change {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    margin-top: 2px;
+    font-weight: 700;
+  }
+  .mag7-chip .bias-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    margin: 6px auto 0;
+  }
+  .pos { color: var(--bull); }
+  .neg { color: var(--bear); }
+  .neu { color: var(--gold); }
+  .dot-pos { background: var(--bull); }
+  .dot-neg { background: var(--bear); }
+  .dot-neu { background: var(--gold); }
+  .directional-summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .directional-summary .icon { font-size: 20px; flex-shrink: 0; }
+  .directional-summary strong { color: var(--navy); }
+  .setup-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .setup-header {
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    padding: 10px 18px;
+  }
+  .setup-body { padding: 16px 18px; }
+  .setup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .setup-item .s-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .setup-item .s-value {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .highlight-level {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .alert-strip {
+    border-radius: var(--radius);
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .alert-strip .icon { font-size: 20px; flex-shrink: 0; }
+  .alert-strip.alert-info { background: #eef3fb; border: 1px solid #7da8d8; }
+  .alert-strip.alert-success { background: var(--bull-bg); border: 1px solid var(--teal); }
+  .alert-strip.alert-danger { background: var(--bear-bg); border: 1px solid var(--bear); }
+  .alert-strip.alert-warning { background: var(--chop-bg); border: 1px solid var(--gold); }
+  .mover-row-pos td:nth-child(2) { color: var(--bull); font-weight: 700; }
+  .mover-row-neg td:nth-child(2) { color: var(--bear); font-weight: 700; }
+  .banner-divider {
+    width: 100%;
+    height: 80px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: -8px 0 24px;
+    position: relative;
+    box-shadow: var(--shadow);
+  }
+  .banner-divider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .banner-divider .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(20,45,55,0.85) 0%, rgba(3,70,73,0.6) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .banner-divider .overlay span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 8px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .footer {
+    background: var(--header-gradient);
+    color: rgba(255,255,255,0.4);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-align: center;
+    padding: 18px;
+    letter-spacing: 1px;
+    margin-top: 40px;
+    border-top: 3px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .footer strong { color: var(--gold-light); }
+  .footer .brand-ft {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--gold-light);
+  }
+  .footer .brand-ft .gold { color: var(--gold); }
+  @media (max-width: 768px) {
+    .zones-grid { grid-template-columns: 1fr; }
+    .scenarios-grid { grid-template-columns: 1fr; }
+    .mag7-grid { grid-template-columns: repeat(4, 1fr); }
+    .header { flex-direction: column; gap: 14px; align-items: flex-start; }
+    .header-right { text-align: left; width: 100%; }
+    .header-right .prices { justify-content: flex-start; }
+    .setup-grid { grid-template-columns: 1fr; }
+    .scenario-body-inner { grid-template-columns: 1fr; }
+    .targets-grid { grid-template-columns: 1fr 1fr; }
+  }
+  /* Estado del mercado — badge dinámico */
+  .estado-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+  .estado-premarket  { background: rgba(179,134,101,.3); color: var(--gold-light); }
+  .estado-abierto    { background: rgba(39,153,149,.3);  color: #6bcfcb; }
+  .estado-postmarket { background: rgba(88,160,200,.3);  color: #88c8f0; }
+  .estado-overnight  { background: rgba(120,120,160,.2); color: #aaaacc; }
+
+  /* ─── PASO 06: Recomendador Señales HUD V7 ─── */
+  .rec-panel {
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .rec-panel-quant { border-top: 3px solid var(--teal); }
+  .rec-panel-ia    { border-top: 3px solid var(--gold); }
+  .rec-panel-header {
+    background: var(--navy);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .rec-panel-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: var(--teal);
+    color: var(--navy-dark);
+  }
+  .rec-tag-ia { background: var(--gold); }
+  .rec-panel-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+  }
+  .rec-panel-meta {
+    margin-left: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,.45);
+  }
+  .rec-panel-body { background: var(--surface); padding: 16px 18px; }
+  .rec-filtros {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    letter-spacing: .5px;
+  }
+  .rec-table-wrap { overflow-x: auto; }
+  .rec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .rec-table thead tr { background: var(--navy-dark); }
+  .rec-table .rec-mkt-head {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    padding: 8px 12px;
+    border-right: 1px solid rgba(255,255,255,.1);
+    text-align: center;
+  }
+  .rec-table .rec-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,.5);
+    padding: 5px 10px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,.05);
+  }
+  .rec-seg-row { border-bottom: 2px solid var(--border); }
+  .rec-seg-col { width: 110px; min-width: 90px; }
+  .rec-seg-label {
+    background: var(--surface2);
+    padding: 10px 12px;
+    border-right: 1px solid var(--border);
+    vertical-align: middle;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .rec-seg-ico { font-size: 16px; display: block; margin-bottom: 2px; }
+  .rec-senal-cell {
+    padding: 10px 12px;
+    border-right: 1px solid var(--border);
+    vertical-align: middle;
+    text-align: center;
+    font-size: 12px;
+  }
+  .rec-stats-cell {
+    padding: 8px 10px;
+    border-right: 1px solid var(--border);
+    vertical-align: middle;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .rec-exp-cell {
+    padding: 8px 10px;
+    border-right: 1px solid var(--border);
+    vertical-align: middle;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .rec-cell-empty {
+    padding: 10px 12px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    border-right: 1px solid var(--border);
+  }
+  .rec-detail-row { background: var(--surface2); }
+  .rec-detail-seg { border-right: 1px solid var(--border); }
+  .rec-detail-cell {
+    padding: 6px 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-right: 1px solid var(--border);
+    line-height: 1.6;
+  }
+  .rec-nota-ia { background: rgba(179,134,101,.04); }
+  .det-rank { color: var(--text-muted); margin-right: 2px; }
+  .det-dir  { color: var(--teal); font-size: 10px; font-family: 'Space Mono', monospace; }
+  .dir-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 3px;
+    vertical-align: middle;
+  }
+  .dir-long  { background: var(--bull-bg);  color: var(--bull); }
+  .dir-short { background: var(--bear-bg);  color: var(--bear); }
+  .dir-ambos { background: var(--chop-bg);  color: var(--chop); }
+  .exp-pos { color: var(--bull); }
+  .exp-neg { color: var(--bear); }
+  .wr-ok   { color: var(--bull); font-weight: 700; }
+  .mc-riesgo { color: var(--bear); }
+  .rec-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+  .rec-legend-note { flex: 1; text-align: right; font-size: 10px; }
+  /* Panel B */
+  .rec-subtab-ia .rec-subtab-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .rec-narrativa {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    background: rgba(179,134,101,.04);
+    border-radius: 0 6px 6px 0;
+  }
+  .rec-b2-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .rec-hud-card {
+    background: var(--navy-dark);
+    border: 1px solid rgba(179,134,101,.35);
+    border-radius: 8px;
+    padding: 14px 16px;
+    height: fit-content;
+  }
+  .rec-hud-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(179,134,101,.25);
+    padding-bottom: 6px;
+  }
+  .rec-hud-grid { display: flex; flex-direction: column; gap: 6px; }
+  .rec-hud-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  .rec-hud-key { color: rgba(255,255,255,.5); font-family: 'Space Mono', monospace; font-size: 10px; }
+  .rec-hud-val { color: white; font-weight: 600; }
+  .hud-on  { color: #6bcfcb; }
+  .hud-off { color: #e87373; }
+  .rec-hud-razon {
+    margin-top: 8px;
+    font-size: 11px;
+    color: rgba(255,255,255,.4);
+    line-height: 1.5;
+    font-style: italic;
+  }
+  @media (max-width: 768px) {
+    .rec-b2-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <img class="logo-img" src="/assets/logo.png" alt="EduS Trader" onerror="this.style.display='none'">
+    <div class="brand">
+      <div class="brand-name">Edu<span class="gold">S</span> Trader</div>
+      <div class="brand-sub">Daily Strategic Game Plan &middot; Mesa de Dinero</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="date">JUEVES 17 DE DICIEMBRE 2026</div>
+    <div class="time">
+      7:27 PM ET
+      <span class="estado-badge estado-postmarket">🌆 POST-MARKET</span>
+      &middot; PREMERCADO ASIA
+    </div>
+    <div class="prices">
+      <div class="price-chip">ES <span>7,231.25</span> <span class="chg-pos">+2.25%</span></div>
+      <div class="price-chip">NQ <span>27,451.75</span> <span class="chg-pos">+2.50%</span></div>
+      <div class="price-chip">CL <span>80.53</span> <span class="chg-pos">+0.76%</span></div>
+      <div class="price-chip">GC <span>3,711.40</span> <span class="chg-pos">+0.44%</span></div>
+      <div class="price-chip">VIX <span>20.38</span> <span class="vix-badge vix-media">Media</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="banner-divider">
+  <img src="/banner.png" alt="" onerror="this.style.display='none'">
+  <div class="overlay"><span>17 DIC 2026 &middot; Game Plan</span></div>
+</div>
+
+<style>
+  .report-nav{position:sticky;top:0;z-index:50;display:flex;gap:8px;flex-wrap:wrap;
+    background:var(--navy);padding:10px 14px;border-radius:10px;margin:0 0 18px;box-shadow:var(--shadow)}
+  .report-nav a{color:var(--gold-light);text-decoration:none;font-weight:700;font-size:13px;
+    padding:6px 12px;border-radius:8px;letter-spacing:.3px;transition:background .15s}
+  .report-nav a:hover{background:rgba(255,255,255,.10);color:#fff}
+  .report-area{scroll-margin-top:72px;margin-bottom:8px}
+  .area-title{font-size:21px;font-weight:800;color:var(--navy);border-bottom:3px solid var(--gold);
+    padding-bottom:8px;margin:28px 0 16px}
+  .area-title span{font-weight:500;font-size:14px;color:var(--text-muted)}
+  html{scroll-behavior:smooth}
+</style>
+
+<div class="report-nav">
+  <a href="#marco">📊 Estructura del Mercado</a>
+  <a href="#plan">🎯 Plan y Recomendaciones</a>
+  <a href="#privado">🔒 Mesa (interno)</a>
+</div>
+
+<!-- ═══════════ ÁREA 1 · ESTRUCTURA DEL MERCADO ═══════════ -->
+<div id="marco" class="report-area">
+<div class="area-title">📊 Estructura del Mercado <span>— niveles y análisis técnico multi-temporal</span></div>
+
+<div class="section-title">
+  <span class="step">CONTEXTO</span>
+  <h2>Sentimiento Global &amp; Fundamentales</h2>
+</div>
+
+<div class="sentiment-bar s-risk-on">
+  <div>
+    <div class="sentiment-label">Global Sentiment</div>
+    <div class="sentiment-value s-risk-on">RISK-ON MODERADO TRAS RALLY TECNOLÓGICO Y CONSOLIDACIÓN POST-MARKET</div>
+  </div>
+  <div class="sentiment-desc">
+    A las 7:20 PM ET en horario POST-MARKET preparando la sesión ASIA (19:00-02:00 ET), el mercado asimila el potente rally del RTH impulsado por Nvidia (+10.96%) y el sector tecnológico (NQ +4.58%, ES +3.71%). Los futuros de NQ presentan una leve digestión post-cierre arrastrados por Micron (-1.07% AH), mientras el VIX retrocede con fuerza a 20.38 (-14.26%) situándose en régimen de volatilidad Media. La sesión nocturna estará marcada por la decisión de tipos del Banco de Japón (BOJ) a las 22:30 ET.
+  </div>
+</div>
+
+<div class="alert-strip alert-warning">
+    <div class="icon">🚨</div>
+    <div>
+      <strong>Decisión de Tipos del Banco de Japón (BOJ) a las 22:30 ET</strong>
+      El Banco de Japón publica su tasa de política monetaria (previsto aumento a <1.50% vs anterior <1.25%) y su comunicado en plena sesión Asia (en 3.2h). Se espera un repunte súbito de volatilidad e impacto directo en el yen, divisas y correlaciones con futuros estadounidenses y oro. Evitar entradas nuevas entre 22:15 y 22:45 ET.
+    </div>
+  </div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>HORA ET</th>
+        <th>DATO / EVENTO</th>
+        <th>IMPACTO</th>
+        <th>CONSENSO</th>
+        <th>RESULTADO</th>
+        <th>REACCIÓN DEL MERCADO</th>
+        <th>NOTA DE LIQUIDEZ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+          <td><strong>08:15 ET</strong></td>
+          <td style="color:var(--text)">Main Refinancing Rate</td>
+          <td><span class="badge badge-high">ALTO</span></td>
+          <td style="color:var(--text-muted);font-size:12px">2.90%</td>
+          <td style="color:#94a3b8;font-weight:700;font-size:12px">NEUTRAL</td>
+          <td style="color:var(--text-muted);font-size:12px">Sin dato verificado en el contexto. Reacción 60 min: ES -0.11%, NQ -0.13%, GC -0.42%, CL +0.25%.</td>
+          <td style="color:var(--text-muted);font-size:12px">Decisión de tipos del BCE ya descontada durante la sesión matinal europea.</td>
+        </tr>
+<tr>
+          <td><strong>08:30 ET</strong></td>
+          <td style="color:var(--text)">Philly Fed Manufacturing Index</td>
+          <td><span class="badge badge-med">MEDIO</span></td>
+          <td style="color:var(--text-muted);font-size:12px">12.3</td>
+          <td style="color:#16a34a;font-weight:700;font-size:12px">POSITIVO</td>
+          <td style="color:var(--text-muted);font-size:12px">Sin dato verificado en el contexto. Reacción 60 min: ES +0.20%, NQ +0.32%, GC -0.43%, CL +0.05%.</td>
+          <td style="color:var(--text-muted);font-size:12px">Aportó tracción alcista temprana a los índices en la apertura regular.</td>
+        </tr>
+<tr>
+          <td><strong>08:45 ET</strong></td>
+          <td style="color:var(--text)">ECB Press Conference</td>
+          <td><span class="badge badge-high">ALTO</span></td>
+          <td style="color:var(--text-muted);font-size:12px">sin consenso en el contexto</td>
+          <td style="color:#16a34a;font-weight:700;font-size:12px">POSITIVO</td>
+          <td style="color:var(--text-muted);font-size:12px">Sin dato verificado en el contexto. Fuerte impulso alcista 60 min: ES +0.73%, NQ +0.95%, GC -0.05%, CL +0.16%.</td>
+          <td style="color:var(--text-muted);font-size:12px">Catalizador clave que desató la aceleración del rally en la mañana.</td>
+        </tr>
+<tr>
+          <td><strong>22:30 ET</strong></td>
+          <td style="color:var(--text)">BOJ Policy Rate</td>
+          <td><span class="badge badge-high">ALTO</span></td>
+          <td style="color:var(--text-muted);font-size:12px"><1.50%</td>
+          <td style="color:#f59e0b;font-weight:700;font-size:12px">PENDIENTE</td>
+          <td style="color:var(--text-muted);font-size:12px">Pendiente de publicación (en 3.2h durante la sesión Asia).</td>
+          <td style="color:var(--text-muted);font-size:12px">Riesgo crítico de spread amplio y movimientos erráticos en la sesión Asia.</td>
+        </tr>
+<tr>
+          <td><strong>22:30 ET</strong></td>
+          <td style="color:var(--text)">Monetary Policy Statement</td>
+          <td><span class="badge badge-high">ALTO</span></td>
+          <td style="color:var(--text-muted);font-size:12px">sin consenso en el contexto</td>
+          <td style="color:#94a3b8;font-weight:700;font-size:12px">NEUTRAL</td>
+          <td style="color:var(--text-muted);font-size:12px">Evento YA PUBLICADO (sin ACTUAL verificado en el calendario); revisar la reacción real del precio.</td>
+          <td style="color:var(--text-muted);font-size:12px">El comunicado detallará el sesgo de normalización monetaria nipona.</td>
+        </tr>
+<tr>
+          <td><strong>01:30 ET</strong></td>
+          <td style="color:var(--text)">BOJ Press Conference</td>
+          <td><span class="badge badge-high">ALTO</span></td>
+          <td style="color:var(--text-muted);font-size:12px">sin consenso en el contexto</td>
+          <td style="color:#f59e0b;font-weight:700;font-size:12px">PENDIENTE</td>
+          <td style="color:var(--text-muted);font-size:12px">Pendiente de publicación (en 6.2h hacia el final de la ventana Asia).</td>
+          <td style="color:var(--text-muted);font-size:12px">Declaraciones del gobernador Ueda que pueden reavivar volatilidad en divisas.</td>
+        </tr>
+<tr>
+          <td><strong>02:00 ET</strong></td>
+          <td style="color:var(--text)">Retail Sales m/m</td>
+          <td><span class="badge badge-med">MEDIO</span></td>
+          <td style="color:var(--text-muted);font-size:12px">-0.3%</td>
+          <td style="color:#f59e0b;font-weight:700;font-size:12px">PENDIENTE</td>
+          <td style="color:var(--text-muted);font-size:12px">Pendiente de publicación (en 6.7h coincidiendo con el cierre de Asia).</td>
+          <td style="color:var(--text-muted);font-size:12px">Dato británico que marcará la transición hacia la apertura europea.</td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+
+<div style="margin:16px 0"><div style="font-weight:700;margin-bottom:8px">📰 Análisis fundamental de noticias</div><div style="font-size:12px;color:var(--text-muted);margin-bottom:10px">Lectura de las últimas noticias de empresas/mercado que pueden mover el día. Si un tema no tiene titular en el contexto, se indica expresamente.</div>
+        <div style="border:1px solid var(--border,#334155);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface2)">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <strong style="font-size:14px">Rally de semiconductores impulsado por Nvidia</strong>
+            <span style="font-size:11px;color:#dc2626;font-weight:700">IMPACTO ALTO</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin:4px 0 8px">
+            SECTOR · Nasdaq soars 4%, Dow and S&amp;P 500 jump as Nvidia leads tech rally · confianza ALTA
+          </div>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Hecho:</strong> Nvidia registró un repunte de +10.96% con un volumen relativo masivo de 7.6x, arrastrando a los índices de Wall Street (NQ +4.58%, ES +3.71%) a fuertes ganancias.</p>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Lectura fundamental:</strong> El apetito por infraestructura de IA reactiva las valoraciones de gran capitalización y sitúa al NQ a solo -0.69% de su máximo de 20 días.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
+            <div style="background:rgba(22,163,74,.10);border-left:3px solid #16a34a;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#16a34a">Escenario positivo</strong><br>Continuación de compras institucionales overnight consolidando soportes por encima del VWAP de la sesión.
+            </div>
+            <div style="background:rgba(220,38,38,.10);border-left:3px solid #dc2626;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#dc2626">Escenario negativo</strong><br>Agotamiento post-rally si el mercado percibe sobreextensión técnica tras el +4% del día.
+            </div>
+          </div>
+          <p style="margin:0 0 4px;font-size:12px"><strong>Señal para hoy:</strong> Buscar compras en retrocesos a zonas de valor; no perseguir precios extendidos.</p>
+          <div style="font-size:11px;color:var(--text-muted)">Activos: NQ, ES, NVDA · Fuente: Titulares últimas 6h (19:00 ET)</div>
+        </div>
+        <div style="border:1px solid var(--border,#334155);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface2)">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <strong style="font-size:14px">Corrección post-market por resultados de Micron</strong>
+            <span style="font-size:11px;color:#f59e0b;font-weight:700">IMPACTO MEDIO</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin:4px 0 8px">
+            EMPRESA · Nasdaq-100 futures slide, dragged lower by Micron’s post-earnings slump · confianza ALTA
+          </div>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Hecho:</strong> A las 19:00 ET, los futuros del Nasdaq-100 experimentaron un retroceso debido al desplome de Micron tras presentar resultados trimestrales.</p>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Lectura fundamental:</strong> Contraste selectivo en el sector chips: mientras la GPU y servidores de IA vuelan con Nvidia, la memoria de Micron refleja cautela en márgenes a corto plazo.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
+            <div style="background:rgba(22,163,74,.10);border-left:3px solid #16a34a;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#16a34a">Escenario positivo</strong><br>Absorción rápida de la caída durante el inicio de la sesión Asia sobre niveles de LVN intradía.
+            </div>
+            <div style="background:rgba(220,38,38,.10);border-left:3px solid #dc2626;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#dc2626">Escenario negativo</strong><br>Pérdida de los 27,400 puntos en NQ arrastrando a los futuros hacia el área de valor previa.
+            </div>
+          </div>
+          <p style="margin:0 0 4px;font-size:12px"><strong>Señal para hoy:</strong> Vigilar soporte en 27,442 (VWAP) y 27,418 (LVN) antes de plantear entradas en largo.</p>
+          <div style="font-size:11px;color:var(--text-muted)">Activos: NQ · Fuente: Titulares últimas 6h (19:00 ET)</div>
+        </div>
+        <div style="border:1px solid var(--border,#334155);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface2)">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <strong style="font-size:14px">Endurecimiento monetario global y choque Trump-Fed</strong>
+            <span style="font-size:11px;color:#f59e0b;font-weight:700">IMPACTO MEDIO</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin:4px 0 8px">
+            MACRO · Interest Rates in 2027: Fed and ECB Turn Hawkish as Bank of England Surprises Markets · confianza MEDIA
+          </div>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Hecho:</strong> Bancos centrales mantienen tono restrictivo mientras Trump manifiesta decepción con Warsh (Fed) y exige tipos más bajos.</p>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Lectura fundamental:</strong> La pugna política y el tono hawkish limitan el avance de los bonos y restringen el potencial de metales preciosos como el oro.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
+            <div style="background:rgba(22,163,74,.10);border-left:3px solid #16a34a;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#16a34a">Escenario positivo</strong><br>Mayor claridad de tasas que estabilice los rendimientos de la deuda soberana.
+            </div>
+            <div style="background:rgba(220,38,38,.10);border-left:3px solid #dc2626;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#dc2626">Escenario negativo</strong><br>Subida hawkish del BOJ esta noche que tensione los carry trades globales.
+            </div>
+          </div>
+          <p style="margin:0 0 4px;font-size:12px"><strong>Señal para hoy:</strong> Mantener sesgo bajista/defensivo en GC (oro) ante presión de tipos reales.</p>
+          <div style="font-size:11px;color:var(--text-muted)">Activos: GC, ES · Fuente: Coinpaper / Reuters (17:43 ET / 15:28 ET)</div>
+        </div>
+        <div style="border:1px solid var(--border,#334155);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface2)">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <strong style="font-size:14px">Oro rebota pero topa con barrera hawkish</strong>
+            <span style="font-size:11px;color:#f59e0b;font-weight:700">IMPACTO MEDIO</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin:4px 0 8px">
+            MACRO · Gold rebounds to near $3,700 on weaker US Dollar, hawkish Fed expectations cap gains · confianza ALTA
+          </div>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Hecho:</strong> El oro rebotó hacia 3,711.40 dólares apoyado por debilidad del dólar, pero las expectativas de política monetaria estricta de la Fed frenan su avance.</p>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Lectura fundamental:</strong> Estructura lateral de mediano plazo (+0.76% a 20d) con resistencia firme en 3,718-3,727.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
+            <div style="background:rgba(22,163,74,.10);border-left:3px solid #16a34a;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#16a34a">Escenario positivo</strong><br>Superación de 3,718 abriendo camino a retest de 3,727.
+            </div>
+            <div style="background:rgba(220,38,38,.10);border-left:3px solid #dc2626;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#dc2626">Escenario negativo</strong><br>Rechazo en 3,718 y caída por debajo de 3,707 buscando el open de 3,675.
+            </div>
+          </div>
+          <p style="margin:0 0 4px;font-size:12px"><strong>Señal para hoy:</strong> Buscar ventas o desvanecer subidas hacia la resistencia de 3,718.</p>
+          <div style="font-size:11px;color:var(--text-muted)">Activos: GC · Fuente: FXStreet (18:20 ET)</div>
+        </div></div>
+
+<div class="alert-strip alert-info">
+    <div class="icon">⚠️</div>
+    <div>
+      <strong>Consolidación Post-Market tras Resultados de Micron</strong>
+      A pesar de la euforia compradora de la sesión regular, los futuros del Nasdaq registran tomas de beneficios en after-hours debido a la caída de Micron tras sus resultados trimestrales. Operar con cautela respetando soportes de VWAP.
+    </div>
+  </div>
+
+<div class="card"><div style="margin-bottom:14px"><div style="font-weight:700;margin-bottom:6px">🏗️ Niveles y tendencia (EduS Pro)</div><div style="border:1px solid var(--border,#334155);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface2)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong style="font-size:14px">MES</strong><span style="font-size:11px;color:#16a34a;font-weight:700">⬤ ALCISTA · LR +0.147</span></div><div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">Última actualización 17-12 · hace 19.5h · sVWAP 7208.450083531626</div><div style="display:flex;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:120px"><div style="font-size:10px;color:var(--text-muted);letter-spacing:.5px;margin-bottom:4px">AYER</div><div style="font-size:12px"><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">Máx. ayer</span><span style="font-weight:700;font-family:monospace">7058.5</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">Mín. ayer</span><span style="font-weight:700;font-family:monospace">6948.5</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">Cierre ayer</span><span style="font-weight:700;font-family:monospace">7032.25</span></div></div></div><div style="flex:1;min-width:120px"><div style="font-size:10px;color:var(--text-muted);letter-spacing:.5px;margin-bottom:4px">PERFIL</div><div style="font-size:12px"><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">VAH</span><span style="font-weight:700;font-family:monospace">7268.5</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">POC</span><span style="font-weight:700;font-family:monospace">7242</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">VAL</span><span style="font-weight:700;font-family:monospace">7193.75</span></div></div></div><div style="flex:1;min-width:120px"><div style="font-size:10px;color:var(--text-muted);letter-spacing:.5px;margin-bottom:4px">APERTURA / ORB</div><div style="font-size:12px"><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">Apertura</span><span style="font-weight:700;font-family:monospace">7120</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">ORB alto</span><span style="font-weight:700;font-family:monospace">7142</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">ORB bajo</span><span style="font-weight:700;font-family:monospace">7120</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">ORB medio</span><span style="font-weight:700;font-family:monospace">7131</span></div></div></div><div style="flex:1;min-width:120px"><div style="font-size:10px;color:var(--text-muted);letter-spacing:.5px;margin-bottom:4px">GAPS</div><div style="font-size:12px"><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">Gap RTH</span><span style="font-weight:700;font-family:monospace">87.75 UP</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">Gap ON</span><span style="font-weight:700;font-family:monospace">-17.75 DOWN</span></div></div></div><div style="flex:1;min-width:120px"><div style="font-size:10px;color:var(--text-muted);letter-spacing:.5px;margin-bottom:4px">LVN</div><div style="font-size:12px"><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">LVN</span><span style="font-weight:700;font-family:monospace">7126.375 · 7133.0 · 7146.25 · 7152.8125 · 7166.50390625 · 7176.75 · 7182.5 · 7207.28125 · 7218.265625 · 7233.875 · 7255.0</span></div></div></div></div></div><div style="border:1px solid var(--border,#334155);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface2)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong style="font-size:14px">MNQ</strong><span style="font-size:11px;color:#16a34a;font-weight:700">⬤ ALCISTA · LR +0.539</span></div><div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">Última actualización 17-12 · hace 19.5h · sVWAP 27442.149421088667</div><div style="display:flex;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:120px"><div style="font-size:10px;color:var(--text-muted);letter-spacing:.5px;margin-bottom:4px">AYER</div><div style="font-size:12px"><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">Máx. ayer</span><span style="font-weight:700;font-family:monospace">26646.75</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">Mín. ayer</span><span style="font-weight:700;font-family:monospace">26062</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">Cierre ayer</span><span style="font-weight:700;font-family:monospace">26520.5</span></div></div></div><div style="flex:1;min-width:120px"><div style="font-size:10px;color:var(--text-muted);letter-spacing:.5px;margin-bottom:4px">PERFIL</div><div style="font-size:12px"><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">VAH</span><span style="font-weight:700;font-family:monospace">27702.25</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">POC</span><span style="font-weight:700;font-family:monospace">27607</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">VAL</span><span style="font-weight:700;font-family:monospace">27348.75</span></div></div></div><div style="flex:1;min-width:120px"><div style="font-size:10px;color:var(--text-muted);letter-spacing:.5px;margin-bottom:4px">APERTURA / ORB</div><div style="font-size:12px"><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">Apertura</span><span style="font-weight:700;font-family:monospace">27011.25</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">ORB alto</span><span style="font-weight:700;font-family:monospace">27105</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">ORB bajo</span><span style="font-weight:700;font-family:monospace">26985.5</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">ORB medio</span><span style="font-weight:700;font-family:monospace">27045.25</span></div></div></div><div style="flex:1;min-width:120px"><div style="font-size:10px;color:var(--text-muted);letter-spacing:.5px;margin-bottom:4px">GAPS</div><div style="font-size:12px"><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">Gap RTH</span><span style="font-weight:700;font-family:monospace">490.75 UP</span></div><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">Gap ON</span><span style="font-weight:700;font-family:monospace">-158 DOWN</span></div></div></div><div style="flex:1;min-width:120px"><div style="font-size:10px;color:var(--text-muted);letter-spacing:.5px;margin-bottom:4px">LVN</div><div style="font-size:12px"><div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--text-muted)">LVN</span><span style="font-weight:700;font-family:monospace">27003.251953125 · 27026.751953125 · 27033.0078125 · 27057.015625 · 27078.75 · 27094.75 · 27103.875 · 27118.75 · 27129.5 · 27139.5 · 27161.0 · 27186.78125 · 27197.75 · 27206.5625 · 27220.875 · 27231.25 · 27272.625 · 27285.375 · 27292.25 · 27306.25 · 27313.0 · 27326.75 · 27333.25 · 27346.0 · 27354.75 · 27374.0 · 27392.53125 · 27411.015625 · 27418.5625 · 27434.75 · 27453.5 · 27465.75 · 27488.75 · 27501.25 · 27512.875 · 27523.25 · 27537.75 · 27553.75 · 27561.25 · 27583.25 · 27594.25 · 27603.75 · 27610.75 · 27631.875 · 27668.765625 · 27675.28125</span></div></div></div></div></div></div><div style="margin-bottom:14px"><div style="font-weight:700;margin-bottom:6px">🌐 Panorama macro (~30 días)</div><table style="width:100%"><thead><tr><th>Mercado</th><th>Precio</th><th>5d</th><th>20d</th><th>Sesgo</th></tr></thead><tbody><tr><td><strong>ES</strong></td><td>7232.5</td><td>2.32%</td><td>0.49%</td><td style="color:#9ca3af;font-weight:700">lateral</td></tr><tr><td><strong>NQ</strong></td><td>27465.25</td><td>4.34%</td><td>3.25%</td><td style="color:#16a34a;font-weight:700">alcista</td></tr><tr><td><strong>CL</strong></td><td>80.39</td><td>4.13%</td><td>-3.39%</td><td style="color:#dc2626;font-weight:700">bajista</td></tr><tr><td><strong>GC</strong></td><td>3713.4</td><td>-0.81%</td><td>0.76%</td><td style="color:#9ca3af;font-weight:700">lateral</td></tr><tr><td><strong>VIX</strong></td><td>20.38</td><td>-12.34%</td><td>-43.22%</td><td style="color:#dc2626;font-weight:700">bajista</td></tr></tbody></table></div><div><div style="font-weight:700;margin-bottom:6px">🧠 Reglas aprendidas (de la operativa real, verdad base = mercado)</div><ul style='margin:4px 0 0 18px'><li>**PM · CL sesgo SHORT** → acertó 6/6 (100%). Mantener este sesgo en CL durante PM. Evidencia: 2026-11-09, 2026-11-18, 2026-11-27, 2026-12-07, 2026-12-11, 2026-12-15</li><li>**PM · NQ sesgo LONG** → acertó 5/6 (83%). Mantener este sesgo en NQ durante PM. Evidencia: 2026-11-05, 2026-11-06, 2026-11-11, 2026-11-27, 2026-12-11, 2026-12-16</li><li>**PM · GC sesgo SHORT** → acertó 15/19 (79%). Mantener este sesgo en GC durante PM. Evidencia: 2026-11-30, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-14, 2026-12-16</li><li>**PM · NQ sesgo SHORT** → acertó 14/18 (78%). Mantener este sesgo en NQ durante PM. Evidencia: 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-14, 2026-12-15</li><li>**PM · ES sesgo SHORT** → acertó 14/18 (78%). Mantener este sesgo en ES durante PM. Evidencia: 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-14, 2026-12-15</li><li>**PM · ES sesgo LONG** → acertó 5/7 (71%). Mantener este sesgo en ES durante PM. Evidencia: 2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-27, 2026-12-16</li></ul></div></div>
+
+<div class="section-title">
+  <span class="step">ESTRUCTURA</span>
+  <h2>Análisis Estructural — Niveles y Técnico</h2>
+</div>
+
+<div style="margin:0 0 16px"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><strong style="font-size:14px">📊 Estructura y áreas de ruptura</strong><span style="font-size:12px;color:var(--text-muted)">Sentimiento estructural: ALCISTA</span></div><div style="font-size:13px;margin-bottom:10px;line-height:1.5">La última sesión completa (2026-12-17) fue de fuerte expansión alcista generalizada: ES subió +3.71% con un rango de 25.0 pts y cierre en 7,231.25; NQ se disparó +4.58% con rango de 139.0 pts cerrando en 27,451.75; y el VIX colapsó un -14.26% hasta 20.38 puntos. Ambos índices consolidan actualmente dentro del rango de la sesión anterior (INSIDE), dejando un sentimiento estructural alcista pero con pausa por toma de beneficios post-market.</div><table style="width:100%;margin-bottom:14px"><thead><tr><th>Mercado</th><th>Tendencia</th><th>Área sup. a romper</th><th>Área inf. a romper</th><th>Retroceso</th><th>LVN entrada</th></tr></thead><tbody><tr><td><strong>ES</strong></td><td><span style="color:#16a34a;font-weight:700">ALCISTA</span></td><td style="font-size:12px">7,251.25 (High de sesión) y 7,268.50 (YVAH)</td><td style="font-size:12px">7,226.25 (Low de sesión) y 7,208.45 (Session VWAP)</td><td style="font-size:12px">Retroceso esperado al Session VWAP 7,208.45 o LR89 en torno a 7,218.27.</td><td style="font-size:12px">7,233.88, 7,218.27, 7,207.28, 7,255.00</td></tr><tr><td><strong>NQ</strong></td><td><span style="color:#16a34a;font-weight:700">ALCISTA</span></td><td style="font-size:12px">27,501.25 / 27,547.00 (High de sesión) y 27,607.00 (YPOC)</td><td style="font-size:12px">27,408.00 (Low de sesión) y 27,348.75 (YVAL)</td><td style="font-size:12px">Retroceso hacia VWAP de sesión 27,442.15 o LR89 en torno a 27,434.75.</td><td style="font-size:12px">27,453.50, 27,465.75, 27,434.75, 27,418.56, 27,392.53</td></tr><tr><td><strong>CL</strong></td><td><span style="color:#dc2626;font-weight:700">BAJISTA</span></td><td style="font-size:12px">80.65 (High de sesión)</td><td style="font-size:12px">80.34 (Low de sesión)</td><td style="font-size:12px">Retroceso hacia la zona de apertura 78.69.</td><td style="font-size:12px">Dato no disponible en contexto</td></tr><tr><td><strong>GC</strong></td><td><span style="color:#f59e0b;font-weight:700">LATERAL</span></td><td style="font-size:12px">3,718.00 (High de sesión) y 3,727.20 (High prior_session)</td><td style="font-size:12px">3,707.00 (Low de sesión) y 3,675.70 (Open de sesión)</td><td style="font-size:12px">Retroceso hacia el nivel medio 3,711.00.</td><td style="font-size:12px">Dato no disponible en contexto</td></tr></tbody></table><div style="font-weight:700;margin:4px 0 8px">🚀 Plan de ruptura por escenario</div><div style="border:1px solid var(--border,#334155);border-radius:10px;padding:10px 12px;margin-bottom:10px"><div style="font-weight:700;margin-bottom:6px">ES · Rupturas y retroceso</div><div style="font-size:11px;color:var(--text-muted);margin:2px 0 6px">Tendencia: Tendencia alcista según dirAVWAP LONG y pendiente LR +0.147, con VWAP de sesión en 7,208.45 y ATR de 2.00 pts. Serie de Higher Highs y Higher Lows intacta.</div><div style="border-left:3px solid #16a34a;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#16a34a">Alcista</strong> · trigger: Ruptura con volumen y aceptación sobre 7,233.88 y posterior quiebre de 7,251.25. · entrada: Comprar en retroceso a 7,235.00 ANTES de tocar el LVN 7,233.88 tras confirmación de apoyo. · stop: 7,225.00 (por debajo de YLOW 7,226.25). · target: T1: 7,251.25 / T2: 7,268.50 (YVAH). · invalidación: Pérdida con volumen de 7,226.00 con rechazo de la ruptura.</div><div style="border-left:3px solid #dc2626;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#dc2626">Bajista</strong> · trigger: Pérdida contundente de 7,226.25 perforando hacia la zona de VWAP 7,208.45. · entrada: Vender en retroceso hacia 7,224.50 antes de tocar el LVN 7,218.27. · stop: 7,234.00 (por encima del LVN 7,233.88). · target: T1: 7,208.45 / T2: 7,193.75 (YVAL). · invalidación: Recuperación inmediata por encima de 7,230.00.</div><div style="border-left:3px solid #f59e0b;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#f59e0b">Lateral</strong> · trigger: Compresión de volumen entre 7,226.25 y 7,235.00 sin catalizador hasta el BOJ. · entrada: Fade de extremos: comprar en 7,227.00 con stop ceñido o vender en 7,234.50. · stop: 7,224.50 para largos / 7,236.50 para cortos. · target: Retorno al POC intradía 7,231.25. · invalidación: Expansión de rango con vela de 15m cerrando fuera del rango.</div></div><div style="border:1px solid var(--border,#334155);border-radius:10px;padding:10px 12px;margin-bottom:10px"><div style="font-weight:700;margin-bottom:6px">NQ · Rupturas y retroceso</div><div style="font-size:11px;color:var(--text-muted);margin:2px 0 6px">Tendencia: Tendencia alcista dominante: dirAVWAP LONG y pendiente LR +0.539, Session VWAP en 27,442.15 y ATR 12.40 pts. Estructura de máximos ascendentes de horizonte 30d y 4d.</div><div style="border-left:3px solid #16a34a;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#16a34a">Alcista</strong> · trigger: Superación y consolidación sobre 27,465.75 que rompa la compresión post-market. · entrada: Comprar en retroceso a 27,470.00 ANTES de tocar el LVN 27,465.75 tras confirmar soporte. · stop: 27,430.00 (por debajo de Session VWAP 27,442.15 y LVN 27,434.75). · target: T1: 27,547.00 / T2: 27,607.00 (YPOC). · invalidación: Cierre de vela de 15m por debajo de 27,435.00.</div><div style="border-left:3px solid #dc2626;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#dc2626">Bajista</strong> · trigger: Quiebre confirmado de 27,408.00 (YLOW de sesión) arrastrado por debilidad en semis. · entrada: Vender en retest a 27,402.00 antes de tocar el LVN 27,392.53. · stop: 27,445.00 (por encima del Session VWAP). · target: T1: 27,348.75 (YVAL) / T2: 27,272.63. · invalidación: Reabsorción rápida sobre 27,430.00.</div><div style="border-left:3px solid #f59e0b;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#f59e0b">Lateral</strong> · trigger: Fase de rango estrecho entre 27,420.00 y 27,480.00 a la espera del catalizador del BOJ. · entrada: Fade: largos en 27,425.00 con stop ajustado / cortos en 27,475.00. · stop: 27,405.00 para largos / 27,495.00 para cortos. · target: 27,450.00 (mediana del rango y precio actual). · invalidación: Ruptura con volumen de cualquiera de los dos extremos.</div></div><div style="border:1px solid var(--border,#334155);border-radius:10px;padding:10px 12px;margin-bottom:10px"><div style="font-weight:700;margin-bottom:6px">CL · Rupturas y retroceso</div><div style="font-size:11px;color:var(--text-muted);margin:2px 0 6px">Tendencia: Panorama macro de 20 días bajista (-3.39%, -7.59% desde máx20). Rebote de 2 días que choca con resistencia de 80.65. Datos de niveles intradía no disponibles en contexto.</div><div style="border-left:3px solid #16a34a;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#16a34a">Alcista</strong> · trigger: Superación de 80.65 con volumen continuo. · entrada: Sin entrada recomendada: mercado a EVITAR en sesión Asia. · stop: 80.20 · target: T1: 81.00 / T2: 81.50 · invalidación: Retroceso bajo 80.40.</div><div style="border-left:3px solid #dc2626;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#dc2626">Bajista</strong> · trigger: Perforación de 80.34. · entrada: Sin entrada recomendada: no operar CL en ventana 19:00-02:00 ET. · stop: 80.70 · target: T1: 79.50 / T2: 78.69 · invalidación: Superación de 80.55.</div><div style="border-left:3px solid #f59e0b;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#f59e0b">Lateral</strong> · trigger: Rango plano entre 80.34 y 80.65. · entrada: Sin operativa: spread desfavorable en horario nocturno. · stop: No aplica · target: No aplica · invalidación: No aplica</div></div><div style="border:1px solid var(--border,#334155);border-radius:10px;padding:10px 12px;margin-bottom:10px"><div style="font-weight:700;margin-bottom:6px">GC · Rupturas y retroceso</div><div style="font-size:11px;color:var(--text-muted);margin:2px 0 6px">Tendencia: Estructura lateral en 20 días (+0.76%, 5d -0.81%). Rebote de corto plazo acotado por expectativas de tasas altas de la Fed y riesgo del BOJ. Niveles intradía de volumen no disponibles en contexto.</div><div style="border-left:3px solid #16a34a;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#16a34a">Alcista</strong> · trigger: Ruptura limpia sobre 3,718.00 confirmada con debilidad en el dólar. · entrada: Comprar en retest a 3,719.00. · stop: 3,712.00 · target: T1: 3,727.20 / T2: 3,735.00 · invalidación: Rechazo inmediato y vuelta bajo 3,715.00.</div><div style="border-left:3px solid #dc2626;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#dc2626">Bajista</strong> · trigger: Pérdida de 3,707.00 acelerada por sorpresa hawkish del BOJ a las 22:30 ET. · entrada: Vender en retroceso a 3,706.00 tras confirmación de ruptura. · stop: 3,713.00 · target: T1: 3,695.00 / T2: 3,675.70 · invalidación: Recuperación por encima de 3,710.00.</div><div style="border-left:3px solid #f59e0b;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#f59e0b">Lateral</strong> · trigger: Oscilación en caja entre 3,707.00 y 3,718.00 antes del dato del BOJ. · entrada: Vender cerca de 3,717.00 / comprar cerca de 3,708.00. · stop: 4 puntos fuera de los extremos. · target: 3,712.00 · invalidación: Ruptura previa al evento macro.</div></div></div>
+
+<div class="zones-grid">
+  <div class="zone-card">
+      <div class="zone-header">
+        <span>ES</span>
+        <span class="ticker">S&P 500 E-mini · 610 Tick</span>
+        <span class="price-ref">Ref: 7,231.25</span>
+      </div>
+      <div class="zone-body">
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">RESISTENCIAS</div>
+        <div class="zone-row"><span class="label">YHIGH / Pre-High <span class="zone-type type-hvn">HVN</span></span><span class="value value-res">7,251.25</span></div>
+<div class="zone-row"><span class="label">YVAH <span class="zone-type type-vah">VAH</span></span><span class="value value-res">7,268.50</span></div>
+<div class="zone-row"><span class="label">YPOC <span class="zone-type type-poc">POC</span></span><span class="value value-res">7,242.00</span></div>
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:10px 0 6px">SOPORTES</div>
+        <div class="zone-row"><span class="label">LVN Inmediato <span class="zone-type type-lvn">LVN</span></span><span class="value value-sup">7,233.88</span></div>
+<div class="zone-row"><span class="label">YLOW de Sesión <span class="zone-type type-lvn">LVN</span></span><span class="value value-sup">7,226.25</span></div>
+<div class="zone-row"><span class="label">Session VWAP <span class="zone-type type-vwap">VWAP</span></span><span class="value value-sup">7,208.45</span></div>
+<div class="zone-row"><span class="label">YVAL <span class="zone-type type-val">VAL</span></span><span class="value value-sup">7,193.75</span></div>
+        <div class="zone-note"><strong>Wyckoff / Market Profile:</strong> Fase de Re-acumulación y posterior Sign of Strength (SOS) con ruptura violenta de rango tras gap matinal de 87.75 pts. En post-market muestra absorción y consolidación dentro del tercio inferior del rango diario (close_pos_pct 20%), manteniendo estructura alcista de fondo intacta por encima de VWAP.</div>
+      </div>
+    </div>
+<div class="zone-card">
+      <div class="zone-header">
+        <span>NQ</span>
+        <span class="ticker">Nasdaq 100 E-mini · 377 Tick</span>
+        <span class="price-ref">Ref: 27,451.75</span>
+      </div>
+      <div class="zone-body">
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">RESISTENCIAS</div>
+        <div class="zone-row"><span class="label">YHIGH / Pre-High <span class="zone-type type-hvn">HVN</span></span><span class="value value-res">27,547.00</span></div>
+<div class="zone-row"><span class="label">YPOC <span class="zone-type type-poc">POC</span></span><span class="value value-res">27,607.00</span></div>
+<div class="zone-row"><span class="label">YVAH <span class="zone-type type-vah">VAH</span></span><span class="value value-res">27,702.25</span></div>
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:10px 0 6px">SOPORTES</div>
+        <div class="zone-row"><span class="label">LVN Inmediato <span class="zone-type type-lvn">LVN</span></span><span class="value value-sup">27,453.50</span></div>
+<div class="zone-row"><span class="label">Session VWAP <span class="zone-type type-vwap">VWAP</span></span><span class="value value-sup">27,442.15</span></div>
+<div class="zone-row"><span class="label">YLOW de Sesión <span class="zone-type type-lvn">LVN</span></span><span class="value value-sup">27,408.00</span></div>
+<div class="zone-row"><span class="label">YVAL <span class="zone-type type-val">VAL</span></span><span class="value value-sup">27,348.75</span></div>
+        <div class="zone-note"><strong>Wyckoff / Market Profile:</strong> Fuerte impulso institucional de Markup alcista (+4.58%) respaldado por volumen extremo en semiconductores. En la ventana post-market experimenta un Backing Up Action (BU) hacia el nivel de VWAP 27,442.15 generado por la reacción a Micron. El sesgo estructural permanece comprador mientras no ceda el soporte de YVAL 27,348.75.</div>
+      </div>
+    </div>
+<div class="zone-card">
+      <div class="zone-header">
+        <span>CL</span>
+        <span class="ticker">Crude Oil WTI · Continuo</span>
+        <span class="price-ref">Ref: 80.53</span>
+      </div>
+      <div class="zone-body">
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">RESISTENCIAS</div>
+        <div class="zone-row"><span class="label">High de Sesión <span class="zone-type type-hvn">HVN</span></span><span class="value value-res">80.65</span></div>
+<div class="zone-row"><span class="label">Resistencia Psicológica <span class="zone-type type-hvn">HVN</span></span><span class="value value-res">81.00</span></div>
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:10px 0 6px">SOPORTES</div>
+        <div class="zone-row"><span class="label">Low de Sesión <span class="zone-type type-lvn">LVN</span></span><span class="value value-sup">80.34</span></div>
+<div class="zone-row"><span class="label">Apertura de Sesión <span class="zone-type type-lvn">LVN</span></span><span class="value value-sup">78.69</span></div>
+        <div class="zone-note"><strong>Wyckoff / Market Profile:</strong> Rebote correctivo dentro de una estructura macro dominantemente bajista (-3.39% a 20 días, -7.59% desde máx20). En sesión Asia presenta liquidez extremadamente delgada y libro estrecho. No operable.</div>
+      </div>
+    </div>
+<div class="zone-card">
+      <div class="zone-header">
+        <span>GC</span>
+        <span class="ticker">Gold · Continuo</span>
+        <span class="price-ref">Ref: 3,711.40</span>
+      </div>
+      <div class="zone-body">
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">RESISTENCIAS</div>
+        <div class="zone-row"><span class="label">High de Sesión <span class="zone-type type-hvn">HVN</span></span><span class="value value-res">3,718.00</span></div>
+<div class="zone-row"><span class="label">High Sesión Anterior <span class="zone-type type-hvn">HVN</span></span><span class="value value-res">3,727.20</span></div>
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:10px 0 6px">SOPORTES</div>
+        <div class="zone-row"><span class="label">Low de Sesión <span class="zone-type type-lvn">LVN</span></span><span class="value value-sup">3,707.00</span></div>
+<div class="zone-row"><span class="label">Apertura de Sesión <span class="zone-type type-lvn">LVN</span></span><span class="value value-sup">3,675.70</span></div>
+        <div class="zone-note"><strong>Wyckoff / Market Profile:</strong> Comportamiento de Trading Range (rango lateral Wyckoff) entre 3,707 y 3,718 tras el Upthrust de la sesión previa en 3,727. El metal se encuentra comprimido esperando la decisión del BOJ para definir si rompe a la baja o busca testear extremos.</div>
+      </div>
+    </div>
+</div>
+
+<div class="alert-strip alert-info">
+    <div class="icon">📊</div>
+    <div>
+      <strong>Contexto Market Profile / Wyckoff:</strong><br>
+      <strong>ES:</strong> Fase de Re-acumulación y posterior Sign of Strength (SOS) con ruptura violenta de rango tras gap matinal de 87.75 pts. En post-market muestra absorción y consolidación dentro del tercio inferior del rango diario (close_pos_pct 20%), manteniendo estructura alcista de fondo intacta por encima de VWAP.<br><strong>NQ:</strong> Fuerte impulso institucional de Markup alcista (+4.58%) respaldado por volumen extremo en semiconductores. En la ventana post-market experimenta un Backing Up Action (BU) hacia el nivel de VWAP 27,442.15 generado por la reacción a Micron. El sesgo estructural permanece comprador mientras no ceda el soporte de YVAL 27,348.75.<br><strong>CL:</strong> Rebote correctivo dentro de una estructura macro dominantemente bajista (-3.39% a 20 días, -7.59% desde máx20). En sesión Asia presenta liquidez extremadamente delgada y libro estrecho. No operable.<br><strong>GC:</strong> Comportamiento de Trading Range (rango lateral Wyckoff) entre 3,707 y 3,718 tras el Upthrust de la sesión previa en 3,727. El metal se encuentra comprimido esperando la decisión del BOJ para definir si rompe a la baja o busca testear extremos.
+    </div>
+  </div>
+
+<div class="section-title">
+  <span class="step">BREADTH</span>
+  <h2>Contexto Corporativo — Market Breadth</h2>
+</div>
+
+<div style="font-family:'Space Mono',monospace; font-size:10px; letter-spacing:1.5px; color:var(--text-muted); margin-bottom:10px;">4.1 &middot; Magníficas (Mag 7 + SPCX) — Sesgo Direccional</div>
+
+<div class="mag7-grid">
+  <div class="mag7-chip">
+        <div class="ticker">AAPL</div>
+        <div class="price" style="font-size:12px">$327.41</div>
+        <div class="change neu">+0.23%</div>
+        <div class="bias-dot dot-neu"></div>
+      </div>
+<div class="mag7-chip">
+        <div class="ticker">MSFT</div>
+        <div class="price" style="font-size:12px">$439.70</div>
+        <div class="change pos">+3.98%</div>
+        <div class="bias-dot dot-pos"></div>
+      </div>
+<div class="mag7-chip">
+        <div class="ticker">GOOGL</div>
+        <div class="price" style="font-size:12px">$279.43</div>
+        <div class="change pos">+5.04%</div>
+        <div class="bias-dot dot-pos"></div>
+      </div>
+<div class="mag7-chip">
+        <div class="ticker">AMZN</div>
+        <div class="price" style="font-size:12px">$259.68</div>
+        <div class="change pos">+3.74%</div>
+        <div class="bias-dot dot-pos"></div>
+      </div>
+<div class="mag7-chip">
+        <div class="ticker">NVDA</div>
+        <div class="price" style="font-size:12px">$136.54</div>
+        <div class="change pos">+10.96%</div>
+        <div class="bias-dot dot-pos"></div>
+      </div>
+<div class="mag7-chip">
+        <div class="ticker">META</div>
+        <div class="price" style="font-size:12px">$699.70</div>
+        <div class="change pos">+3.19%</div>
+        <div class="bias-dot dot-pos"></div>
+      </div>
+<div class="mag7-chip">
+        <div class="ticker">TSLA</div>
+        <div class="price" style="font-size:12px">$375.20</div>
+        <div class="change pos">+3.23%</div>
+        <div class="bias-dot dot-pos"></div>
+      </div>
+<div class="mag7-chip">
+        <div class="ticker">SPCX</div>
+        <div class="price" style="font-size:12px">$151.87</div>
+        <div class="change pos">+3.17%</div>
+        <div class="bias-dot dot-pos"></div>
+      </div>
+</div>
+
+<div class="directional-summary">
+    <div class="icon">🧭</div>
+    <div><strong>Sesgo Mag 7:</strong> Amplitud marcadamente alcista en la sesión regular con 7 de las 8 grandes tecnológicas en verde contundente, encabezadas por el despliegue extraordinario de NVDA (+10.96%), GOOGL (+5.04%), MSFT (+3.98%), AMZN (+3.74%), TSLA (+3.23%), META (+3.19%) y SPCX (+3.17%), con solo AAPL neutral (+0.23%). En after-hours se observa una leve recogida de beneficios generalizada (NVDA -1.07%, GOOGL -1.08%, AMZN -0.39%, TSLA -0.35%) impulsada por los resultados de Micron, aunque AAPL suma +0.57% y META +0.18%, confirmando que la estructura macro alcista para NQ y ES permanece completamente sólida.</div>
+  </div>
+
+<div style="font-family:'Space Mono',monospace; font-size:10px; letter-spacing:1.5px; color:var(--text-muted); margin-bottom:4px;">4.2 &middot; Top Movers S&amp;P 500 — Sesión 2026-12-17 · actualizado 19:20 ET</div>
+<div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;">% CAMBIO = sesión del 2026-12-17 vs cierre anterior · TIEMPO REAL = after-hours vs cierre de la sesión · fuente: intradía 15m + after-hours</div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>TICKER</th>
+        <th>% SESIÓN</th>
+        <th>TIEMPO REAL</th>
+        <th>VOL. RELATIVO</th>
+        <th>CAUSA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="mover-row-pos">
+          <td><strong>NVDA</strong></td>
+          <td>+10.96%</td>
+          <td style="font-size:12px">-1.07%</td>
+          <td style="font-size:12px">7.6×</td>
+          <td style="font-size:12px">Nvidia supercharges Wall Street surge</td>
+        </tr>
+<tr class="mover-row-pos">
+          <td><strong>AMD</strong></td>
+          <td>+9.86%</td>
+          <td style="font-size:12px">-0.96%</td>
+          <td style="font-size:12px">0.9×</td>
+          <td style="font-size:12px">sin catalyst identificado en el contexto</td>
+        </tr>
+<tr class="mover-row-pos">
+          <td><strong>AVGO</strong></td>
+          <td>+6.79%</td>
+          <td style="font-size:12px">-0.49%</td>
+          <td style="font-size:12px">2.0×</td>
+          <td style="font-size:12px">sin catalyst identificado en el contexto</td>
+        </tr>
+<tr class="mover-row-pos">
+          <td><strong>TXN</strong></td>
+          <td>+6.54%</td>
+          <td style="font-size:12px">-0.90%</td>
+          <td style="font-size:12px">0.6×</td>
+          <td style="font-size:12px">sin catalyst identificado en el contexto</td>
+        </tr>
+<tr class="mover-row-pos">
+          <td><strong>AMAT</strong></td>
+          <td>+6.40%</td>
+          <td style="font-size:12px">-2.45%</td>
+          <td style="font-size:12px">1.6×</td>
+          <td style="font-size:12px">sin catalyst identificado en el contexto</td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+
+
+</div><!-- /#marco -->
+
+<!-- ═══════════ ÁREA 2 · PLAN Y RECOMENDACIONES ═══════════ -->
+<div id="plan" class="report-area">
+<div class="area-title">🎯 Plan y Recomendaciones <span>— qué hago hoy, según el análisis</span></div>
+
+<div class="card" style="border-left:4px solid var(--gold)"><div style="font-weight:700;margin-bottom:6px">🎯 Tesis del día — predicción verificable</div><table style="width:100%"><tr><td style="text-align:center;padding:8px"><strong>ES</strong><br><span style="color:#16a34a;font-weight:700">LONG</span></td><td style="text-align:center;padding:8px"><strong>NQ</strong><br><span style="color:#16a34a;font-weight:700">LONG</span></td><td style="text-align:center;padding:8px"><strong>CL</strong><br><span style="color:#6b7280;font-weight:700">NO_OPERAR</span></td><td style="text-align:center;padding:8px"><strong>GC</strong><br><span style="color:#dc2626;font-weight:700">SHORT</span></td></tr></table><div style="margin-top:8px;font-size:13px;color:var(--text-muted)">VIX proyectado <strong>20.1</strong> · Régimen <strong>Media</strong> · No operar: CL</div><div style="margin-top:6px;font-style:italic">&ldquo;NQ mantendrá soporte estructural sobre su VWAP de sesión (27,442.15) durante la sesión Asia y cerrará la ventana por encima de 27,450 con VIX cotizando en régimen de volatilidad Media.&rdquo;</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px">Compromiso falsable: el agente lo puntúa solo al cierre (ciclo de aprendizaje). Todo el plan de abajo debe ser coherente con esta tesis.</div></div>
+
+<div class="section-title">
+  <span class="step">ESCENARIOS</span>
+  <h2>Matriz de Escenarios — Plan de Batalla</h2>
+</div>
+
+<div class="prob-bar-container">
+  <div class="prob-bar-title">Distribución de Probabilidades Estimadas</div>
+  <div class="prob-bar">
+    <div class="prob-segment-bull" style="width:55%"></div>
+    <div class="prob-segment-chop" style="width:25%"></div>
+    <div class="prob-segment-bear" style="width:20%"></div>
+  </div>
+  <div class="prob-labels">
+    <div class="prob-lbl"><div class="prob-dot dot-pos"></div> Alcista 55%</div>
+    <div class="prob-lbl"><div class="prob-dot dot-neu"></div> Lateral 25%</div>
+    <div class="prob-lbl"><div class="prob-dot dot-neg"></div> Bajista 20%</div>
+  </div>
+</div>
+
+<div class="scenarios-grid">
+  <div class="scenario-card bull">
+    <div class="scenario-header">
+      <span class="scenario-icon">🟢</span>
+      <div>
+        <div class="scenario-label">ESCENARIO A — ALCISTA</div>
+        <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--bull)">Bullish Case</div>
+      </div>
+      <div class="scenario-prob">55%</div>
+    </div>
+    <div class="scenario-body">
+      <div class="scenario-body-inner">
+        <div class="scenario-row">
+          <div class="s-label">Trigger / Condición</div>
+          <div class="s-value">Defensa firme del soporte del Session VWAP en NQ (27,442) y ES (7,208) con superación de la compresión post-market (NQ sobre 27,465 y ES sobre 7,235).</div>
+        </div>
+        <div class="scenario-row">
+          <div class="s-label">Estrategia</div>
+          <div class="s-value">Buscar compras en retrocesos a AVWAP dinámico/LR89 apoyados en LVNs tras confirmación de ruptura de áreas superiores.</div>
+        </div>
+        <div class="scenario-row">
+          <div class="s-label">Invalidación</div>
+          <div class="s-value" style="color:var(--bear)">Pérdida y cierre bajo 27,408 en NQ y 7,226 en ES.</div>
+        </div>
+      </div>
+      <div class="targets-grid"><div class="target-group"><div class="target-group-label">ES</div><div class="target-list"><span class="target-chip">T1: 7,251.25</span><span class="target-chip">T2: 7,268.50</span></div></div> <div class="target-group"><div class="target-group-label">NQ</div><div class="target-list"><span class="target-chip">T1: 27,547</span><span class="target-chip">T2: 27,607</span></div></div> <div class="target-group"><div class="target-group-label">CL</div><div class="target-list"><span class="target-chip">T1: 80.65</span><span class="target-chip">T2: 81.00</span></div></div> <div class="target-group"><div class="target-group-label">GC</div><div class="target-list"><span class="target-chip">T1: 3,718</span><span class="target-chip">T2: 3,727.20</span></div></div></div>
+      <div class="scenario-note" style="background:rgba(77,186,118,0.05)"><strong>Nota:</strong> Escenario principal respaldado por la tendencia dirAVWAP LONG y pendiente positiva de LR en ambos índices.</div>
+    </div>
+  </div>
+<div class="scenario-card bear">
+    <div class="scenario-header">
+      <span class="scenario-icon">🔴</span>
+      <div>
+        <div class="scenario-label">ESCENARIO B — BAJISTA</div>
+        <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--bear)">Bearish Case</div>
+      </div>
+      <div class="scenario-prob">20%</div>
+    </div>
+    <div class="scenario-body">
+      <div class="scenario-body-inner">
+        <div class="scenario-row">
+          <div class="s-label">Trigger / Condición</div>
+          <div class="s-value">Sorpresa hawkish agresiva del BOJ a las 22:30 ET junto a contagio bajista del profit-taking de Micron que perfore el soporte de 27,408 en NQ.</div>
+        </div>
+        <div class="scenario-row">
+          <div class="s-label">Estrategia</div>
+          <div class="s-value">Venta en retroceso a VWAP roto hacia áreas de soporte y VAL de ayer.</div>
+        </div>
+        <div class="scenario-row">
+          <div class="s-label">Invalidación</div>
+          <div class="s-value" style="color:var(--bear)">Superación de 27,500 en NQ y 7,242 en ES.</div>
+        </div>
+      </div>
+      <div class="targets-grid"><div class="target-group"><div class="target-group-label">ES</div><div class="target-list"><span class="target-chip">T1: 7,208.45</span><span class="target-chip">T2: 7,193.75</span></div></div> <div class="target-group"><div class="target-group-label">NQ</div><div class="target-list"><span class="target-chip">T1: 27,348.75</span><span class="target-chip">T2: 27,272.60</span></div></div> <div class="target-group"><div class="target-group-label">CL</div><div class="target-list"><span class="target-chip">T1: 79.50</span><span class="target-chip">T2: 78.69</span></div></div> <div class="target-group"><div class="target-group-label">GC</div><div class="target-list"><span class="target-chip">T1: 3,695</span><span class="target-chip">T2: 3,675.70</span></div></div></div>
+      <div class="scenario-note" style="background:rgba(224,82,82,0.05)"><strong>Nota:</strong> Riesgo concentrado alrededor del comunicado y tipos del BOJ a las 22:30 ET.</div>
+    </div>
+  </div>
+<div class="scenario-card chop">
+    <div class="scenario-header">
+      <span class="scenario-icon">🟡</span>
+      <div>
+        <div class="scenario-label">ESCENARIO C — LATERAL</div>
+        <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--chop)">Chop / Rango</div>
+      </div>
+      <div class="scenario-prob">25%</div>
+    </div>
+    <div class="scenario-body">
+      <div class="scenario-body-inner">
+        <div class="scenario-row">
+          <div class="s-label">Trigger / Condición</div>
+          <div class="s-value">Bajo volumen típico de la sesión Asia que mantenga a los índices oscilando entre los mínimos post-market y los máximos de la sesión regular sin dirección clara.</div>
+        </div>
+        <div class="scenario-row">
+          <div class="s-label">Estrategia</div>
+          <div class="s-value">Fade de extremos en rango o abstención operativa hasta la sesión europea.</div>
+        </div>
+        <div class="scenario-row">
+          <div class="s-label">Invalidación</div>
+          <div class="s-value" style="color:var(--chop)">Expansión direccional con volumen tras la apertura de Tokio a las 23:00 ET.</div>
+        </div>
+      </div>
+      <div class="targets-grid"><div class="target-group"><div class="target-group-label">ES</div><div class="target-list"><span class="target-chip">T1 Long: 7,235</span><span class="target-chip">T1 Short: 7,227</span></div></div> <div class="target-group"><div class="target-group-label">NQ</div><div class="target-list"><span class="target-chip">T1 Long: 27,470</span><span class="target-chip">T1 Short: 27,420</span></div></div> <div class="target-group"><div class="target-group-label">CL</div><div class="target-list"><span class="target-chip">T1: 80.40-80.60</span></div></div> <div class="target-group"><div class="target-group-label">GC</div><div class="target-list"><span class="target-chip">T1: 3,708-3,716</span></div></div></div>
+      <div class="scenario-note" style="background:rgba(138,108,0,0.05)"><strong>Regla crítica:</strong> Probabilidad moderada durante las primeras horas de la sesión Asia antes del catalizador del BOJ.</div>
+    </div>
+  </div>
+</div>
+
+<div class='card' style='border-left:4px solid #e67e22'><div style='font-size:17px;font-weight:800;margin-bottom:4px'>🌏 Plan de sesión — ASIA <span style='color:var(--text-muted);font-weight:500;font-size:14px'>(19:00-02:00 ET)</span></div><div style='font-size:13.5px;color:var(--text)'>La sesión Asia presenta una clara oportunidad en largos para MNQ y MES sustentada en la tendencia alcista (dirAVWAP LONG), con el mercado digiriendo el rally de semiconductores. Es imperativo EVITAR CL, operar exclusivamente con micro contratos por el régimen de volatilidad Media (VIX 20.38) y mantener cautela estricta ante el riesgo binario del Banco de Japón a las 22:30 ET.</div><div style='overflow-x:auto'><table style='width:100%;border-collapse:collapse;font-size:13px;margin-top:8px'><thead><tr style='text-align:left;color:var(--text-muted)'><th style='padding:6px 8px'>Franja</th><th style='padding:6px 8px'>Volatilidad</th><th style='padding:6px 8px'>Mercados foco</th><th style='padding:6px 8px'>Plan</th><th style='padding:6px 8px'>Sizing</th></tr></thead><tbody><tr><td style='font-weight:600'>19:00-22:00 ET</td><td>Media-Baja</td><td>NQ, ES</td><td>Tendencia alcista. Esperar ruptura del rango post-market sobre 27,465 en MNQ y buscar retroceso al Session VWAP 27,442.15, entrando antes del LVN 27,453.50 con objetivo en 27,547.</td><td>MICRO</td></tr><tr><td style='font-weight:600'>22:00-23:30 ET</td><td>Alta</td><td>GC, NQ</td><td>Pausa operativa obligatoria por tipos del BOJ a las 22:30 ET. Si el sesgo es restrictivo y GC rompe 3,707 a la baja, buscar ventas en retest a 3,706. En NQ esperar estabilización.</td><td>NO OPERAR o MICRO defensivo</td></tr><tr><td style='font-weight:600'>23:30-02:00 ET</td><td>Media</td><td>NQ, GC</td><td>Sesión regular de Tokio. Buscar continuaciones alcistas en NQ respetando LR89 y soporte de 27,442 hacia 27,607 (YPOC). En GC vigilar consolidación entre 3,707 y 3,718.</td><td>MICRO</td></tr></tbody></table></div><div style='margin-top:12px;padding:12px;border:1px solid var(--border-color,#e2e8f0);border-radius:10px;background:var(--surface,#f8fafc)'><div style='font-weight:700;font-size:14px'>🎚️ BASE (mas probable) <span style='color:var(--text-muted);font-weight:500'>· VIX 19.5 - 20.5 · Régimen Media</span></div><div style='overflow-x:auto'><table style='width:100%;border-collapse:collapse;font-size:12px;margin-top:6px'><thead><tr style='text-align:left;color:var(--text-muted)'><th style='padding:5px 7px'>Mercado</th><th style='padding:5px 7px'>Tick-bar</th><th style='padding:5px 7px'>Tendencia</th><th style='padding:5px 7px'>Área sup.</th><th style='padding:5px 7px'>Área inf.</th><th style='padding:5px 7px'>Retroceso</th><th style='padding:5px 7px'>LVN</th><th style='padding:5px 7px'>Operar</th><th style='padding:5px 7px'>Sizing</th></tr></thead><tbody><tr><td style='font-weight:600'>MNQ</td><td>377</td><td style='font-size:12px'>dirAVWAP LONG + pendiente LR +0.539 (alcista)</td><td style='font-size:12px'>27,465.75 / 27,501.25</td><td style='font-size:12px'>27,408.00 / 27,348.75</td><td style='font-size:12px'>Session VWAP 27,442.15 o LR89</td><td style='font-size:12px'>27,453.50, 27,434.75</td><td style='font-weight:700'>SÍ</td><td>MICRO</td></tr><tr><td style='font-weight:600'>MES</td><td>377</td><td style='font-size:12px'>dirAVWAP LONG + pendiente LR +0.147 (alcista)</td><td style='font-size:12px'>7,233.88 / 7,251.25</td><td style='font-size:12px'>7,226.25 / 7,208.45</td><td style='font-size:12px'>Session VWAP 7,208.45</td><td style='font-size:12px'>7,218.27, 7,233.88</td><td style='font-weight:700'>SÍ</td><td>MICRO</td></tr><tr><td style='font-weight:600'>CL</td><td>610</td><td style='font-size:12px'>Macro bajista en 20d (-3.39%)</td><td style='font-size:12px'>80.65</td><td style='font-size:12px'>80.34</td><td style='font-size:12px'>79.50</td><td style='font-size:12px'>—</td><td style='font-weight:700'>NO</td><td>NO OPERAR (EVITAR en sesión Asia)</td></tr><tr><td style='font-weight:600'>GC</td><td>377</td><td style='font-size:12px'>Lateral en 20d (+0.76%) con sesgo bajista por bancos centrales</td><td style='font-size:12px'>3,718.00</td><td style='font-size:12px'>3,707.00</td><td style='font-size:12px'>3,711.40</td><td style='font-size:12px'>—</td><td style='font-weight:700'>SÍ</td><td>MICRO</td></tr></tbody></table></div></div><div style='margin-top:12px;padding:12px;border:1px solid var(--border-color,#e2e8f0);border-radius:10px;background:var(--surface,#f8fafc)'><div style='font-weight:700;font-size:14px'>🎚️ ALTERNO (si la volatilidad sube/baja durante la sesion) <span style='color:var(--text-muted);font-weight:500'>· VIX 21.5 - 23.5 · Régimen Alta</span></div><div style='overflow-x:auto'><table style='width:100%;border-collapse:collapse;font-size:12px;margin-top:6px'><thead><tr style='text-align:left;color:var(--text-muted)'><th style='padding:5px 7px'>Mercado</th><th style='padding:5px 7px'>Tick-bar</th><th style='padding:5px 7px'>Tendencia</th><th style='padding:5px 7px'>Área sup.</th><th style='padding:5px 7px'>Área inf.</th><th style='padding:5px 7px'>Retroceso</th><th style='padding:5px 7px'>LVN</th><th style='padding:5px 7px'>Operar</th><th style='padding:5px 7px'>Sizing</th></tr></thead><tbody><tr><td style='font-weight:600'>MNQ</td><td>610</td><td style='font-size:12px'>dirAVWAP LONG pero con incremento de dispersión y riesgo de latigazos</td><td style='font-size:12px'>27,547.00</td><td style='font-size:12px'>27,348.75 (YVAL)</td><td style='font-size:12px'>LR89 en torno a 27,418.56</td><td style='font-size:12px'>27,418.56, 27,392.53</td><td style='font-weight:700'>SÍ</td><td>MICRO estricto (1 contrato)</td></tr><tr><td style='font-weight:600'>MES</td><td>610</td><td style='font-size:12px'>dirAVWAP LONG pero con rango amplio y desaceleración</td><td style='font-size:12px'>7,251.25</td><td style='font-size:12px'>7,193.75 (YVAL)</td><td style='font-size:12px'>Session VWAP 7,208.45</td><td style='font-size:12px'>7,207.28, 7,182.50</td><td style='font-weight:700'>NO</td><td>NO OPERAR (Priorizar solo MNQ o esperar Europa)</td></tr><tr><td style='font-weight:600'>CL</td><td>610</td><td style='font-size:12px'>Bajista con latigazos de volatilidad</td><td style='font-size:12px'>80.65</td><td style='font-size:12px'>80.00</td><td style='font-size:12px'>80.34</td><td style='font-size:12px'>—</td><td style='font-weight:700'>NO</td><td>NO OPERAR</td></tr><tr><td style='font-weight:600'>GC</td><td>610</td><td style='font-size:12px'>Alta volatilidad post-BOJ</td><td style='font-size:12px'>3,727.20</td><td style='font-size:12px'>3,675.70</td><td style='font-size:12px'>3,707.00</td><td style='font-size:12px'>—</td><td style='font-weight:700'>SÍ</td><td>MICRO estricto</td></tr></tbody></table></div></div></div>
+
+<div class="section-title">
+  <span class="step">EJECUCIÓN</span>
+  <h2>Estrategia Operativa — Mesa &lt; 19:00–02:00 ET ET</h2>
+</div>
+
+<div class="setup-box">
+    <div class="setup-header">⚡ SETUP PRIMARIO — Largo en retroceso a Session VWAP tras ruptura de consolidación en MNQ</div>
+    <div class="setup-body">
+      <div class="setup-item">
+        <div class="s-label">Descripción</div>
+        <div class="s-value">Ruptura del área de consolidación post-market por encima de 27,465, retroceso ordenado hacia el Session VWAP dinámico (27,442.15) y entrada en compra inmediatamente antes del LVN 27,453.50.</div>
+      </div>
+      <div class="setup-grid"><div class="setup-item"><div class="s-label">Entry</div><div class="s-value" style="font-weight:600">27,455.00-27,458.00</div></div><div class="setup-item"><div class="s-label">Stop</div><div class="s-value" style="font-weight:600">27,428.00</div></div><div class="setup-item"><div class="s-label">Target T1</div><div class="s-value" style="font-weight:600">27,547.00</div></div><div class="setup-item"><div class="s-label">Target T2</div><div class="s-value" style="font-weight:600">27,607.00</div></div><div class="setup-item"><div class="s-label">R:R</div><div class="s-value" style="font-weight:600">1:3.2</div></div><div class="setup-item"><div class="s-label">Prob.</div><div class="s-value" style="font-weight:600">Media-Alta</div></div></div>
+    </div>
+  </div>
+<div class="setup-box">
+    <div class="setup-header">⚡ SETUP SECUNDARIO — Ruptura y retroceso en MES sobre nivel de YPOC</div>
+    <div class="setup-body">
+      <div class="setup-item">
+        <div class="s-label">Descripción</div>
+        <div class="s-value">Superación de la resistencia de corto plazo en 7,233.88 con posterior pullback hacia 7,230 para incorporación en largo antes del LVN hacia el máximo diario.</div>
+      </div>
+      <div class="setup-grid"><div class="setup-item"><div class="s-label">Condicion</div><div class="s-value" style="font-weight:600">MES rompe 7,233.88 y testea soporte con volumen comprador</div></div><div class="setup-item"><div class="s-label">Entry</div><div class="s-value" style="font-weight:600">7,231.50-7,233.00</div></div><div class="setup-item"><div class="s-label">Stop</div><div class="s-value" style="font-weight:600">7,224.50</div></div><div class="setup-item"><div class="s-label">Target T1</div><div class="s-value" style="font-weight:600">7,251.25</div></div><div class="setup-item"><div class="s-label">Target T2</div><div class="s-value" style="font-weight:600">7,268.50</div></div><div class="setup-item"><div class="s-label">R:R</div><div class="s-value" style="font-weight:600">1:2.4</div></div><div class="setup-item"><div class="s-label">Prob.</div><div class="s-value" style="font-weight:600">Media</div></div></div>
+    </div>
+  </div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>HORA ET</th>
+        <th>ZONA CRÍTICA</th>
+        <th>ACCIÓN RECOMENDADA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+          <td><strong>19:00-20:00 ET</strong></td>
+          <td><span class="badge badge-low">Apertura Asia / Inicio sesión</span></td>
+          <td style="font-size:12px">Observar absorción del post-market y primeras órdenes nocturnas</td>
+        </tr>
+<tr>
+          <td><strong>22:15-22:45 ET</strong></td>
+          <td><span class="badge badge-low">ALERTA MÁXIMA Decisión BOJ (22:30 ET)</span></td>
+          <td style="font-size:12px">Pausar operativa, no iniciar posiciones nuevas y proteger stops</td>
+        </tr>
+<tr>
+          <td><strong>23:00-01:15 ET</strong></td>
+          <td><span class="badge badge-low">Ventana Tokyo Cash / Liquidez Asiática</span></td>
+          <td style="font-size:12px">Ejecutar setups de retroceso validados en MNQ</td>
+        </tr>
+<tr>
+          <td><strong>01:15-02:00 ET</strong></td>
+          <td><span class="badge badge-low">Rueda de prensa BOJ (01:30 ET) y Cierre Asia</span></td>
+          <td style="font-size:12px">Gestionar salidas y cerrar posiciones intradía</td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-strip alert-success">
+    <div class="icon">✅</div>
+    <div>
+      <strong>Reglas de la Mesa — 17 DIC 2026:</strong><br>
+            1. EVITAR CL por completo en la sesión Asia: spread amplio y libro ilíquido.<br>      2. No iniciar posiciones 15 minutos antes ni después de la tasa del BOJ a las 22:30 ET.<br>      3. Operar estrictamente contratos MICRO (MES / MNQ) dado el régimen de volatilidad Media (VIX 20.38).<br>      4. La entrada debe ejecutarse ANTES de tocar el LVN estructural; sin LVN en el camino NO hay entrada.<br>      5. Stops de protección SIEMPRE activos en máquina desde el momento de la ejecución.<br>
+    </div>
+  </div>
+
+
+
+<div class="section-title">
+  <span class="step">RECOMENDACIÓN</span>
+  <h2>Recomendación EduS Pro</h2>
+</div>
+
+<div class="rec-panel rec-panel-ia">
+  <div class="rec-panel-header">
+    <span class="rec-panel-tag rec-tag-ia">ESTRATEGIA</span>
+    <span class="rec-panel-title">🎯 Recomendación EduS Pro (estructura + volatilidad)</span>
+  </div>
+  <div class="rec-panel-body">
+    <div class="rec-narrativa">Desde la perspectiva de estructura y volatilidad, hoy conviene operar MNQ y MES con sesgo alcista respaldado por la dirección compradora del dirAVWAP LONG y pendientes positivas de LR (+0.539 en MNQ y +0.147 en MES). En MNQ se debe aguardar la ruptura del área superior de compresión post-market sobre 27,465 para buscar la entrada en el retroceso hacia el Session VWAP (27,442.15) o LR89 inmediatamente antes de tocar el LVN 27,453.50; en MES se espera ruptura de 7,233.88 con retroceso hacia 7,226 antes del LVN 7,218.27. El crudo (CL) debe EVITARSE taxativamente en la sesión Asia por perfil macro bajista y falta de liquidez, mientras que en GC se recomienda neutralidad o ventas tácticas por la presión de rendimientos. La probabilidad estimada de encontrar un setup válido según la estrategia EduS Pro en MNQ se sitúa en Media-Alta siempre que se preserve la disciplina de operar con contratos micro.</div>
+    <div style="font-size:11px;color:#64748b;margin-top:8px">Sin backtesting: la recomendación se basa en la tendencia (dirAVWAP + pendiente LR), las áreas de ruptura (superior/inferior) y la volatilidad del contexto.</div>
+  </div>
+</div>
+
+</div><!-- /#plan -->
+
+<!-- ═══════════ ÁREA 3 · MESA (INTERNO) ═══════════ -->
+<div id="privado" class="report-area">
+<div class="area-title">🔒 Mesa (interno) <span>— correos de fondeo/broker y alertas del log de NT8</span></div>
+
+<div style='margin-bottom:14px'><div style='font-weight:700;margin-bottom:6px'>🏦 Cuentas — fondeadoras &amp; brokers (2 remitentes, últimos 30 días)</div><table style='width:100%'><thead><tr><th>Remitente</th><th>Cat</th><th>Asunto</th></tr></thead><tbody><tr><td><strong>My Funded Futures</strong></td><td>fondeo</td><td>17-12 · Clock&#x27;s Ticking: 15 Days Left to Trade with No Daily Profit Cap</td></tr><tr><td><strong></strong></td><td>fondeo</td><td>14-12 · Up to $100K on Signature this month. No daily profit cap.</td></tr><tr><td><strong></strong></td><td>fondeo</td><td>06-12 · Would you take that trade anyway?</td></tr><tr><td><strong></strong></td><td>fondeo</td><td>02-12 · What if the rules were the problem?</td></tr><tr><td><strong></strong></td><td>fondeo</td><td>30-11 · Cyber Monday: spend $100 on MyFundedPerps, get a free Signature 5K</td></tr><tr><td></td><td></td><td style='color:var(--text-muted);font-size:11px'>(+1 correos más de My Funded Futures)</td></tr><tr><td><strong>UProfitTrader</strong></td><td>fondeo</td><td>02-12 · Your UProfitTrader subscription will renew soon</td></tr></tbody></table><div style='font-size:11px;color:var(--text-muted);margin-top:4px'>Antes de operar: revisa avisos de DD/pérdidas, payouts, cambios de reglas o suspensiones.</div></div><div class="alert-strip alert-warning" style="border-left:4px solid #f59e0b;padding:10px 12px;background:var(--chop-bg);border-radius:8px;margin-bottom:14px">⚠️ <strong>Alertas en el log de NT8:</strong> se detectaron incidencias que conviene revisar.<ul style="margin:6px 0 0 18px;font-size:12px"><li><code>NT8 log</code> — 2026-12-17 10:06:27:506|1|32|Order=&#x27;72cc85f71b4d4dd88b410d98ad038c50/Sim101&#x27; Name=&#x27;Entry&#x27; New state=&#x27;Submitted&#x27; Instrument=&#x27;MNQ MAR27&#x27; Action=&#x27;Buy&#x27; Limit price=27255.75 Stop price=</li><li><code>NT8 log</code> — 2026-12-17 10:06:27:623|1|32|Order=&#x27;72cc85f71b4d4dd88b410d98ad038c50/Sim101&#x27; Name=&#x27;Entry&#x27; New state=&#x27;Accepted&#x27; Instrument=&#x27;MNQ MAR27&#x27; Action=&#x27;Buy&#x27; Limit price=27255.75 Stop price=0</li><li><code>NT8 log</code> — 2026-12-17 10:06:27:623|1|32|Order=&#x27;72cc85f71b4d4dd88b410d98ad038c50/Sim101&#x27; Name=&#x27;Entry&#x27; New state=&#x27;Working&#x27; Instrument=&#x27;MNQ MAR27&#x27; Action=&#x27;Buy&#x27; Limit price=27255.75 Stop price=0 </li><li><code>NT8 log</code> — 2026-12-17 10:06:35:775|1|32|Order=&#x27;024f79a3396547868bb65b9777bf90b5/Sim101&#x27; Name=&#x27;Entry&#x27; New state=&#x27;Submitted&#x27; Instrument=&#x27;MNQ MAR27&#x27; Action=&#x27;Buy&#x27; Limit price=27255.75 Stop price=</li><li><code>NT8 log</code> — 2026-12-17 10:06:35:904|1|32|Order=&#x27;024f79a3396547868bb65b9777bf90b5/Sim101&#x27; Name=&#x27;Entry&#x27; New state=&#x27;Accepted&#x27; Instrument=&#x27;MNQ MAR27&#x27; Action=&#x27;Buy&#x27; Limit price=27255.75 Stop price=0</li><li><code>NT8 log</code> — 2026-12-17 10:06:35:905|1|32|Order=&#x27;024f79a3396547868bb65b9777bf90b5/Sim101&#x27; Name=&#x27;Entry&#x27; New state=&#x27;Working&#x27; Instrument=&#x27;MNQ MAR27&#x27; Action=&#x27;Buy&#x27; Limit price=27255.75 Stop price=0 </li><li><code>NT8 log</code> — 2026-12-17 10:08:27:826|1|32|Order=&#x27;f9ce3137a8cd49f2bdf5085afb99ebfe/Sim101&#x27; Name=&#x27;Entry&#x27; New state=&#x27;Submitted&#x27; Instrument=&#x27;MES MAR27&#x27; Action=&#x27;Buy&#x27; Limit price=7182 Stop price=0 Qu</li><li><code>NT8 log</code> — 2026-12-17 10:08:27:936|1|32|Order=&#x27;f9ce3137a8cd49f2bdf5085afb99ebfe/Sim101&#x27; Name=&#x27;Entry&#x27; New state=&#x27;Accepted&#x27; Instrument=&#x27;MES MAR27&#x27; Action=&#x27;Buy&#x27; Limit price=7182 Stop price=0 Qua</li><li><code>NT8 log</code> — 2026-12-17 10:08:27:937|1|32|Order=&#x27;f9ce3137a8cd49f2bdf5085afb99ebfe/Sim101&#x27; Name=&#x27;Entry&#x27; New state=&#x27;Working&#x27; Instrument=&#x27;MES MAR27&#x27; Action=&#x27;Buy&#x27; Limit price=7182 Stop price=0 Quan</li><li><code>NT8 log</code> — 2026-12-17 10:08:33:548|1|32|Order=&#x27;f9ce3137a8cd49f2bdf5085afb99ebfe/Sim101&#x27; Name=&#x27;Entry&#x27; New state=&#x27;Change submitted&#x27; Instrument=&#x27;MES MAR27&#x27; Action=&#x27;Buy&#x27; Limit price=7183.5 Stop p</li></ul><div style="font-size:12px;margin-top:6px">Recomendación: revisar el Output/Log de NT8 y el desfase chart/real antes de operar.</div></div>
+
+</div><!-- /#privado -->
+
+</div><!-- /.container -->
+
+<div class="footer">
+  <span class="brand-ft">Edu<span class="gold">S</span> Trader</span> &middot; DAILY STRATEGIC GAME PLAN &middot; 17 DIC 2026 &middot; 7:27 PM ET &mdash; <span style="opacity:.7">POST-MARKET</span><br>
+  Este documento es solo para uso interno de la mesa de dinero. No constituye asesoramiento financiero.<br>
+  ES SEP26 &middot; NQ SEP26 &middot; CL AUG26 &middot; GC AUG26
+</div>
+
+</body>
+</html>
