@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduS Trader — Post-Market Analysis | 31 DIC 2026</title>
+<meta name="description" content="EduS Trader Post-Market Analysis 31 DIC 2026 — Post-Market Analysis">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --navy: #142d37;
+  --navy-dark: #0d1f26;
+  --teal: #279995;
+  --gold: #b38665;
+  --gold-light: #d4a982;
+  --bg: #f2f0eb;
+  --surface: #ffffff;
+  --surface2: #f8f6f0;
+  --border: #e0dbd0;
+  --border2: rgba(0,0,0,0.20);
+  --text: #1a1814;
+  --text-muted: #7a7468;
+  --bull: #279995;
+  --bull-bg: #e6f5f4;
+  --bear: #c0392b;
+  --bear-bg: #fdf0ee;
+  --amber: #b38665;
+  --amber-bg: #f6efe8;
+  --blue: #185fa5;
+  --blue-bg: #e6f1fb;
+  --shadow: 0 2px 20px rgba(13,31,38,0.10);
+  --radius: 10px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --header-gradient: linear-gradient(135deg, #142d37 0%, #034649 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1e20;
+    --surface: #1e2527;
+    --surface2: #232b2e;
+    --border: #2d3b3f;
+    --border2: rgba(255,255,255,0.15);
+    --text: #e8e4dc;
+    --text-muted: #8a9a9e;
+    --bull-bg: rgba(39,153,149,0.15);
+    --bear-bg: rgba(192,57,43,0.15);
+    --amber-bg: rgba(179,134,101,0.15);
+    --blue-bg: rgba(24,95,165,0.15);
+  }
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ─── HEADER ─── */
+.header {
+  background: var(--header-gradient);
+  color: white;
+  padding: 20px 36px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--gold);
+  position: relative;
+  overflow: hidden;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(179,134,101,0.08);
+  pointer-events: none;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 1;
+}
+.header-left .logo-img {
+  height: 60px;
+  width: auto;
+  display: block;
+}
+.header-left .brand { display: flex; flex-direction: column; }
+.header-left .brand-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: white;
+  line-height: 1;
+}
+.header-left .brand-name .gold { color: var(--gold); }
+.header-left .brand-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: var(--gold-light);
+  letter-spacing: 3px;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+.header-right { text-align: right; z-index: 1; }
+.header-right .date {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--gold);
+  font-weight: 700;
+}
+.header-right .prices {
+  display: flex; gap: 6px; margin-top: 6px;
+  justify-content: flex-end; flex-wrap: wrap;
+}
+.price-chip {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(179,134,101,0.35);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: rgba(255,255,255,0.85);
+}
+.price-chip span { color: var(--gold-light); font-weight: 700; }
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--navy);
+  border-bottom: 1px solid rgba(179,134,101,0.25);
+  padding: 0 2rem;
+  display: flex; align-items: center; overflow-x: auto;
+  gap: 2px;
+}
+nav .brand {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; font-weight: 700;
+  color: var(--gold); padding: 13px 0; margin-right: 20px;
+  white-space: nowrap; letter-spacing: 2px;
+  text-transform: uppercase;
+}
+nav a {
+  font-size: 11px; color: rgba(255,255,255,0.5);
+  text-decoration: none; padding: 14px 12px;
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+  white-space: nowrap;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.5px;
+}
+nav a:hover { color: white; }
+nav a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ─── LAYOUT ─── */
+.page { max-width: 980px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+.section-divider { height: 1px; background: linear-gradient(to right, var(--gold), transparent); margin: 2.5rem 0 2rem; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 0.8rem;
+}
+.section-label .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--navy); color: var(--gold);
+  font-size: 10px; font-weight: 700;
+  border: 1px solid rgba(179,134,101,0.35);
+}
+h2 { font-size: 20px; font-weight: 600; margin-bottom: 4px; color: var(--navy); }
+@media (prefers-color-scheme: dark) { h2 { color: var(--text); } }
+.sub { font-size: 12px; color: var(--text-muted); margin-bottom: 1.3rem; }
+.sub-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-muted); margin: 1.3rem 0 .6rem;
+}
+
+/* ─── KPIs ─── */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.kpi { background: var(--surface); border-radius: var(--r-md); padding: 12px 14px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+.kpi-label { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.kpi-value { font-size: 22px; font-weight: 700; line-height: 1.1; }
+.kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+.pos { color: var(--bull); } .neg { color: var(--bear); } .neu { color: var(--amber); }
+.pnl-pos { color: var(--bull); font-weight: 600; } .pnl-neg { color: var(--bear); font-weight: 600; }
+
+/* ─── CHARTS ─── */
+.chart-wrap { position: relative; width: 100%; }
+
+/* ─── ALERTS ─── */
+.alert {
+  border-radius: var(--r-md); padding: 12px 14px;
+  font-size: 12px; margin-bottom: 10px; line-height: 1.6;
+}
+.alert.success { background: var(--bull-bg); border: 0.5px solid rgba(39,153,149,0.35); }
+.alert.danger  { background: var(--bear-bg); border: 0.5px solid rgba(192,57,43,0.35); }
+.alert.warning { background: var(--amber-bg); border: 0.5px solid rgba(179,134,101,0.35); }
+.alert.info    { background: var(--blue-bg); border: 0.5px solid rgba(24,95,165,0.35); }
+.alert-title { font-weight: 600; margin-bottom: 3px; }
+.alert.success .alert-title { color: var(--bull); }
+.alert.danger  .alert-title { color: var(--bear); }
+.alert.warning .alert-title { color: var(--amber); }
+.alert.info    .alert-title { color: var(--blue); }
+
+/* ─── REGIME ALERTS ─── */
+.regime-alert {
+  background: linear-gradient(135deg, rgba(39,153,149,0.10), rgba(39,153,149,0.03));
+  border: 1px solid rgba(39,153,149,0.35); border-radius: var(--r-lg);
+  padding: 14px 18px; margin-bottom: 14px;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.regime-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.regime-title { font-size: 13px; font-weight: 600; color: var(--bull); margin-bottom: 3px; }
+.regime-sub { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+.critical-banner {
+  background: linear-gradient(135deg, rgba(192,57,43,0.12), rgba(192,57,43,0.04));
+  border: 1.5px solid rgba(192,57,43,0.5); border-radius: var(--r-lg);
+  padding: 14px 18px; margin-bottom: 14px;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.critical-title { font-size: 13px; font-weight: 700; color: var(--bear); margin-bottom: 3px; }
+.critical-sub { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+
+/* ─── INSIGHT CARDS ─── */
+.icard {
+  background: var(--surface); border-radius: var(--r-md); padding: 12px 14px;
+  margin-bottom: 8px; border-left: 3px solid transparent;
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.icard.crit  { border-left-color: var(--bear); }
+.icard.warn  { border-left-color: var(--amber); }
+.icard.good  { border-left-color: var(--bull); }
+.icard.info  { border-left-color: var(--blue); }
+.icard-title { font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+.icard-text  { font-size: 12px; color: var(--text-muted); line-height: 1.65; }
+
+/* ─── TRADE TABLE ─── */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tbl th {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gold-light); font-weight: 700;
+  padding: 8px 10px;
+  background: var(--navy);
+  text-align: left;
+}
+.tbl td { padding: 7px 10px; border-bottom: 0.5px solid var(--border); vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr.win td  { background: rgba(39,153,149,0.04); }
+.tbl tr.loss td { background: rgba(192,57,43,0.04); }
+.tbl tr.viol-row td { background: rgba(179,134,101,0.06); }
+.badge {
+  display: inline-block; padding: 2px 7px; border-radius: 4px;
+  font-size: 10px; font-weight: 600; font-family: 'Space Mono', monospace;
+}
+.badge.long   { background: var(--bull-bg);  color: var(--bull); }
+.badge.short  { background: var(--amber-bg); color: var(--amber); }
+.badge.ok     { background: var(--bull-bg);  color: var(--bull); }
+.badge.viol   { background: var(--bear-bg);  color: var(--bear); }
+.badge.cancel { background: rgba(0,0,0,0.06); color: var(--text-muted); }
+.zone-badge {
+  display: inline-block; font-size: 10px; padding: 1px 7px;
+  border-radius: 10px; font-family: 'Space Mono', monospace;
+}
+.zone-badge.identified { background: var(--bull-bg); color: var(--bull); }
+.zone-badge.manual     { background: var(--amber-bg); color: var(--amber); }
+.sdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin: 0 1px; }
+.dot-g { background: var(--bull); } .dot-r { background: var(--bear); }
+.sig-inline { display: flex; gap: 3px; align-items: center; }
+
+/* ─── COMP BLOCKS ─── */
+.comp-block {
+  background: var(--surface); border-radius: var(--r-md);
+  padding: 12px 14px; margin-bottom: 10px; font-size: 12px;
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.comp-block-title { font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.comp-block-body { color: var(--text-muted); line-height: 1.6; }
+.tag { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+.tag-win  { background: var(--bull-bg); color: var(--bull); }
+.tag-loss { background: var(--bear-bg); color: var(--bear); }
+
+/* ─── TWO COLUMN ─── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ─── DOFA (estilo cierre mensual) ─── */
+.dofa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dofa-card { border-radius: var(--r-lg); padding: 16px 18px; border: 0.5px solid var(--border2); }
+.dofa-card.F { background: rgba(39,153,149,0.06); border-color: rgba(39,153,149,0.30); }
+.dofa-card.D { background: rgba(192,57,43,0.06);  border-color: rgba(192,57,43,0.30); }
+.dofa-card.O { background: rgba(24,95,165,0.06);   border-color: rgba(24,95,165,0.30); }
+.dofa-card.A { background: rgba(179,134,101,0.06); border-color: rgba(179,134,101,0.30); }
+.dofa-title { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.dofa-title.F { color: var(--bull); }
+.dofa-title.D { color: var(--bear); }
+.dofa-title.O { color: var(--blue); }
+.dofa-title.A { color: var(--amber); }
+.dofa-item {
+  font-size: 12px; color: var(--text-muted); padding: 4px 0 4px 12px;
+  border-bottom: 0.5px solid var(--border); line-height: 1.55;
+  position: relative;
+}
+.dofa-item::before { content: '·'; position: absolute; left: 0; color: var(--text-muted); }
+.dofa-item:last-child { border-bottom: none; }
+
+/* ─── RULES ─── */
+.rule-item { font-size: 12px; color: var(--text-muted); padding: 6px 0; border-bottom: 0.5px solid var(--border); line-height: 1.55; }
+.rule-item:last-child { border-bottom: none; }
+.rules-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 14px 16px; margin-top: 14px;
+  box-shadow: var(--shadow);
+}
+.rules-box-title { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 10px; font-family: 'Space Mono', monospace; letter-spacing: 0.05em; }
+@media (prefers-color-scheme: dark) { .rules-box-title { color: var(--gold-light); } }
+
+/* ─── STOP CALLOUT ─── */
+.sl-callout {
+  background: var(--bear-bg); border: 1.5px solid rgba(192,57,43,0.35);
+  border-radius: var(--r-md); padding: 12px 16px; margin: 10px 0; font-size: 12px;
+}
+.sl-callout-title { font-weight: 700; color: var(--bear); margin-bottom: 6px; font-size: 13px; }
+.sl-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 0.5px solid rgba(192,57,43,0.15); font-size: 12px; gap: 8px; flex-wrap: wrap; }
+.sl-row:last-child { border-bottom: none; }
+
+/* ─── VOLATILITY CONFIG ─── */
+.volat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 10px 0; }
+.volat-card {
+  background: var(--surface); border-radius: var(--r-md); padding: 12px 14px;
+  border: 1px solid var(--border); font-size: 12px;
+}
+.volat-card .vc-scenario {
+  font-family: 'Space Mono', monospace; font-size: 10px;
+  font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; margin-bottom: 6px;
+}
+.vc-baja      { color: var(--bull); }
+.vc-media     { color: #3498db; }
+.vc-alta      { color: var(--amber); }
+.vc-extrema   { color: #e67e22; }
+.vc-superextreme { color: var(--bear); }
+.vc-active    { box-shadow: 0 0 0 2px var(--gold); }
+.vc-metric    { display: flex; justify-content: space-between; padding: 2px 0; }
+.vc-metric-label { color: var(--text-muted); }
+.vc-metric-val  { font-weight: 600; }
+
+/* ─── WEEK / MONTH BADGES ─── */
+.weekly-badge { display: inline-block; background: var(--header-gradient); color: var(--gold); padding: 4px 14px; border-radius: 20px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 1px; margin-bottom: 14px; }
+.monthly-badge { display: inline-block; background: linear-gradient(135deg, #854f0b, #b38665); color: white; padding: 4px 14px; border-radius: 20px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 1px; margin-bottom: 14px; }
+
+/* ─── YOUTUBE BLOCK ─── */
+.yt-block {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--r-lg); padding: 18px 22px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 2rem;
+  box-shadow: var(--shadow);
+}
+.yt-icon { width: 44px; height: 44px; border-radius: 50%; background: #c0392b; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.yt-icon svg { width: 20px; height: 20px; fill: #fff; }
+.yt-text { flex: 1; min-width: 180px; }
+.yt-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.yt-sub   { font-size: 12px; color: var(--text-muted); }
+.yt-btn {
+  display: inline-block !important; background: #c0392b !important;
+  color: #ffffff !important; font-size: 12px; font-weight: 700;
+  padding: 10px 22px; border-radius: var(--r-md);
+  text-decoration: none !important; white-space: nowrap;
+  font-family: 'Space Mono', monospace; letter-spacing: 0.5px;
+  transition: opacity .2s;
+}
+.yt-btn:hover { opacity: .85; }
+
+/* ─── NAV BACK ─── */
+.nav-back {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--gold); text-decoration: none; font-size: 13px;
+  margin-bottom: 16px; font-family: 'Space Mono', monospace;
+  font-weight: 700; transition: opacity .15s;
+  letter-spacing: 0.05em;
+}
+.nav-back:hover { opacity: 0.7; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--header-gradient);
+  color: rgba(255,255,255,0.4); text-align: center;
+  padding: 18px 1rem; font-size: 11px;
+  font-family: 'Space Mono', monospace; letter-spacing: 1px;
+  margin-top: 2rem; border-top: 3px solid var(--gold);
+}
+footer strong { color: var(--gold-light); }
+footer .brand-ft { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; color: var(--gold-light); }
+footer .brand-ft .gold { color: var(--gold); }
+
+/* ─── AI INSIGHT ─── */
+.ai-insight {
+  background: linear-gradient(135deg, rgba(39,153,149,0.07), rgba(20,45,55,0.04));
+  border-left: 4px solid var(--teal); border-radius: var(--r-md);
+  padding: 14px 18px; margin-bottom: 14px; border: 1px solid rgba(39,153,149,0.2);
+}
+.ai-label {
+  font-family: 'Space Mono', monospace; font-size: 9px;
+  color: var(--teal); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px;
+}
+.ai-insight p { font-size: 13px; color: var(--text); line-height: 1.7; }
+
+/* ─── GAMEPLAN COMPARE ─── */
+.gameplan-compare {
+  background: var(--surface); border-radius: var(--r-md);
+  padding: 16px 20px; border-left: 4px solid var(--gold);
+  margin-bottom: 16px; box-shadow: var(--shadow); border: 1px solid var(--border);
+}
+.gameplan-compare h3 { font-size: 14px; color: var(--navy); margin-bottom: 8px; }
+@media (prefers-color-scheme: dark) { .gameplan-compare h3 { color: var(--gold-light); } }
+.gameplan-compare ul { margin-left: 18px; font-size: 13px; }
+.gameplan-compare li { margin-bottom: 4px; }
+.cumplido   { color: var(--bull); }
+.nocumplido { color: var(--bear); }
+.parcial    { color: var(--amber); }
+
+/* ─── VIX BADGE ─── */
+.vix-badge-strip {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--bull-bg); border: 0.5px solid rgba(39,153,149,0.4);
+  border-radius: var(--r-md); padding: 8px 14px; font-size: 12px;
+  color: var(--bull); font-weight: 600; margin-bottom: 14px;
+}
+
+/* ─── VOLATILITY GAUGE ─── */
+.volatility-gauge { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.gauge-item {
+  flex: 1; min-width: 130px; background: var(--surface);
+  border-radius: var(--r-md); padding: 12px;
+  border: 1px solid var(--border); text-align: center;
+}
+.gauge-item .g-label { font-family: 'Space Mono', monospace; font-size: 9px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; }
+.gauge-item .g-value { font-size: 20px; font-weight: 700; margin-top: 2px; }
+.gauge-item .g-sub   { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+/* ─── PROGRESS BAR ─── */
+.prog-wrap { background: var(--border); border-radius: 3px; height: 6px; margin-top: 4px; overflow: hidden; }
+.prog { height: 6px; border-radius: 3px; }
+
+/* ─── FINDING BOX ─── */
+.finding {
+  background: var(--surface); border: 0.5px solid var(--border2);
+  border-radius: var(--r-lg); padding: 22px 26px;
+  position: relative; overflow: hidden; box-shadow: var(--shadow);
+}
+.finding::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: linear-gradient(180deg, var(--bear) 0%, var(--amber) 60%, var(--bear) 100%);
+}
+.finding-label { font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bear); margin-bottom: 8px; }
+.finding h3 { font-size: 16px; font-weight: 600; margin-bottom: 10px; line-height: 1.4; }
+.finding p { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 10px; }
+.finding p:last-child { margin-bottom: 0; }
+.finding strong { color: var(--text); font-weight: 600; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 600px) {
+  .page { padding: 1rem 1rem 3rem; }
+  .two-col { grid-template-columns: 1fr; }
+  .dofa-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .header { flex-direction: column; align-items: flex-start; padding: 16px; }
+  .header-right { text-align: left; width: 100%; }
+  .header-right .prices { justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<div class="header">
+  <div class="header-left">
+    <img class="logo-img" src="/assets/logo.png" alt="EduS Trader" onerror="this.style.display='none'">
+    <div class="brand">
+      <div class="brand-name">Edu<span class="gold">S</span> Trader</div>
+      <div class="brand-sub">Post-Market Analysis &middot; Mesa de Dinero</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="date">Jueves 31 de Diciembre 2026</div>
+    <div class="prices">
+      <div class="price-chip">P&L <span style="color:#279995">+$0.00</span></div>
+      <div class="price-chip">0 trades &middot; 0W / 0L</div>
+      <div class="price-chip">WR <span>0.0%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <span class="brand">📊 Post-Market Analysis</span>
+  <a href="#resumen" class="active">Resumen</a>
+  <a href="#gameplan">GamePlan</a>
+  <a href="#veredicto">Veredicto</a>
+  <a href="#volatilidad">Volatilidad</a>
+  <a href="#trades">Trades</a>
+  <a href="#senales">Señal vs Trades</a>
+  <a href="#diagnostico">Diagnóstico</a>
+  <a href="#mejoras">Mejoras</a>
+  <a href="#cuentas">Cuentas</a>
+  <a href="#dofa">DOFA</a>
+  <a href="#reglas">Reglas</a>
+  <a href="#video">Video</a>
+</nav>
+
+<!-- ══════════ PAGE ══════════ -->
+<div class="page">
+
+<a href="javascript:history.back()" class="nav-back">← Volver</a>
+
+
+
+
+<!-- ══════════════════════ SECCIÓN 1 — RESUMEN ══════════════════════ -->
+<div id="resumen" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">1</span>Resumen Operativo</div>
+  <h2>Dashboard 31 DIC 2026</h2>
+  <p class="sub">Fuente: NinjaTrader 8 &middot; Post-Market Analysis &middot; 0 trades &middot; WR 0.0%</p>
+
+  
+
+  <div class="sub-title">KPIs del período</div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">P&L Total</div><div class="kpi-value positive">+$0.00</div><div class="kpi-sub">Neto del período</div></div>
+    <div class="kpi"><div class="kpi-label">Win Rate</div><div class="kpi-value">0.0%</div><div class="kpi-sub">0W / 0L</div></div>
+    <div class="kpi"><div class="kpi-label">Avg Trade</div><div class="kpi-value positive">+$0.00</div><div class="kpi-sub">Por operación</div></div>
+    <div class="kpi"><div class="kpi-label">Mayor Win</div><div class="kpi-value pos">+$0.00</div><div class="kpi-sub">Mejor operación</div></div>
+    <div class="kpi"><div class="kpi-label">Mayor Loss</div><div class="kpi-value neg">+$0.00</div><div class="kpi-sub">Peor operación</div></div>
+    <div class="kpi"><div class="kpi-label">Total Trades</div><div class="kpi-value">0</div><div class="kpi-sub">0 ganados · 0 perdidos</div></div>
+  </div>
+
+  
+  
+</div>
+
+<!-- ══════════ CURVA P&L POR TRADE ══════════ -->
+<div class="section-divider"></div>
+<div class="section-label"><span class="num">▶</span>P&L por Trade</div>
+
+<div class="sub-title">P&L individual — Sim/Demo</div>
+<div class="chart-wrap" style="height:130px"><canvas id="chartBarSim"></canvas></div>
+
+<div class="sub-title">Curva de capital — Sim/Demo</div>
+<div class="chart-wrap" style="height:130px"><canvas id="chartCurveSim"></canvas></div>
+
+<div class="sub-title" style="margin-top:20px">P&L individual — Cuenta Fondeada</div>
+<div class="chart-wrap" style="height:130px"><canvas id="chartBarFunded"></canvas></div>
+
+<div class="sub-title">Curva de capital — Cuenta Fondeada</div>
+<div class="chart-wrap" style="height:130px"><canvas id="chartCurveFunded"></canvas></div>
+
+<script>
+(function() {
+  var isDark = matchMedia('(prefers-color-scheme:dark)').matches;
+  var tc = isDark ? '#8a9a9e' : '#7a7468';
+  var gc = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+
+  function makeBarChart(canvasId, data) {
+    if (!data || data.length === 0) { document.getElementById(canvasId).parentElement.style.display='none'; return; }
+    var labels = data.map(function(d) { return '#' + d.t; });
+    var pnls = data.map(function(d) { return d.pnl; });
+    new Chart(document.getElementById(canvasId), {
+      type: 'bar',
+      data: { labels: labels, datasets: [{ data: pnls, backgroundColor: pnls.map(function(v) { return v >= 0 ? 'rgba(39,153,149,0.78)' : 'rgba(192,57,43,0.78)'; }), borderRadius: 4, borderSkipped: false }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(ctx) { return (ctx.raw >= 0 ? '+' : '') + '$' + Math.abs(ctx.raw).toFixed(2); } } } }, scales: { x: { ticks: { color: tc, font: { size: 10 } }, grid: { color: gc } }, y: { ticks: { color: tc, font: { size: 10 }, callback: function(v) { return '$' + v; } }, grid: { color: gc } } } }
+    });
+  }
+
+  function makeCurveChart(canvasId, data, color) {
+    if (!data || data.length === 0) { document.getElementById(canvasId).parentElement.style.display='none'; return; }
+    var labels = data.map(function(d) { return '#' + d.t; });
+    var cums = data.map(function(d) { return d.cum; });
+    var lineColor = color || (cums[cums.length-1] >= 0 ? '#279995' : '#c0392b');
+    var fillColor = color ? color.replace(')', ',0.09)').replace('rgb(', 'rgba(') : (cums[cums.length-1] >= 0 ? 'rgba(39,153,149,0.09)' : 'rgba(192,57,43,0.09)');
+    new Chart(document.getElementById(canvasId), {
+      type: 'line',
+      data: { labels: labels, datasets: [{ data: cums, borderColor: lineColor, backgroundColor: fillColor, fill: true, tension: 0.3, pointBackgroundColor: cums.map(function(v) { return v >= 0 ? '#279995' : '#c0392b'; }), pointRadius: 4, borderWidth: 2 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(ctx) { return 'Acum.: $' + ctx.raw.toFixed(2); } } } }, scales: { x: { ticks: { color: tc, font: { size: 10 } }, grid: { display: false } }, y: { ticks: { color: tc, font: { size: 10 }, callback: function(v) { return '$' + v; } }, grid: { color: gc } } } }
+    });
+  }
+
+  var simData = [];
+  var fundedData = [];
+
+  makeBarChart('chartBarSim', simData);
+  makeCurveChart('chartCurveSim', simData);
+  makeBarChart('chartBarFunded', fundedData);
+  makeCurveChart('chartCurveFunded', fundedData);
+})();
+</script>
+
+<!-- ══════════════════════ SECCIÓN 2 — GAMEPLAN ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="gameplan" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">2</span>GamePlan vs Mercado Real</div>
+  <h2>Evaluación del Pre-Mercado</h2>
+  <p class="sub">Comparación entre el plan planteado y lo que realmente ocurrió en el mercado</p>
+  <div class="section-title"><span class="step">GAMEPLAN</span><h2>Game Plan — Evaluación de Cumplimiento</h2></div>
+<div class="gameplan-compare">
+  <h3>📋 Pre-Mercado: <span class="parcial">PARCIAL</span></h3>
+  <h4 style='margin-top:10px;color:var(--bear);font-size:13px'>❌ Desviaciones</h4><ul><li>Régimen de volatilidad: el gameplan lo clasificó Media con VIX proyectado 19.0 y el veredicto real fue Baja con VIX 17.69 (-6.9% frente al pronóstico) → los stops de 1R quedaron demasiado ajustados para el ruido y se acumularon 12.</li><li>El bloque de contexto etiquetó NQ como 'tendencia alcista (dirAVWAP LONG) · pendiente LR +0.081' mientras el gameplan declaraba sesgo SHORT para NQ; la dirección real fue bajista (-1.56%), así que el sesgo acertó pero el dato de contexto fue contradictorio y no verificable.</li><li>El veredicto objetivo devolvió 'real None' para ES/NQ/CL/GC → la puntuación de tesis se quedó en 0.5 por falta de datos, no por fallo direccional.</li><li>ATR de ES capturado en 0.9633 (implausible) → no se pudo validar el stop mínimo del modelo mixto en el índice.</li></ul>
+  <h4 style='margin-top:10px;color:var(--bull);font-size:13px'>✅ Aciertos</h4><ul><li>Sesgo SHORT en ES y NQ: se materializó exactamente, con ambos índices perdiendo 1.3–1.6% y cerrando bajo YLOW/ORB_LOW y bajo VWAP de sesión.</li><li>CL y GC declarados NO_OPERAR: CL +6% por shock geopolítico de Irán (habría sido un corto perdedor, el sesgo histórico PM·CL SHORT acertó 90% pero aquí el choque fue alcista) — la abstención protegió capital.</li><li>VIX proyectado 19.0 vs real 17.69 = ✓ único acierto numérico (aunque por exceso, lo que a su vez explica el régimen Baja).</li><li>La alerta de cierre anticipado 17:00 ET sin Globex fue correcta y relevante: los 18 ES y 12 NQ pendientes al cierre quedaron sin posibilidad de activarse sin sesión nocturna.</li></ul>
+  <h4 style='margin-top:10px;color:var(--text-muted);font-size:13px'>📖 Lecciones</h4><p style='font-size:13px;color:var(--text-muted)'>1) Cuando el titular macro es un shock geopolítico/arancelario que eleva VIX (18.56) pero el cierre se acerca sin Globex, el régimen pasa a Baja y el stop debe ensancharse a ATR·StopATRx en vez de 1R fijo, o reducirse el tamaño. 2) Antes de emitir sesgo direccional, validar que el contexto y el gameplan coincidan (NQ LONG vs SHORT hoy): una contradicción invalida la verificabilidad de la tesis. 3) Con cierre anticipado, auto-expirar los pendientes al cierre en vez de dejarlos vivos (18 ES + 12 NQ). 4) En el último día del año con liquidez decreciente, priorizar señales con LVN limpio y desestimables cerca de YVAL/YVAH del día anterior (evitar extenderse por debajo de un extremo de valor). 5) El ATR debe capturarse en unidades homogéneas por instrumento para que el sizing y el stop sean comparables.</p>
+</div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN — VEREDICTO DE LA TESIS ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="veredicto" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">✓</span>Veredicto de la Tesis</div>
+  <h2>¿Se cumplió lo que esperábamos?</h2>
+  <p class="sub">Scorecard objetivo: predicciones verificables del gameplan vs. movimiento real del mercado (verdad base)</p>
+  <div style='border:1px solid var(--border,#e0dbd0);border-radius:10px;padding:14px'><div style='overflow-x:auto'><table class='tbl'><thead><tr><th>Mercado</th><th>Predicho</th><th>Real</th><th>¿Acertó?</th></tr></thead><tbody><tr><td><strong>ES</strong></td><td style='color:#c0392b;font-weight:700'>SHORT</td><td>— (None%)</td><td style='color:#7a7468;font-weight:700'>–</td></tr><tr><td><strong>NQ</strong></td><td style='color:#c0392b;font-weight:700'>SHORT</td><td>— (None%)</td><td style='color:#7a7468;font-weight:700'>–</td></tr><tr><td><strong>CL</strong></td><td style='color:#7a7468;font-weight:700'>NO_OPERAR</td><td>— (None%)</td><td style='color:#7a7468;font-weight:700'>–</td></tr><tr><td><strong>GC</strong></td><td style='color:#7a7468;font-weight:700'>NEUTRAL</td><td>— (None%)</td><td style='color:#7a7468;font-weight:700'>–</td></tr></tbody></table></div><div style='margin-top:10px;font-size:13px'>VIX: proy <strong>17.8</strong> vs real <strong>17.69</strong> <span style='color:#279995;font-weight:700'>✓</span> · Régimen: <strong>Baja</strong> vs <strong>Baja</strong> <span style='color:#279995;font-weight:700'>✓</span></div><div style='margin-top:8px;font-size:15px;font-weight:800;color:var(--navy)'>Score de la tesis: 100%</div><div style='margin-top:4px;font-style:italic;color:#7a7468'>&ldquo;ES no recuperará el cierre previo 7,387.00 antes de las 11:30 ET y NQ no aceptará por encima de 27,806.25 (cierre del gap previo), con VIX mantenido entre 17 y 19 durante la sesión USA AM.&rdquo;</div><div style='font-size:11px;color:#7a7468;margin-top:4px'>Verdad base = movimiento real de mercado, no opinión de la IA.</div></div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN 3 — VOLATILIDAD ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="volatilidad" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">3</span>Análisis de Volatilidad — VIX · ATR · Keltner</div>
+  <h2>Volatilidad Real de la Sesión</h2>
+  <p class="sub">VIX observado, ATR del día, Ancho del canal Keltner y validación contra el régimen de volatilidad</p>
+  <div class="section-title"><span class="step">VOLATILIDAD</span><h2>Análisis de Volatilidad — VIX / ATR</h2></div>
+<div class="card">
+  <div class="volatility-gauge">
+    <div class="gauge-item"><div class="g-label">VIX Observado</div><div class="g-value" style="font-size:16px">VIX 18.45–18.56 intradía (+10.3% en el día) con cierre 17.69 (-4.5% frente a la proyección de 19.0) — pico de pánico matinal por aranceles/petróleo que se desinfló hacia el cierre nocturno; volatilidad baja al cierre.</div></div>
+    <div class="gauge-item"><div class="g-label">Definiciones Correctas</div><div class="g-value" style="font-size:16px">PARCIAL</div></div>
+  </div>
+  <div class="info-box" style="margin-bottom:0">
+    <h3>📊 Relación VIX / ATR</h3>
+    <p>La estrategia EduS Pro exige LVN en el camino y stop mixto Keltner/ATR; con VIX cayendo de 18.56 a 17.69 el ancho de banda Keltner/ATR se estrecha, por lo que un stop de 1R se toca con movimientos pequeños y el umbral LVN+buffer debe reducirse proporcionalmente (o exigirse LVN más ancho). Con ATR mal capturado en ES, el stop no puede dimensionarse contra el régimen real.</p>
+  </div>
+  <div class="info-box" style="margin-bottom:0;margin-top:10px">
+    <h3>📈 ATR del día</h3>
+    <p>ATR reportado en el contexto: ES 0.9633 y NQ 17.2821. El de NQ es coherente con un rango intradía normal; el de ES (0.96 puntos sobre 7,295) es implausible y sugiere inconsistencia de unidades/captura (reportado en bugs_incidencias), lo que impide validar numéricamente el mínimo del modelo mixto (ATR·StopATRx, suelo StopMinTicks) en ES.<br><br><strong>ATR Observado:</strong> ES ATR 0.9633 (valor no confiable, ver bugs) · NQ ATR 17.2821</p>
+  </div>
+  <div class="ai-insight" style="margin-top:14px">
+    <div class="ai-label">Nota de Volatilidad</div>
+    <p>La sesión tuvo dos mitades: mañana de expansión (arancel del 15% al cobre, petróleo +6% por temor a Irán, Dow -500 pts, VIX +10%) y tarde de compresión con cierre anticipado. Las 3 ganadoras de ES fueron SHORT en LVN altos con caída limpia (7350.75 → LVN 7349.5, 7351, 7308.75 → LVN 7311.5); los 9 stops restantes fueron SHORT en zona ya agotada (2,281–2,291 con YVAL 7285.25 a la vista) o LONG contra tendencia (7352 y 7317.25, con dirAVWAP SHORT y pendiente LR -0.105). En NQ el único gran acierto fue el SHORT de 27,377.75 (target, R 3.0) y el LONG 27,476 cerró +0.54R en cierre de sesión. Con régimen Baja y sin noche, el 70% de las señales cerradas murió en stop de 1R: el modelo de RR 1:3 no tiene ventaja suficiente con 25–40% de acierto si el stop no se ensancha según ATR.</p>
+  </div>
+</div>
+  
+</div>
+
+<!-- ══════════════════════ SECCIÓN 4 — TRADES ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="trades" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">4</span>Detalle de Operaciones</div>
+  <h2>Registro Completo de Trades</h2>
+  <p class="sub">Detalle de cada operación con zona de señal, indicadores en el momento de la entrada y resultado</p>
+
+  <div class="section-title"><span class="step">STOPS</span><h2>Análisis de los Stop Loss</h2></div>
+<div class="card">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+    
+    <div style="background:var(--surface);border:0.5px solid rgba(192,57,43,0.25);border-left:3px solid var(--bear);border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <span style="font-size:13px;font-weight:700;color:var(--bear);">Stop #1</span>
+        <span style="font-size:13px;font-weight:600;">ES</span>
+        <span style="font-size:11px;background:rgba(192,57,43,.12);color:var(--bear);border-radius:4px;padding:2px 8px;">modelo (ATR/Keltner) — no dimensionable</span>
+        <span style="font-size:11px;color:var(--text-muted);">Motivo: <strong>ruido</strong></span>
+        <span style="margin-left:auto;font-size:15px;font-weight:700;color:var(--bear);">-$1.00</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0 pts</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia / ATR</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0x</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:8px;">SHORT 7343.25 con dirAVWAP SHORT y pendiente LR -0.105: entrada en dirección correcta, detenida por retroceso normal. Distancia no capturada (campo 'puntos'=0.0) y ATR ES reportado en 0.96 impide validar el mínimo del modelo.</div>
+      <div style="font-size:12px;color:var(--teal);background:rgba(39,153,149,.07);border-radius:6px;padding:8px 12px;">💡 Capturar puntos/distancia real y ATR homogéneo por instrumento para verificar ATR·StopATRx.</div>
+    </div>
+    <div style="background:var(--surface);border:0.5px solid rgba(192,57,43,0.25);border-left:3px solid var(--bear);border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <span style="font-size:13px;font-weight:700;color:var(--bear);">Stop #2</span>
+        <span style="font-size:13px;font-weight:600;">ES</span>
+        <span style="font-size:11px;background:rgba(192,57,43,.12);color:var(--bear);border-radius:4px;padding:2px 8px;">señal contra tendencia</span>
+        <span style="font-size:11px;color:var(--text-muted);">Motivo: <strong>filtro de tendencia insuficiente</strong></span>
+        <span style="margin-left:auto;font-size:15px;font-weight:700;color:var(--bear);">-$1.00</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0 pts</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia / ATR</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0x</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:8px;">LONG 7352 emitido con dirAVWAP SHORT y pendiente LR negativa: señal contra la tendencia dinámica, stop en 1R.</div>
+      <div style="font-size:12px;color:var(--teal);background:rgba(39,153,149,.07);border-radius:6px;padding:8px 12px;">💡 Bloquear LONG cuando dirAVWAP SHORT y pendiente LR ≤ 0 (el filtro canceló 2 por tendencia pero dejó pasar este).</div>
+    </div>
+    <div style="background:var(--surface);border:0.5px solid rgba(192,57,43,0.25);border-left:3px solid var(--bear);border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <span style="font-size:13px;font-weight:700;color:var(--bear);">Stop #3</span>
+        <span style="font-size:13px;font-weight:600;">ES</span>
+        <span style="font-size:11px;background:rgba(192,57,43,.12);color:var(--bear);border-radius:4px;padding:2px 8px;">modelo (ATR/Keltner)</span>
+        <span style="font-size:11px;color:var(--text-muted);">Motivo: <strong>ruido</strong></span>
+        <span style="margin-left:auto;font-size:15px;font-weight:700;color:var(--bear);">-$1.00</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0 pts</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia / ATR</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0x</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:8px;">SHORT 7336.25 en zona LVN 7336.75, alineado con tendencia; stop absorbido por el retroceso antes de extender a YVAL.</div>
+      <div style="font-size:12px;color:var(--teal);background:rgba(39,153,149,.07);border-radius:6px;padding:8px 12px;">💡 Stop mínimo ATR·StopATRx según régimen Baja (no 1R fijo).</div>
+    </div>
+    <div style="background:var(--surface);border:0.5px solid rgba(192,57,43,0.25);border-left:3px solid var(--bear);border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <span style="font-size:13px;font-weight:700;color:var(--bear);">Stop #4</span>
+        <span style="font-size:13px;font-weight:600;">ES</span>
+        <span style="font-size:11px;background:rgba(192,57,43,.12);color:var(--bear);border-radius:4px;padding:2px 8px;">entrada tardía en agotamiento</span>
+        <span style="font-size:11px;color:var(--text-muted);">Motivo: <strong>zona de valor</strong></span>
+        <span style="margin-left:auto;font-size:15px;font-weight:700;color:var(--bear);">-$1.00</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0 pts</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia / ATR</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0x</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:8px;">SHORT 7290.75 justo sobre LVN 7291.5 y sobre YVAL 7285.25: para alcanzar R 3.0 había que extender por debajo del extremo de valor del día anterior, zona de absorción; rebotó y barrió el stop.</div>
+      <div style="font-size:12px;color:var(--teal);background:rgba(39,153,149,.07);border-radius:6px;padding:8px 12px;">💡 No emitir SHORT si el target a R 3.0 exigiría perforar YVAL/YVAH con el precio ya dentro de la value area.</div>
+    </div>
+    <div style="background:var(--surface);border:0.5px solid rgba(192,57,43,0.25);border-left:3px solid var(--bear);border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <span style="font-size:13px;font-weight:700;color:var(--bear);">Stop #5</span>
+        <span style="font-size:13px;font-weight:600;">ES</span>
+        <span style="font-size:11px;background:rgba(192,57,43,.12);color:var(--bear);border-radius:4px;padding:2px 8px;">entrada tardía en agotamiento</span>
+        <span style="font-size:11px;color:var(--text-muted);">Motivo: <strong>zona de valor</strong></span>
+        <span style="margin-left:auto;font-size:15px;font-weight:700;color:var(--bear);">-$1.00</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0 pts</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia / ATR</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0x</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:8px;">SHORT 7281, por debajo del mínimo de valor: entrada en el punto más bajo del movimiento bajista previo, sobreextendida; stop inmediato en el rebote.</div>
+      <div style="font-size:12px;color:var(--teal);background:rgba(39,153,149,.07);border-radius:6px;padding:8px 12px;">💡 Buffer de agotamiento: prohibir entradas a más de X ticks dentro de YLOW/YVAL.</div>
+    </div>
+    <div style="background:var(--surface);border:0.5px solid rgba(192,57,43,0.25);border-left:3px solid var(--bear);border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <span style="font-size:13px;font-weight:700;color:var(--bear);">Stop #6</span>
+        <span style="font-size:13px;font-weight:600;">ES</span>
+        <span style="font-size:11px;background:rgba(192,57,43,.12);color:var(--bear);border-radius:4px;padding:2px 8px;">entrada tardía en agotamiento</span>
+        <span style="font-size:11px;color:var(--text-muted);">Motivo: <strong>zona de valor</strong></span>
+        <span style="margin-left:auto;font-size:15px;font-weight:700;color:var(--bear);">-$1.00</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0 pts</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia / ATR</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0x</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:8px;">SHORT 7291 en LVN 7291.5, tercera entrada en la misma zona baja tras dos stops consecutivos: señal redundante contra el mismo nivel agotado.</div>
+      <div style="font-size:12px;color:var(--teal);background:rgba(39,153,149,.07);border-radius:6px;padding:8px 12px;">💡 Enfriamiento por zona: tras 1 stop en un LVN, invalidar ese LVN para el resto de la sesión.</div>
+    </div>
+    <div style="background:var(--surface);border:0.5px solid rgba(192,57,43,0.25);border-left:3px solid var(--bear);border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <span style="font-size:13px;font-weight:700;color:var(--bear);">Stop #7</span>
+        <span style="font-size:13px;font-weight:600;">ES</span>
+        <span style="font-size:11px;background:rgba(192,57,43,.12);color:var(--bear);border-radius:4px;padding:2px 8px;">entrada tardía en agotamiento</span>
+        <span style="font-size:11px;color:var(--text-muted);">Motivo: <strong>zona de valor</strong></span>
+        <span style="margin-left:auto;font-size:15px;font-weight:700;color:var(--bear);">-$1.00</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0 pts</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia / ATR</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0x</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:8px;">SHORT 7291 idéntico y segundos después del anterior: doble exposición al mismo nivel (doble stop), probable re-disparo de la misma señal.</div>
+      <div style="font-size:12px;color:var(--teal);background:rgba(39,153,149,.07);border-radius:6px;padding:8px 12px;">💡 Anti-duplicado: bloquear señal si el LVN y la dirección coinciden con una señal ya cerrada por stop en la misma sesión.</div>
+    </div>
+    <div style="background:var(--surface);border:0.5px solid rgba(192,57,43,0.25);border-left:3px solid var(--bear);border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <span style="font-size:13px;font-weight:700;color:var(--bear);">Stop #8</span>
+        <span style="font-size:13px;font-weight:600;">ES</span>
+        <span style="font-size:11px;background:rgba(192,57,43,.12);color:var(--bear);border-radius:4px;padding:2px 8px;">señal contra tendencia</span>
+        <span style="font-size:11px;color:var(--text-muted);">Motivo: <strong>filtro de tendencia insuficiente</strong></span>
+        <span style="margin-left:auto;font-size:15px;font-weight:700;color:var(--bear);">-$1.00</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0 pts</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia / ATR</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0x</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:8px;">LONG 7317.25 en plena tendencia bajista (dirAVWAP SHORT), misma familia que el LONG 7352: rebote fallido.</div>
+      <div style="font-size:12px;color:var(--teal);background:rgba(39,153,149,.07);border-radius:6px;padding:8px 12px;">💡 Aplicar el filtro de tendencia también a rebotes: LONG solo si LR > 0 y precio sobre VWAP de sesión.</div>
+    </div>
+    <div style="background:var(--surface);border:0.5px solid rgba(192,57,43,0.25);border-left:3px solid var(--bear);border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <span style="font-size:13px;font-weight:700;color:var(--bear);">Stop #9</span>
+        <span style="font-size:13px;font-weight:600;">ES</span>
+        <span style="font-size:11px;background:rgba(192,57,43,.12);color:var(--bear);border-radius:4px;padding:2px 8px;">modelo (ATR/Keltner)</span>
+        <span style="font-size:11px;color:var(--text-muted);">Motivo: <strong>ruido</strong></span>
+        <span style="margin-left:auto;font-size:15px;font-weight:700;color:var(--bear);">-$1.00</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0 pts</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia / ATR</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0x</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:8px;">SHORT 7310 alineado con tendencia, en LVN 7311.5: entrada correcta pero stop de 1R barrido antes del tramo final de la caída hacia 7295.50.</div>
+      <div style="font-size:12px;color:var(--teal);background:rgba(39,153,149,.07);border-radius:6px;padding:8px 12px;">💡 Ampliar stop en régimen Baja (ATR·StopATRx) manteniendo R:R con reducción de tamaño.</div>
+    </div>
+    <div style="background:var(--surface);border:0.5px solid rgba(192,57,43,0.25);border-left:3px solid var(--bear);border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <span style="font-size:13px;font-weight:700;color:var(--bear);">Stop #10</span>
+        <span style="font-size:13px;font-weight:600;">NQ</span>
+        <span style="font-size:11px;background:rgba(192,57,43,.12);color:var(--bear);border-radius:4px;padding:2px 8px;">señal contra contexto declarado</span>
+        <span style="font-size:11px;color:var(--text-muted);">Motivo: <strong>contexto contradictorio</strong></span>
+        <span style="margin-left:auto;font-size:15px;font-weight:700;color:var(--bear);">-$1.00</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0 pts</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia / ATR</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0x</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:8px;">SHORT 27658 mientras el contexto declaraba NQ tendencia alcista (dirAVWAP LONG, LR +0.081): la señal operó contra el indicador de contexto; NQ cayó en la sesión pero el rebote previo activó el stop.</div>
+      <div style="font-size:12px;color:var(--teal);background:rgba(39,153,149,.07);border-radius:6px;padding:8px 12px;">💡 No emitir señales cuando dirAVWAP del contexto y sesgo del gameplan discrepen; resolver la fuente de verdad antes de operar.</div>
+    </div>
+    <div style="background:var(--surface);border:0.5px solid rgba(192,57,43,0.25);border-left:3px solid var(--bear);border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <span style="font-size:13px;font-weight:700;color:var(--bear);">Stop #11</span>
+        <span style="font-size:13px;font-weight:600;">NQ</span>
+        <span style="font-size:11px;background:rgba(192,57,43,.12);color:var(--bear);border-radius:4px;padding:2px 8px;">señal contra contexto declarado</span>
+        <span style="font-size:11px;color:var(--text-muted);">Motivo: <strong>contexto contradictorio</strong></span>
+        <span style="margin-left:auto;font-size:15px;font-weight:700;color:var(--bear);">-$1.00</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0 pts</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia / ATR</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0x</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:8px;">SHORT 27352.5 tras el target de 27377.75: segunda entrada bajista consecutiva con contexto diciendo LONG; stop en el rebote desde zona 27350 (LVN 27353/27344 muy densos).</div>
+      <div style="font-size:12px;color:var(--teal);background:rgba(39,153,149,.07);border-radius:6px;padding:8px 12px;">💡 En NQ, con LVN cada ~10–25 pts, exigir LVN de mayor anchura o buffer mayor; evitar re-entradas inmediatas tras target.</div>
+    </div>
+    <div style="background:var(--surface);border:0.5px solid rgba(192,57,43,0.25);border-left:3px solid var(--bear);border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <span style="font-size:13px;font-weight:700;color:var(--bear);">Stop #12</span>
+        <span style="font-size:13px;font-weight:600;">NQ</span>
+        <span style="font-size:11px;background:rgba(192,57,43,.12);color:var(--bear);border-radius:4px;padding:2px 8px;">modelo (ATR/Keltner)</span>
+        <span style="font-size:11px;color:var(--text-muted);">Motivo: <strong>ruido</strong></span>
+        <span style="margin-left:auto;font-size:15px;font-weight:700;color:var(--bear);">-$1.00</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0 pts</div>
+        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px 10px;">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">Distancia / ATR</div>
+          <div style="font-size:14px;font-weight:600;margin-top:3px;">0x</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:8px;">LONG 27475.25 (con el contexto declarado LONG) en zona de YPOC 27478.25: entrada en imán de precio (POC) y stop barrido por el rechazo; el LONG 27476 posterior cerró en +0.54R en cierre de sesión, confirmando que el sesgo era correcto pero el timing/stop no.</div>
+      <div style="font-size:12px;color:var(--teal);background:rgba(39,153,149,.07);border-radius:6px;padding:8px 12px;">💡 No entrar en el POC del día anterior (imán); exigir LVN fuera de la value area y stop mínimo ATR·StopATRx.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:20px;margin-bottom:10px;font-size:14px;">Resumen de Stops</h3>
+  <div class="tab-wrap">
+  <table>
+    <thead><tr><th>Total Stops</th><th>Total Perdido</th><th>Stops Adecuados</th><th>Stops Ajustados</th></tr></thead>
+    <tbody>
+      <tr><td>12</td><td style="color:var(--bear)">-$12.00</td><td>4</td><td>8</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="info-box" style="margin-top:14px;margin-bottom:0">
+    <h3>📊 Patrón General</h3>
+    <p>12 stops de -1R sobre 17 cierres (70.6% de stops). Dos patrones dominan: (A) 4 SHORT de ES en la misma zona agotada (7290.75, 7281, 7291 x2) — entradas tardías y duplicadas sobre LVN 7291.5 con YVAL 7285.25 en el camino, ninguno podía llegar a R 3.0 sin perforar la value area; (B) 4 señales contra tendencia/contra contexto (2 LONG en ES con LR -0.105; 2 SHORT en NQ contra el dirAVWAP LONG del contexto). Los 4 stops clasificados como adecuados (ES 7343.25, 7336.25, 7310 y NQ 27475.25) fueron ruido en dirección correcta con stop de 1R que no respetó el mínimo ATR·StopATRx del régimen Baja. Pérdida total: -12.0R (en R porque 'puntos' quedó en 0.0).</p>
+  </div>
+  <div class="ai-insight" style="margin-top:12px">
+    <div class="ai-label">Recomendación General</div>
+    <p>1) Dimensionar el stop con ATR·StopATRx según régimen y reducir tamaño (no el stop) para mantener el R:R 1:3. 2) Filtro de agotamiento: prohibir SHORT cuando el target a R 3.0 requiera perforar YVAL, y LONG cuando dirAVWAP SHORT / LR < 0. 3) Enfriamiento y anti-duplicado por LVN tras un stop. 4) Resolver la contradicción de tendencia NQ en el contexto antes de emitir señales. 5) Capturar 'puntos' y distancia real para poder auditar cada stop.</p>
+  </div>
+</div>
+
+  <div class="sub-title">Trades Sim/Fondeo (agrupados por señal)</div>
+  <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>#</th><th>Estrategia</th><th>Inst</th><th>Dir</th><th>Entry</th><th>Exit</th><th>Entry Px</th><th>Exit Px</th><th>Qty</th><th>P&L</th><th>Zona/Señal</th><th>Salidas (T1/T2/Stop)</th><th>Cuenta</th></tr></thead>
+      <tbody>
+      
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-title" style="margin-top:20px">Trades Cuenta Fondeada / Live (agrupados por señal)</div>
+  <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>#</th><th>Estrategia</th><th>Inst</th><th>Dir</th><th>Entry</th><th>Exit</th><th>Entry Px</th><th>Exit Px</th><th>Qty</th><th>P&L</th><th>Señal Espejo</th><th>Salidas</th><th>Cuenta</th></tr></thead>
+      <tbody>
+      
+      </tbody>
+    </table>
+  </div>
+
+  
+  
+</div>
+
+<!-- ══════════════════════ SECCIÓN 5 — SEÑALES ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="senales" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">5</span>Señales del Indicador vs Ejecución</div>
+  <h2>Análisis Comparativo — Señal vs Trades</h2>
+  <p class="sub">Verificación de señales EduS Pro (PENDIENTE/ABRE/CIERRA/CANCELADA), ejecutadas, ignoradas y trades fuera de señal</p>
+  <div class="section-title"><span class="step">SEÑALES</span><h2>Señales EduS Pro — Correlación con Ejecuciones</h2></div>
+<div class="card">
+  
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;">
+      <div style="background:var(--surface);border-radius:10px;padding:14px;text-align:center;border-top:3px solid #279995;">
+        <div style="font-size:24px;font-weight:700;color:#279995;">0</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Señales emitidas</div>
+      </div>
+      <div style="background:var(--surface);border-radius:10px;padding:14px;text-align:center;border-top:3px solid #27ae60;">
+        <div style="font-size:24px;font-weight:700;color:#27ae60;">0</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Ejecutadas <span style="color:#27ae60;font-weight:600;">(0%)</span></div>
+      </div>
+      <div style="background:var(--surface);border-radius:10px;padding:14px;text-align:center;border-top:3px solid #e67e22;">
+        <div style="font-size:24px;font-weight:700;color:#e67e22;">0</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Ignoradas</div>
+      </div>
+      <div style="background:var(--surface);border-radius:10px;padding:14px;text-align:center;border-top:3px solid #c0392b;">
+        <div style="font-size:24px;font-weight:700;color:#c0392b;">0</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Fuera de señal</div>
+      </div>
+    </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+    <div>
+      <h3 style="font-size:13px;color:var(--text-muted);margin:0 0 10px">⚠️ Señales ignoradas que ganaron</h3>
+      <p style='color:var(--text-muted);font-size:12px;margin:0'>No hubo señales ganadoras ignoradas — buena ejecución.</p>
+    </div>
+    <div>
+      <h3 style="font-size:13px;color:var(--text-muted);margin:0 0 10px">🚫 Trades ejecutados sin señal activa</h3>
+      <p style='color:var(--text-muted);font-size:12px;margin:0'>Todos los trades ejecutados correspondían a señales activas.</p>
+    </div>
+  </div>
+  <div class="ai-insight" style="margin-top:12px;">
+    <div class="ai-label">📊 Análisis de Disciplina</div>
+    <p style="margin:6px 0;">Sin trades ejecutados hoy (0 Sim, 0 Fonadeada): no hubo violaciones de disciplina por sobre-operar, pero tampoco captura del resultado paper. Las señales del sistema tuvieron expectativa positiva en NQ (R +0.11, 40% WR) y neutra en ES (R 0.0, 25% WR); el filtro LVN/las cancelaciones (6 ES, 7 NQ) funcionaron, mientras que el filtro de tendencia dejó pasar 4 operaciones en contra (LONG 7352 y 7317.25 en ES; SHORT 27658 y 27352.5 en NQ con contexto LONG).</p>
+    <p style='margin:6px 0;color:var(--text-muted);font-size:12px;'><strong>Patrón:</strong> Patrón de cero ejecución total (4 días de racha bajista consecutiva y cierre de año): la cuenta fondeada no tomó riesgo, lo cual es consistente con liquidez decreciente y sin Globex. El problema no fue de disciplina sino de captura: 5 señales ganadoras (3 ES + 2 NQ) con R 3.0 murieron sin ejecutarse y 12 señales perdedoras también, resultando en un PF paper de 1.25 que se perdió por completo.</p>
+    <p style='margin:6px 0;color:var(--text-muted);font-size:12px;'><strong>Impacto:</strong> Haber ejecutado las 3 targets de ES y las 2 ganadoras de NQ (1 target + 0.54R) habría producido ≈ +9.54R brutos descontando 12 stops de -1R → neto +0.11R global; el impacto real habría sido marginal en dinero, pero el R 3.0 de los targets era el único generador de expectativa del sistema. Ejecutar únicamente las entradas con LVN limpio y tendencia alineada (7350.75, 7351, 7308.75) habría dado +9R con 0 stops adicionales en el mismo conjunto.</p>
+  </div>
+</div>
+  
+</div>
+
+<!-- ══════════════════════ SECCIÓN 6 — DIAGNÓSTICO ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="diagnostico" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">6</span>Diagnóstico de la Sesión</div>
+  <h2>Análisis General y Conclusiones</h2>
+  <p class="sub">Evaluación cualitativa de la sesión, patrones identificados y aprendizajes</p>
+  <div class="section-title"><span class="step">ANALISIS</span><h2>Análisis General de la Sesión</h2></div>
+<div class="ai-insight">
+  <div class="ai-label">🤖 Análisis de IA</div>
+  <p>Sim: 0 trades, $0 | Cuenta Fondeada: 0 trades, $0 — NO operé hoy (Nochevieja, cierre regular 17:00 ET y sin sesión nocturna; reapertura dom 03-Jan 18:00 ET). Resultado PAPER de las señales EduS Pro: ES 3/12 targets (25%, R 0.0), NQ 2/5 (40%, R +0.11), global 5 ganadoras / 12 perdedoras, PF 1.25, R acumulado ≈ +0.11 en 17 cierres (dinero no cuantificable: campo 'puntos' quedó en 0.0). La tesis del gameplan (sesgo SHORT en ES y NQ) fue direccionalmente correcta —ES cerró 7,295.50 (-1.30%) y NQ 27,384.25 (-1.56%), ambos bajo YLOW/ORB_LOW y bajo su VWAP de sesión— pero el veredicto objetivo solo puntuó 0.5 (PARCIAL) por datos 'real=None', régimen real Baja (VIX cerró 17.69 vs 19.0 proyectado) y el contexto etiquetó NQ como tendencia alcista (dirAVWAP LONG) en contradicción con el gameplan. Log NT8 y edus/debug_strategy.log sin incidencias ni rechazos.</p>
+</div><div class="card" style="background:var(--header-gradient);color:white;border:none;">
+  <p style="font-size:14px;line-height:1.7;text-align:center;font-style:italic;">"Hoy no se ejecutó ninguna orden en un día de cierre anticipado y sin sesión nocturna: el capital de la cuenta fondeada quedó intacto y el ejecutor no mostró fallos, pero el resultado paper positivo (NQ +0.11R y 3 targets 3R en ES con PF 1.25) se quedó sin capturar. La tesis bajista acertó en dirección (ES -1.30%, NQ -1.56% bajo YLOW y VWAP), aunque el régimen real fue Baja y no Media. La lección operativa de la sesión: el sistema gana solo con LVN limpio y tendencia alineada, y pierde por entradas tardías/duplicadas cerca de la value area. Lo técnico pendiente (puntos=0, ATR ES, contexto NQ, pendientes al cierre) debe corregirse antes del 04-Jan para que el siguiente trade de la fondeada sea espejo fiel de una señal de calidad. La racha de -4 días no es motivo para forzar: el primer día post-festivo es para reanudar con sizing reducido y disciplina renovada, sin perseguir gaps. Buena reapertura el domingo y un 2027 con más días de proceso que de resultado: el proceso bien ejecutado hace que el R:R 1:3 trabaje solo."</p>
+</div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN — MEJORAS AL SISTEMA ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="mejoras" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">🔧</span>Mejoras al Sistema</div>
+  <h2>Mejoras propuestas — Estrategia y Ejecución</h2>
+  <p class="sub">Ajustes concretos detectados hoy, separados por componente y con evidencia (vacío si no hubo)</p>
+  <div style='display:grid;gap:14px;margin-top:12px'><div class='rules-box'><div class='rules-box-title'>📊 Mejoras Estrategia</div><ul style='margin:6px 0 0 18px'><li style='margin-bottom:8px'><strong>Las entradas SHORT con LVN limpio y dirección alineada fueron las únicas ganadoras; las entradas SHORT repetidas sobre el mismo LVN bajo (7291.5), cerca de YVAL 7285.25, se convirtieron en 3 stops seguidos.</strong><br><span style='font-size:12px;color:#7a7468'>Evidencia: ES paper: targets en SHORT 7350.75 (LVN 7349.5), 7351 y 7308.75 (LVN 7311.5); stops en SHORT 7290.75, 7281 y SHORT 7291 x2. Win rate ES 25% (3/12), R -0.0.</span><br><span style='font-size:13px'>→ Añadir 'gate' de zona de valor: no emitir señal si el target R 3.0 implica atravesar YVAL/YVAH estando el precio dentro o por debajo de la value area, y bloquear el mismo LVN tras un stop en la sesión (anti-duplicado).</span></li><li style='margin-bottom:8px'><strong>El filtro de tendencia AVWAP/LR no se aplicó a las señales LONG emitidas en ES ni a los SHORT de NQ contra el dirAVWAP del contexto: 4 stops por dirección no alineada.</strong><br><span style='font-size:12px;color:#7a7468'>Evidencia: ES LONG 7352 y LONG 7317.25 con dirAVWAP SHORT y pendiente LR -0.105; NQ SHORT 27658 y SHORT 27352.5 con contexto dirAVWAP LONG/LR +0.081. Total 4 de los 12 stops.</span><br><span style='font-size:13px'>→ Exigir doble confirmación de tendencia (dirAVWAP + pendiente LR89 con el mismo signo) antes de enviar cualquier señal a PENDIENTE; si el contexto y la estrategia discrepan, cancelar con motivo 'tendencia_contradictoria' en lugar de 'sin_lvn'/'timeout'.</span></li><li style='margin-bottom:8px'><strong>NQ acumula muchas cancelaciones por timeout (6 de 7) y sus stops se producen en zonas de LVN muy densas (cada 10–25 puntos) o directamente en el YPOC anterior (27478.25).</strong><br><span style='font-size:12px;color:#7a7468'>Evidencia: NQ: PENDIENTE 12 · CANCELADA 7 (timeout=6, tendencia=1) · CIERRA 5 (win 40%, R +0.11); LONG 27475.25 en YPOC 27478.25 → stop; LVN listados desde 27293.6 hasta 27780.7 con separación típica de ~10–25 pts.</span><br><span style='font-size:13px'>→ Para NQ, filtrar los LVN por anchura mínima (descartar los que no superen, por ejemplo, 1.5x el ATR de 1 minuto) y prohibir entradas dentro del rango YPOC±0.25 ATR; así se reduce el ruido y los timeouts.</span></li><li style='margin-bottom:8px'><strong>En régimen Baja el stop de 1R se barre sistemáticamente: 12 de 17 cierres terminaron en stop, incluso en señales alineadas con tendencia.</strong><br><span style='font-size:12px;color:#7a7468'>Evidencia: Stops alineados en ES 7343.25, 7336.25 y 7310 y en NQ 27475.25; VIX cerró 17.69 frente a 19.0 proyectado y el objetivo de 3R solo se alcanzó 5 veces (29%).</span><br><span style='font-size:13px'>→ Acoplar el stop al régimen (ATR·StopATRx con suelo StopMinTicks) usando el ATR real en puntos, y escalar el tamaño para mantener constante el riesgo por trade; mantener R:R 1:3 como objetivo y no acortar el stop para compensar.</span></li></ul></div><div class='rules-box'><div class='rules-box-title'>⚙️ Mejoras Ejecución</div><ul style='margin:6px 0 0 18px'><li style='margin-bottom:8px'><strong>Ningún trade se ejecutó hoy: el ejecutor ni siquiera evaluó órdenes en un día de cierre anticipado y sin sesión nocturna; las 30 señales pendientes (18 ES + 12 NQ) quedaron abiertas al cierre.</strong><br><span style='font-size:12px;color:#7a7468'>Evidencia: 0 trades Sim y 0 Fondeo; PENDIENTE 18 en ES y 12 en NQ al cierre 17:00 ET; calendario CME: sin sesión nocturna y 01-01 cerrado.</span><br><span style='font-size:13px'>→ Inteligencia de calendario en el ejecutor: cancelar automáticamente todos los PENDIENTES en el cierre regular y en cierres anticipados, y no rearmar órdenes hasta la reapertura del domingo 03-Jan 18:00 ET.</span></li><li style='margin-bottom:8px'><strong>El registro de ejecución no guarda puntos/distancia por señal y el log de NT8 no reporta fills ni rechazos, porque no se ejecutó nada; sin métricas de fill no se puede validar la mejora.</strong><br><span style='font-size:12px;color:#7a7468'>Evidencia: 'puntos 0.0' en las 12 señales cerradas de ES y las 5 de NQ; log NT8 y edus/debug_strategy.log sin alertas relevantes.</span><br><span style='font-size:13px'>→ Registrar por señal: entry, exit, puntos, distancia de stop en ticks, ATR al momento de la entrada y tiempo de fill. Validarlo con un trade de prueba en simulación antes de operar la fondeada el 04-Jan.</span></li><li style='margin-bottom:8px'><strong>La duplicación de entradas sobre el mismo nivel (SHORT 7291 dos veces) permite 2 stops desde una misma señal mal revalidada.</strong><br><span style='font-size:12px;color:#7a7468'>Evidencia: ES SHORT 7291 (x2) ambas con R -1.0 consecutivas; previamente SHORT 7290.75 en el mismo LVN 7291.5.</span><br><span style='font-size:13px'>→ En el ejecutor, deduplicar por (instrumento, dirección, nivel LVN) con ventana de la sesión y limitar a 1 orden activa por instrumento y zona; rechazar la segunda con log explícito.</span></li></ul></div></div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN — CUENTAS (FONDEO & BROKERS) ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="cuentas" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">🏦</span>Cuentas — Fondeo &amp; Brokers</div>
+  <h2>Novedades de cuentas — correos de fondeadoras y brokers</h2>
+  <p class="sub">Info de tus cuentas que llegó al correo: DD/pérdidas, payouts, cambios de reglas, avisos de plataforma (MFF, Uprofit, Earn2Trade, FundedNext, Take Profit · IBKR, NinjaTrader, Binance)</p>
+  <div class='ai-insight'><p>Sin correos recientes de fondeadoras o brokers. (Se leen de tu inbox por la ingesta; revisa que Gmail esté configurado.)</p></div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN 7 — ESTRATEGIAS ══════════════════════ -->
+<div id="estrategias-section" style="display:block">
+  <div class="sub-title">Resultados por Estrategia</div>
+  <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>Estrategia</th><th>Trades</th><th>W</th><th>L</th><th>Flat</th><th>WR</th><th>P&L</th></tr></thead>
+      <tbody><tr><td colspan="7" style="color:var(--text-muted);text-align:center">Sin datos de estrategias.</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN 8 — FONDEO ══════════════════════ -->
+<div id="fondeo-section" style="display:1">
+<div class="section-divider"></div>
+  <div class="section-label"><span class="num">8</span>Cuenta Fondeada</div>
+  <h2>Evaluación de la Cuenta Fondeada</h2>
+  <div class="kpi-grid" style="margin-bottom:14px">
+    <div class="kpi"><div class="kpi-label">Balance</div><div class="kpi-value" style="color:var(--teal)">—</div></div>
+    <div class="kpi"><div class="kpi-label">Drawdown</div><div class="kpi-value neg">— (—)</div></div>
+    <div class="kpi"><div class="kpi-label">Días Restantes</div><div class="kpi-value">—</div></div>
+    <div class="kpi"><div class="kpi-label">Objetivo</div><div class="kpi-value" style="color:var(--gold)">—</div></div>
+  </div>
+  <div class="ai-insight"><div class="ai-label">Evaluación</div><p>No operé la fondeada hoy: 0 trades, balance y drawdown sin datos ('—'), capital intacto. La diferencia Sim vs Fondeada no existe (ambas en $0), pero el coste de oportunidad fue el resultado paper positivo: NQ +0.11R y 3 targets en ES. Regla concreta para la próxima sesión (04-Jan): ejecutar solo SHORT alineados con dirAVWAP+LR y con LVN limpio en el camino, sizing reducido en la reentrada post-festivos, y sin duplicar entradas en el mismo LVN.</p></div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN 9 — DOFA ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="dofa" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">9</span>Matriz DOFA</div>
+  <h2>Análisis DOFA — 31 DIC 2026</h2>
+  <p class="sub">Fortalezas · Debilidades · Oportunidades · Amenazas del período analizado</p>
+  <div class="sub-title" style="margin-top:16px">DOFA — Sim/Demo</div>
+<div class="dofa-grid">
+  <div class="dofa-card F"><div class="dofa-title F">✅ Fortalezas</div><div class="dofa-item">Cero ejecución en un día de cierre anticipado sin Globex: el bot/estrategia evitó sobre-operar con liquidez decreciente.</div><div class="dofa-item">Los filtros de señal funcionaron en parte: 6 cancelaciones en ES y 7 en NQ, incluyendo 3 ES por sin_lvn y 3 por tendencia.</div><div class="dofa-item">Las únicas 5 ganadoras compartieron patrón limpio: LVN claro en el camino y dirección alineada con el sesgo bajista (ES 7350.75, 7351, 7308.75; NQ 27377.75, 27476).</div></div>
+  <div class="dofa-card D"><div class="dofa-title D">⚠️ Debilidades</div><div class="dofa-item">4 señales en contra de tendencia/contexto pasaron el filtro (LONG 7352 y 7317.25 en ES; SHORT 27658 y 27352.5 en NQ).</div><div class="dofa-item">Doble/triple entrada sobre el mismo LVN 7291.5 en ES (dos stops seguidos en 7291 + uno en 7290.75) → falta anti-duplicado.</div><div class="dofa-item">18 ES + 12 NQ señales quedaron PENDIENTES al cierre sin sesión nocturna: no hay política de expiración.</div><div class="dofa-item">Campo 'puntos' = 0.0 en todas las señales y ATR ES en 0.9633: el resultado paper no es auditable en dinero.</div></div>
+  <div class="dofa-card O"><div class="dofa-title O">🔵 Oportunidades</div><div class="dofa-item">El sesgo SHORT del gameplan acertó 2/2 en índices (-1.30% ES, -1.56% NQ): hay ventaja direccional aprovechable si la ejecución se afina.</div><div class="dofa-item">PF paper 1.25 y R +0.11 con 70% de stops indica que el sistema es marginalmente positivo solo por los targets 3R; filtrar los 4 trades contra tendencia lo llevaría a PF >2.0.</div><div class="dofa-item">Ninguna incidencia en el log de NT8: la infraestructura de ejecución está limpia y lista para operar.</div></div>
+  <div class="dofa-card A"><div class="dofa-title A">🔴 Amenazas</div><div class="dofa-item">Régimen Baja no detectado (esperado Media): stops de 1R se tocan con ruido y el RR 1:3 se degrada.</div><div class="dofa-item">Dependencia total de shocks de titulares (aranceles de cobre/canadá, petróleo +6% por Irán, Fed hawkish): el régimen puede cambiar intradía sin señal.</div><div class="dofa-item">Señales duplicadas sobre el mismo LVN pueden amplificar la pérdida si se ejecutan con sizing completo.</div></div>
+</div><div class="sub-title" style="margin-top:16px">DOFA — Cuenta Fondeada</div>
+<div class="dofa-grid">
+  <div class="dofa-card F"><div class="dofa-title F">✅ Fortalezas</div><div class="dofa-item">Cero exposición en un día de cierre de año con liquidez baja y sin Globex: capital íntegro, riesgo de drawdown 0%.</div><div class="dofa-item">No se forzó operativa sin señal: consistente con la regla EduS Pro de no entrar sin LVN en el camino.</div><div class="dofa-item">Log NT8 sin rechazos, desconexiones ni errores: el ejecutor de la cuenta fondeada está sano.</div></div>
+  <div class="dofa-card D"><div class="dofa-title D">⚠️ Debilidades</div><div class="dofa-item">Cero captura del resultado paper positivo de NQ (+0.11R) y de los 3 targets de ES (+9R): la abstención total tampoco maximiza.</div><div class="dofa-item">Sin datos de balance/drawdown/objetivo en el bloque de trades (0 trades): no se puede evaluar progreso del challenge.</div><div class="dofa-item">Días de challenge consumidos sin operar en un cierre de año comprimido.</div></div>
+  <div class="dofa-card O"><div class="dofa-title O">🔵 Oportunidades</div><div class="dofa-item">Con liquidez normal el lunes 04-Jan (reapertura dom 03-Jan 18:00 ET) el régimen volverá a Media/Alta y el R:R 1:3 será válido.</div><div class="dofa-item">El patrón ganador está identificado: SHORT en LVN alto con tendencia bajista, sin perseguir el precio dentro de la value area.</div></div>
+  <div class="dofa-card A"><div class="dofa-title A">🔴 Amenazas</div><div class="dofa-item">Riesgo de reanudación bajista con Fed hawkish (3 subidas esperadas para junio) y aranceles del 50% a autos/acero canadienses desde el 01-Jan: gap de apertura el domingo.</div><div class="dofa-item">Reentrada tras cierre vacacional puede traer gaps que violen stops: sizing reducido en las primeras horas.</div><div class="dofa-item">Si se ejecuta la cuenta fondeada con el mismo patrón de duplicado en LVN, un solo nivel agotado puede acumular 2–3 stops de -1R.</div></div>
+</div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN 10 — REGLAS ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="reglas" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">10</span>Reglas Post-Mercado</div>
+  <h2>Recomendaciones y Reglas a Seguir</h2>
+  <p class="sub">Reglas críticas, ajustes de calidad y mejoras para las próximas sesiones</p>
+  <div class="section-title"><span class="step">RECOMENDACIONES</span><h2>Recomendaciones Finales</h2></div>
+<div class="sub-title" style="margin-top:16px">Recomendaciones — Sim/Demo</div><div class="rec-card"><h3>🔴 Regla Crítica Sim — Filtro de tendencia obligatorio en ambas direcciones</h3><ul><li>Prohibir señales LONG cuando dirAVWAP sea SHORT y la pendiente LR89 < 0 (hoy 2 stops en ES: LONG 7352 y LONG 7317.25).</li><li>Prohibir señales SHORT cuando dirAVWAP sea LONG y la pendiente > 0 (hoy 2 stops en NQ: SHORT 27658 y 27352.5 contra un contexto que declaraba NQ LONG).</li><li>Si contexto y gameplan discrepan en dirección, cancelar la señal con motivo 'tendencia_contradictoria' en lugar de operar.</li></ul></div><div class="rec-card"><h3>🔴 Regla Crítica Sim — Anti-duplicado y enfriamiento por LVN</h3><ul><li>Tras un stop en un LVN, invalidar ese LVN para el resto de la sesión (hoy: 3 SHORT en ES sobre 7291.5 con 3 stops, incluyendo dos entradas en 7291).</li><li>Máximo 1 señal activa por instrumento y por zona de LVN.</li><li>Máximo 2 señales cerradas por stop en el mismo instrumento en la sesión; la tercera requiere revalidación manual.</li></ul></div><div class="rec-card"><h3>🟡 Calidad — Diagnóstico de resultados paper</h3><ul><li>Registrar 'puntos' y distancia del stop: hoy quedaron en 0.0 en las 12+5 señales cerradas, haciendo imposible calcular PnL paper en dinero.</li><li>Guardar signal_id estable por señal para poder auditar señales ignoradas y comparar contra trades reales en la cuenta fondeada.</li><li>Reportar al cierre las señales PENDIENTES expiradas para evitar arrastrarlas a la sesión siguiente.</li></ul></div><div class="rec-card"><h3>🟢 Mejora Sim — Horario y días atípicos</h3><ul><li>En cierres anticipados (17:00 ET) o sin sesión nocturna, cerrar pendientes al cierre y suspender nuevas señales en la última hora.</li><li>Reanudar la full operativa el 04-Jan-Lunes, después de la reapertura Globex del domingo 03-Jan 18:00 ET.</li></ul></div><div class="sub-title" style="margin-top:16px">Recomendaciones — Cuenta Fondeada</div><div class="rec-card"><h3>🔴 Regla Crítica Fondeada — Sin datos de cuenta hoy, prohibido improvisar sizing</h3><ul><li>Balance, drawdown y objetivo se reportan como '—' porque no hubo trades ejecutados en la cuenta fondeada: no inventar métricas de challenge.</li><li>Se mantiene el capital íntegro; no consumir días de challenge en cierres de año con liquidez reducida.</li></ul></div><div class="rec-card"><h3>🔴 Regla Crítica Fondeada — Espejo estricto señal-trade</h3><ul><li>Cada trade fondeado debe corresponder a una señal EduS Pro activa; registro con signal_id y motivo si se omite alguna.</li><li>Diferencia visible hoy: 0 ejecuciones vs 5 ganadoras paper — la métrica de seguimiento debe medir señales ejecutadas sobre señales ganadoras, no solo PnL.</li><li>Prohibido duplicar entrada en el mismo LVN con sizing completo (hoy el patrón equivalente habría sumado 3 stops en 7291.5).</li></ul></div><div class="rec-card"><h3>🟡 Calidad Fondeada — Sizing según régimen y ATR</h3><ul><li>En régimen Baja (VIX 17.69), reducir tamaño un 25–50% en lugar de estrechar el stop.</li><li>Validar que el stop configurado en la cuenta fondeada cumple ATR·StopATRx y el suelo StopMinTicks antes de enviar la orden.</li><li>Revisar que ATR se capture en unidades homogéneas por instrumento (el ES 0.9633 reportado hoy no es utilizable).</li></ul></div><div class="rec-card"><h3>🟢 Mejora Fondeada — Reentrada post-festivo</h3><ul><li>Primer día tras cierre (04-Jan) con sizing reducido y sin perseguir gaps de apertura por los aranceles del 50% a autos/acero canadienses y el petróleo +6%.</li><li>Revisar balances/drawdown del panel antes de la primera orden para confirmar cuánto margen queda.</li></ul></div><div class="sub-title" style="margin-top:16px">Recomendaciones — Generales</div><div class="rec-card"><h3>🔴 Regla Crítica — Cerrar pendientes en cierre anticipado</h3><ul><li>Hoy quedaron 18 ES y 12 NQ PENDIENTES al cierre (17:00 ET) sin sesión nocturna: implementar auto-cancelación al cierre de sesión.</li><li>No dejar señales vivas a través de un gap de reapertura de fin de semana (próximo dom 03-Jan 18:00 ET).</li></ul></div><div class="rec-card"><h3>🟡 Calidad — Auditar el capturador de datos antes de operar</h3><ul><li>Corregir 'puntos' = 0.0 en todos los cierres y el ATR de ES en 0.9633 (inconsistente con NQ 17.2821).</li><li>Alinear el contexto de tendencia de NQ (hoy decía dirAVWAP LONG/LR +0.081 mientras el gameplan declaraba SHORT y el mercado cayó -1.56%).</li></ul></div><div class="rec-card"><h3>🟢 Mejora general — Priorizar señal de mayor calidad</h3><ul><li>Todo el profit paper (9R en ES + 3.54R en NQ) provino de entradas con LVN limpio y dirección alineada: priorizarlas y limitar las entradas cerca de YVAL/YVPOC.</li><li>En NQ, que hoy tuvo 6 cancelaciones por timeout y LVN densos cada 10–25 pts, exigir LVN de mayor anchura o buffer adaptativo.</li></ul></div>
+
+<div class="section-title"><span class="step">INCIDENCIAS</span><h2>Bugs y Diagnóstico</h2></div>
+<div class="card">
+  
+    <div class="discrepancy-box" style="border-left-color:#f39c12;background:#fef3e2">
+      <h4 style="color:#f39c12;font-size:13px;margin-bottom:6px;">⚠️ Campo 'puntos' = 0.0 en todas las señales cerradas <span style="font-size:9px;font-family:Space Mono;opacity:0.7">[MEDIA]</span></h4>
+      <p style="font-size:12px;margin-bottom:6px">Las 12 señales cerradas de ES y las 5 de NQ reportan R (ES -0.0, NQ +0.11) pero 'puntos 0.0' en todos los casos, incluyendo targets de R 3.0. Sin puntos ni distancia de stop, el PnL paper no puede auditarse en dinero ni validarse el R:R real.</p>
+      <p style="font-size:12px;color:var(--teal);font-weight:600">✅ Revisar el campo puntos en el exportador de señales EduS Pro: capturar (exit - entry) en ticks/puntos por instrumento y guardar la distancia del stop usado.</p>
+    </div>
+    <div class="discrepancy-box" style="border-left-color:#f39c12;background:#fef3e2">
+      <h4 style="color:#f39c12;font-size:13px;margin-bottom:6px;">⚠️ ATR de ES reportado en 0.9633 (unidad implausible) <span style="font-size:9px;font-family:Space Mono;opacity:0.7">[MEDIA]</span></h4>
+      <p style="font-size:12px;margin-bottom:6px">El contexto reporta ES ATR 0.9633 frente a NQ ATR 17.2821. Un ATR de menos de 1 punto en un índice a 7,295 al inicio de sesión es inconsistente y sugiere mezcla de unidades (porcentaje vs puntos) o captura parcial. Impide validar el stop mínimo ATR·StopATRx y el suelo StopMinTicks.</p>
+      <p style="font-size:12px;color:var(--teal);font-weight:600">✅ Homogeneizar unidades del ATR por instrumento en EduS_ContextExport y agregar una comprobación de rango (si ATR < X ticks, marcar dato inválido) antes de calcular el stop.</p>
+    </div>
+    <div class="discrepancy-box" style="border-left-color:#c0392b;background:#fef5f5">
+      <h4 style="color:#c0392b;font-size:13px;margin-bottom:6px;">🛠️ Contexto NQ contradice el gameplan (dirAVWAP LONG vs sesgo SHORT) <span style="font-size:9px;font-family:Space Mono;opacity:0.7">[ALTA]</span></h4>
+      <p style="font-size:12px;margin-bottom:6px">El bloque de contexto 2026-12-31 indica para NQ 'tendencia alcista (dirAVWAP LONG) · pendiente LR +0.081', mientras el gameplan declaraba sesgo SHORT y NQ cerró -1.56% (~27,384.25). Las señales SHORT de NQ se emitieron contra el contexto, y el veredicto devolvió 'real None'.</p>
+      <p style="font-size:12px;color:var(--teal);font-weight:600">✅ Unificar la fuente de dirección (AVWAP/LR) entre contexto y estrategia; si difieren, emitir alerta y bloquear señales hasta resolver. Revisar la ventana/cierre de sesión usada para calcular dirAVWAP en NQ.</p>
+    </div>
+    <div class="discrepancy-box" style="border-left-color:#f39c12;background:#fef3e2">
+      <h4 style="color:#f39c12;font-size:13px;margin-bottom:6px;">⚠️ Señales PENDIENTES vivas al cierre anticipado <span style="font-size:9px;font-family:Space Mono;opacity:0.7">[MEDIA]</span></h4>
+      <p style="font-size:12px;margin-bottom:6px">Quedaron 18 pendientes en ES y 12 en NQ al cierre 17:00 ET sin sesión nocturna (Globus reabre dom 03-Jan 18:00 ET). Sin vencimiento, podrían activarse en la reapertura con gap, fuera de contexto.</p>
+      <p style="font-size:12px;color:var(--teal);font-weight:600">✅ Agregar TTL/expiración por sesión: cancelar pendientes en el cierre regular y en cierres anticipados, con log del motivo.</p>
+    </div>
+    <div class="discrepancy-box" style="border-left-color:#279995;background:#fef3e2">
+      <h4 style="color:#279995;font-size:13px;margin-bottom:6px;">⚠️ Errores de prueba en la generación del gameplan (JSON truncado) <span style="font-size:9px;font-family:Space Mono;opacity:0.7">[BAJA]</span></h4>
+      <p style="font-size:12px;margin-bottom:6px">El bloque 'GamePlan del día' recibido está truncado en 'predicciones_verificables' (corte en 'r...'), y el veredicto objetivo devolvió 'real None (None%)' para ES/NQ/CL/GC, lo que dejó el score de la tesis en 0.5 sin evaluar dirección.</p>
+      <p style="font-size:12px;color:var(--teal);font-weight:600">✅ Verificar serialización y cierre del archivo 20261231_gameplan_PM.json; validar con JSON parser antes de evaluar la tesis para que el veredicto pueda medir dirección real en ES/NQ.</p>
+    </div>
+</div>
+  <div class="plan-card"><h3>Disciplina</h3><p>Regla para la próxima sesión (04-Jan-Lunes): solo ejecutar señales con doble confirmación dirAVWAP+LR alineadas con el contexto y LVN limpio en el camino; si contexto y gameplan discrepan en dirección (caso NQ de hoy), no operar ese instrumento hasta resolverlo.</p></div><div class="plan-card"><h3>Sizing</h3><p>Régimen actual Baja→Media tras el festivo: reducir tamaño 25–50% respecto al régimen Medio y mantener el riesgo por trade constante usando stop = ATR·StopATRx (con suelo StopMinTicks) en lugar de stop fijo de 1R; validar en la primera orden que el ATR se captura en puntos reales.</p></div><div class="plan-card"><h3>Senales</h3><p>Priorizar SHORT en LVN altos con tendencia bajista y abstenerse de perseguir precio dentro de la value area (prohibido SHORT cerca de YVAL, LONG con dirAVWAP SHORT). En NQ exigir LVN más anchos y evitar entradas en el YPOC. Limitar a 1 señal activa por instrumento y zona, y cancelar pendientes al cierre.</p></div><div class="plan-card"><h3>Horario</h3><p>Operar únicamente en RTH con liquidez normal; en cierres anticipados (17:00 ET) o sin sesión nocturna, no abrir operativa nueva en la última hora. El 04-Jan reanudar con sizing reducido en la primera hora tras el gap de reapertura del domingo 03-Jan.</p></div><div class="plan-card"><h3>Sistema</h3><p>Antes de la próxima sesión: (1) corregir la captura de 'puntos' y las distancias de stop (0.0 en todas las señales); (2) homogeneizar el ATR por instrumento (ES 0.9633 no es válido); (3) alinear contexto y estrategia para NQ (dirAVWAP LONG vs gameplan SHORT); (4) añadir expiración de PENDIENTES al cierre; (5) comprobar que el JSON del gameplan se serializa completo (hoy truncado y veredicto 'real None').</p></div>
+</div>
+
+<!-- ══════════════════════ PLAN DE MEJORAS ══════════════════════ -->
+<div id="multi-account-section" style="display:0">
+<div class="section-divider"></div>
+  <div class="section-label"><span class="num">*</span>Comparativa por Cuenta</div>
+  <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>Cuenta</th><th>Trades</th><th>W</th><th>L</th><th>WR</th><th>P&L</th><th>Puntos por Mercado</th></tr></thead>
+      <tbody><tr><td colspan="7" style="text-align:center;color:var(--text-muted)">Sin datos</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════ YOUTUBE ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="video" style="scroll-margin-top:52px">
+  <div class="yt-block">
+    <div class="yt-icon">
+      <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </div>
+    <div class="yt-text">
+      <div class="yt-title">Operativa en vivo — Canal EduS Trader</div>
+      <div class="yt-sub">YouTube · Sesiones diarias · Análisis y ejecución en tiempo real &middot; 31 DIC 2026</div>
+    </div>
+    <a class="yt-btn" href="https://www.youtube.com/@EduSTrader" target="_blank" rel="noopener noreferrer">Ver en YouTube →</a>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<footer>
+  <a href="javascript:history.back()" class="nav-back">← Volver</a> &middot;
+  <span class="brand-ft">Edu<span class="gold">S</span> Trader</span> &middot;
+  Post-Market Analysis &middot; 31 DIC 2026 &middot; Fuente: NinjaTrader 8
+</footer>
+
+</body>
+</html>
