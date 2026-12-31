@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduS Trader — Post-Market Analysis | 30 DIC 2026</title>
+<meta name="description" content="EduS Trader Post-Market Analysis 30 DIC 2026 — Post-Market Analysis">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --navy: #142d37;
+  --navy-dark: #0d1f26;
+  --teal: #279995;
+  --gold: #b38665;
+  --gold-light: #d4a982;
+  --bg: #f2f0eb;
+  --surface: #ffffff;
+  --surface2: #f8f6f0;
+  --border: #e0dbd0;
+  --border2: rgba(0,0,0,0.20);
+  --text: #1a1814;
+  --text-muted: #7a7468;
+  --bull: #279995;
+  --bull-bg: #e6f5f4;
+  --bear: #c0392b;
+  --bear-bg: #fdf0ee;
+  --amber: #b38665;
+  --amber-bg: #f6efe8;
+  --blue: #185fa5;
+  --blue-bg: #e6f1fb;
+  --shadow: 0 2px 20px rgba(13,31,38,0.10);
+  --radius: 10px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --header-gradient: linear-gradient(135deg, #142d37 0%, #034649 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1e20;
+    --surface: #1e2527;
+    --surface2: #232b2e;
+    --border: #2d3b3f;
+    --border2: rgba(255,255,255,0.15);
+    --text: #e8e4dc;
+    --text-muted: #8a9a9e;
+    --bull-bg: rgba(39,153,149,0.15);
+    --bear-bg: rgba(192,57,43,0.15);
+    --amber-bg: rgba(179,134,101,0.15);
+    --blue-bg: rgba(24,95,165,0.15);
+  }
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ─── HEADER ─── */
+.header {
+  background: var(--header-gradient);
+  color: white;
+  padding: 20px 36px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--gold);
+  position: relative;
+  overflow: hidden;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(179,134,101,0.08);
+  pointer-events: none;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 1;
+}
+.header-left .logo-img {
+  height: 60px;
+  width: auto;
+  display: block;
+}
+.header-left .brand { display: flex; flex-direction: column; }
+.header-left .brand-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: white;
+  line-height: 1;
+}
+.header-left .brand-name .gold { color: var(--gold); }
+.header-left .brand-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: var(--gold-light);
+  letter-spacing: 3px;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+.header-right { text-align: right; z-index: 1; }
+.header-right .date {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--gold);
+  font-weight: 700;
+}
+.header-right .prices {
+  display: flex; gap: 6px; margin-top: 6px;
+  justify-content: flex-end; flex-wrap: wrap;
+}
+.price-chip {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(179,134,101,0.35);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: rgba(255,255,255,0.85);
+}
+.price-chip span { color: var(--gold-light); font-weight: 700; }
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--navy);
+  border-bottom: 1px solid rgba(179,134,101,0.25);
+  padding: 0 2rem;
+  display: flex; align-items: center; overflow-x: auto;
+  gap: 2px;
+}
+nav .brand {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; font-weight: 700;
+  color: var(--gold); padding: 13px 0; margin-right: 20px;
+  white-space: nowrap; letter-spacing: 2px;
+  text-transform: uppercase;
+}
+nav a {
+  font-size: 11px; color: rgba(255,255,255,0.5);
+  text-decoration: none; padding: 14px 12px;
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+  white-space: nowrap;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.5px;
+}
+nav a:hover { color: white; }
+nav a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ─── LAYOUT ─── */
+.page { max-width: 980px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+.section-divider { height: 1px; background: linear-gradient(to right, var(--gold), transparent); margin: 2.5rem 0 2rem; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 0.8rem;
+}
+.section-label .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--navy); color: var(--gold);
+  font-size: 10px; font-weight: 700;
+  border: 1px solid rgba(179,134,101,0.35);
+}
+h2 { font-size: 20px; font-weight: 600; margin-bottom: 4px; color: var(--navy); }
+@media (prefers-color-scheme: dark) { h2 { color: var(--text); } }
+.sub { font-size: 12px; color: var(--text-muted); margin-bottom: 1.3rem; }
+.sub-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-muted); margin: 1.3rem 0 .6rem;
+}
+
+/* ─── KPIs ─── */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.kpi { background: var(--surface); border-radius: var(--r-md); padding: 12px 14px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+.kpi-label { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.kpi-value { font-size: 22px; font-weight: 700; line-height: 1.1; }
+.kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+.pos { color: var(--bull); } .neg { color: var(--bear); } .neu { color: var(--amber); }
+.pnl-pos { color: var(--bull); font-weight: 600; } .pnl-neg { color: var(--bear); font-weight: 600; }
+
+/* ─── CHARTS ─── */
+.chart-wrap { position: relative; width: 100%; }
+
+/* ─── ALERTS ─── */
+.alert {
+  border-radius: var(--r-md); padding: 12px 14px;
+  font-size: 12px; margin-bottom: 10px; line-height: 1.6;
+}
+.alert.success { background: var(--bull-bg); border: 0.5px solid rgba(39,153,149,0.35); }
+.alert.danger  { background: var(--bear-bg); border: 0.5px solid rgba(192,57,43,0.35); }
+.alert.warning { background: var(--amber-bg); border: 0.5px solid rgba(179,134,101,0.35); }
+.alert.info    { background: var(--blue-bg); border: 0.5px solid rgba(24,95,165,0.35); }
+.alert-title { font-weight: 600; margin-bottom: 3px; }
+.alert.success .alert-title { color: var(--bull); }
+.alert.danger  .alert-title { color: var(--bear); }
+.alert.warning .alert-title { color: var(--amber); }
+.alert.info    .alert-title { color: var(--blue); }
+
+/* ─── REGIME ALERTS ─── */
+.regime-alert {
+  background: linear-gradient(135deg, rgba(39,153,149,0.10), rgba(39,153,149,0.03));
+  border: 1px solid rgba(39,153,149,0.35); border-radius: var(--r-lg);
+  padding: 14px 18px; margin-bottom: 14px;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.regime-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.regime-title { font-size: 13px; font-weight: 600; color: var(--bull); margin-bottom: 3px; }
+.regime-sub { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+.critical-banner {
+  background: linear-gradient(135deg, rgba(192,57,43,0.12), rgba(192,57,43,0.04));
+  border: 1.5px solid rgba(192,57,43,0.5); border-radius: var(--r-lg);
+  padding: 14px 18px; margin-bottom: 14px;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.critical-title { font-size: 13px; font-weight: 700; color: var(--bear); margin-bottom: 3px; }
+.critical-sub { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+
+/* ─── INSIGHT CARDS ─── */
+.icard {
+  background: var(--surface); border-radius: var(--r-md); padding: 12px 14px;
+  margin-bottom: 8px; border-left: 3px solid transparent;
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.icard.crit  { border-left-color: var(--bear); }
+.icard.warn  { border-left-color: var(--amber); }
+.icard.good  { border-left-color: var(--bull); }
+.icard.info  { border-left-color: var(--blue); }
+.icard-title { font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+.icard-text  { font-size: 12px; color: var(--text-muted); line-height: 1.65; }
+
+/* ─── TRADE TABLE ─── */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tbl th {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gold-light); font-weight: 700;
+  padding: 8px 10px;
+  background: var(--navy);
+  text-align: left;
+}
+.tbl td { padding: 7px 10px; border-bottom: 0.5px solid var(--border); vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr.win td  { background: rgba(39,153,149,0.04); }
+.tbl tr.loss td { background: rgba(192,57,43,0.04); }
+.tbl tr.viol-row td { background: rgba(179,134,101,0.06); }
+.badge {
+  display: inline-block; padding: 2px 7px; border-radius: 4px;
+  font-size: 10px; font-weight: 600; font-family: 'Space Mono', monospace;
+}
+.badge.long   { background: var(--bull-bg);  color: var(--bull); }
+.badge.short  { background: var(--amber-bg); color: var(--amber); }
+.badge.ok     { background: var(--bull-bg);  color: var(--bull); }
+.badge.viol   { background: var(--bear-bg);  color: var(--bear); }
+.badge.cancel { background: rgba(0,0,0,0.06); color: var(--text-muted); }
+.zone-badge {
+  display: inline-block; font-size: 10px; padding: 1px 7px;
+  border-radius: 10px; font-family: 'Space Mono', monospace;
+}
+.zone-badge.identified { background: var(--bull-bg); color: var(--bull); }
+.zone-badge.manual     { background: var(--amber-bg); color: var(--amber); }
+.sdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin: 0 1px; }
+.dot-g { background: var(--bull); } .dot-r { background: var(--bear); }
+.sig-inline { display: flex; gap: 3px; align-items: center; }
+
+/* ─── COMP BLOCKS ─── */
+.comp-block {
+  background: var(--surface); border-radius: var(--r-md);
+  padding: 12px 14px; margin-bottom: 10px; font-size: 12px;
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.comp-block-title { font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.comp-block-body { color: var(--text-muted); line-height: 1.6; }
+.tag { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+.tag-win  { background: var(--bull-bg); color: var(--bull); }
+.tag-loss { background: var(--bear-bg); color: var(--bear); }
+
+/* ─── TWO COLUMN ─── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ─── DOFA (estilo cierre mensual) ─── */
+.dofa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dofa-card { border-radius: var(--r-lg); padding: 16px 18px; border: 0.5px solid var(--border2); }
+.dofa-card.F { background: rgba(39,153,149,0.06); border-color: rgba(39,153,149,0.30); }
+.dofa-card.D { background: rgba(192,57,43,0.06);  border-color: rgba(192,57,43,0.30); }
+.dofa-card.O { background: rgba(24,95,165,0.06);   border-color: rgba(24,95,165,0.30); }
+.dofa-card.A { background: rgba(179,134,101,0.06); border-color: rgba(179,134,101,0.30); }
+.dofa-title { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.dofa-title.F { color: var(--bull); }
+.dofa-title.D { color: var(--bear); }
+.dofa-title.O { color: var(--blue); }
+.dofa-title.A { color: var(--amber); }
+.dofa-item {
+  font-size: 12px; color: var(--text-muted); padding: 4px 0 4px 12px;
+  border-bottom: 0.5px solid var(--border); line-height: 1.55;
+  position: relative;
+}
+.dofa-item::before { content: '·'; position: absolute; left: 0; color: var(--text-muted); }
+.dofa-item:last-child { border-bottom: none; }
+
+/* ─── RULES ─── */
+.rule-item { font-size: 12px; color: var(--text-muted); padding: 6px 0; border-bottom: 0.5px solid var(--border); line-height: 1.55; }
+.rule-item:last-child { border-bottom: none; }
+.rules-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 14px 16px; margin-top: 14px;
+  box-shadow: var(--shadow);
+}
+.rules-box-title { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 10px; font-family: 'Space Mono', monospace; letter-spacing: 0.05em; }
+@media (prefers-color-scheme: dark) { .rules-box-title { color: var(--gold-light); } }
+
+/* ─── STOP CALLOUT ─── */
+.sl-callout {
+  background: var(--bear-bg); border: 1.5px solid rgba(192,57,43,0.35);
+  border-radius: var(--r-md); padding: 12px 16px; margin: 10px 0; font-size: 12px;
+}
+.sl-callout-title { font-weight: 700; color: var(--bear); margin-bottom: 6px; font-size: 13px; }
+.sl-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 0.5px solid rgba(192,57,43,0.15); font-size: 12px; gap: 8px; flex-wrap: wrap; }
+.sl-row:last-child { border-bottom: none; }
+
+/* ─── VOLATILITY CONFIG ─── */
+.volat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 10px 0; }
+.volat-card {
+  background: var(--surface); border-radius: var(--r-md); padding: 12px 14px;
+  border: 1px solid var(--border); font-size: 12px;
+}
+.volat-card .vc-scenario {
+  font-family: 'Space Mono', monospace; font-size: 10px;
+  font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; margin-bottom: 6px;
+}
+.vc-baja      { color: var(--bull); }
+.vc-media     { color: #3498db; }
+.vc-alta      { color: var(--amber); }
+.vc-extrema   { color: #e67e22; }
+.vc-superextreme { color: var(--bear); }
+.vc-active    { box-shadow: 0 0 0 2px var(--gold); }
+.vc-metric    { display: flex; justify-content: space-between; padding: 2px 0; }
+.vc-metric-label { color: var(--text-muted); }
+.vc-metric-val  { font-weight: 600; }
+
+/* ─── WEEK / MONTH BADGES ─── */
+.weekly-badge { display: inline-block; background: var(--header-gradient); color: var(--gold); padding: 4px 14px; border-radius: 20px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 1px; margin-bottom: 14px; }
+.monthly-badge { display: inline-block; background: linear-gradient(135deg, #854f0b, #b38665); color: white; padding: 4px 14px; border-radius: 20px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 1px; margin-bottom: 14px; }
+
+/* ─── YOUTUBE BLOCK ─── */
+.yt-block {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--r-lg); padding: 18px 22px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 2rem;
+  box-shadow: var(--shadow);
+}
+.yt-icon { width: 44px; height: 44px; border-radius: 50%; background: #c0392b; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.yt-icon svg { width: 20px; height: 20px; fill: #fff; }
+.yt-text { flex: 1; min-width: 180px; }
+.yt-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.yt-sub   { font-size: 12px; color: var(--text-muted); }
+.yt-btn {
+  display: inline-block !important; background: #c0392b !important;
+  color: #ffffff !important; font-size: 12px; font-weight: 700;
+  padding: 10px 22px; border-radius: var(--r-md);
+  text-decoration: none !important; white-space: nowrap;
+  font-family: 'Space Mono', monospace; letter-spacing: 0.5px;
+  transition: opacity .2s;
+}
+.yt-btn:hover { opacity: .85; }
+
+/* ─── NAV BACK ─── */
+.nav-back {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--gold); text-decoration: none; font-size: 13px;
+  margin-bottom: 16px; font-family: 'Space Mono', monospace;
+  font-weight: 700; transition: opacity .15s;
+  letter-spacing: 0.05em;
+}
+.nav-back:hover { opacity: 0.7; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--header-gradient);
+  color: rgba(255,255,255,0.4); text-align: center;
+  padding: 18px 1rem; font-size: 11px;
+  font-family: 'Space Mono', monospace; letter-spacing: 1px;
+  margin-top: 2rem; border-top: 3px solid var(--gold);
+}
+footer strong { color: var(--gold-light); }
+footer .brand-ft { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; color: var(--gold-light); }
+footer .brand-ft .gold { color: var(--gold); }
+
+/* ─── AI INSIGHT ─── */
+.ai-insight {
+  background: linear-gradient(135deg, rgba(39,153,149,0.07), rgba(20,45,55,0.04));
+  border-left: 4px solid var(--teal); border-radius: var(--r-md);
+  padding: 14px 18px; margin-bottom: 14px; border: 1px solid rgba(39,153,149,0.2);
+}
+.ai-label {
+  font-family: 'Space Mono', monospace; font-size: 9px;
+  color: var(--teal); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px;
+}
+.ai-insight p { font-size: 13px; color: var(--text); line-height: 1.7; }
+
+/* ─── GAMEPLAN COMPARE ─── */
+.gameplan-compare {
+  background: var(--surface); border-radius: var(--r-md);
+  padding: 16px 20px; border-left: 4px solid var(--gold);
+  margin-bottom: 16px; box-shadow: var(--shadow); border: 1px solid var(--border);
+}
+.gameplan-compare h3 { font-size: 14px; color: var(--navy); margin-bottom: 8px; }
+@media (prefers-color-scheme: dark) { .gameplan-compare h3 { color: var(--gold-light); } }
+.gameplan-compare ul { margin-left: 18px; font-size: 13px; }
+.gameplan-compare li { margin-bottom: 4px; }
+.cumplido   { color: var(--bull); }
+.nocumplido { color: var(--bear); }
+.parcial    { color: var(--amber); }
+
+/* ─── VIX BADGE ─── */
+.vix-badge-strip {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--bull-bg); border: 0.5px solid rgba(39,153,149,0.4);
+  border-radius: var(--r-md); padding: 8px 14px; font-size: 12px;
+  color: var(--bull); font-weight: 600; margin-bottom: 14px;
+}
+
+/* ─── VOLATILITY GAUGE ─── */
+.volatility-gauge { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.gauge-item {
+  flex: 1; min-width: 130px; background: var(--surface);
+  border-radius: var(--r-md); padding: 12px;
+  border: 1px solid var(--border); text-align: center;
+}
+.gauge-item .g-label { font-family: 'Space Mono', monospace; font-size: 9px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; }
+.gauge-item .g-value { font-size: 20px; font-weight: 700; margin-top: 2px; }
+.gauge-item .g-sub   { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+/* ─── PROGRESS BAR ─── */
+.prog-wrap { background: var(--border); border-radius: 3px; height: 6px; margin-top: 4px; overflow: hidden; }
+.prog { height: 6px; border-radius: 3px; }
+
+/* ─── FINDING BOX ─── */
+.finding {
+  background: var(--surface); border: 0.5px solid var(--border2);
+  border-radius: var(--r-lg); padding: 22px 26px;
+  position: relative; overflow: hidden; box-shadow: var(--shadow);
+}
+.finding::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: linear-gradient(180deg, var(--bear) 0%, var(--amber) 60%, var(--bear) 100%);
+}
+.finding-label { font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bear); margin-bottom: 8px; }
+.finding h3 { font-size: 16px; font-weight: 600; margin-bottom: 10px; line-height: 1.4; }
+.finding p { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 10px; }
+.finding p:last-child { margin-bottom: 0; }
+.finding strong { color: var(--text); font-weight: 600; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 600px) {
+  .page { padding: 1rem 1rem 3rem; }
+  .two-col { grid-template-columns: 1fr; }
+  .dofa-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .header { flex-direction: column; align-items: flex-start; padding: 16px; }
+  .header-right { text-align: left; width: 100%; }
+  .header-right .prices { justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<div class="header">
+  <div class="header-left">
+    <img class="logo-img" src="/assets/logo.png" alt="EduS Trader" onerror="this.style.display='none'">
+    <div class="brand">
+      <div class="brand-name">Edu<span class="gold">S</span> Trader</div>
+      <div class="brand-sub">Post-Market Analysis &middot; Mesa de Dinero</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="date">Miércoles 30 de Diciembre 2026</div>
+    <div class="prices">
+      <div class="price-chip">P&L <span style="color:#279995">+$0.00</span></div>
+      <div class="price-chip">0 trades &middot; 0W / 0L</div>
+      <div class="price-chip">WR <span>0.0%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <span class="brand">📊 Post-Market Analysis</span>
+  <a href="#resumen" class="active">Resumen</a>
+  <a href="#gameplan">GamePlan</a>
+  <a href="#veredicto">Veredicto</a>
+  <a href="#volatilidad">Volatilidad</a>
+  <a href="#trades">Trades</a>
+  <a href="#senales">Señal vs Trades</a>
+  <a href="#diagnostico">Diagnóstico</a>
+  <a href="#mejoras">Mejoras</a>
+  <a href="#cuentas">Cuentas</a>
+  <a href="#dofa">DOFA</a>
+  <a href="#reglas">Reglas</a>
+  <a href="#video">Video</a>
+</nav>
+
+<!-- ══════════ PAGE ══════════ -->
+<div class="page">
+
+<a href="javascript:history.back()" class="nav-back">← Volver</a>
+
+
+
+
+<!-- ══════════════════════ SECCIÓN 1 — RESUMEN ══════════════════════ -->
+<div id="resumen" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">1</span>Resumen Operativo</div>
+  <h2>Dashboard 30 DIC 2026</h2>
+  <p class="sub">Fuente: NinjaTrader 8 &middot; Post-Market Analysis &middot; 0 trades &middot; WR 0.0%</p>
+
+  
+
+  <div class="sub-title">KPIs del período</div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">P&L Total</div><div class="kpi-value positive">+$0.00</div><div class="kpi-sub">Neto del período</div></div>
+    <div class="kpi"><div class="kpi-label">Win Rate</div><div class="kpi-value">0.0%</div><div class="kpi-sub">0W / 0L</div></div>
+    <div class="kpi"><div class="kpi-label">Avg Trade</div><div class="kpi-value positive">+$0.00</div><div class="kpi-sub">Por operación</div></div>
+    <div class="kpi"><div class="kpi-label">Mayor Win</div><div class="kpi-value pos">+$0.00</div><div class="kpi-sub">Mejor operación</div></div>
+    <div class="kpi"><div class="kpi-label">Mayor Loss</div><div class="kpi-value neg">+$0.00</div><div class="kpi-sub">Peor operación</div></div>
+    <div class="kpi"><div class="kpi-label">Total Trades</div><div class="kpi-value">0</div><div class="kpi-sub">0 ganados · 0 perdidos</div></div>
+  </div>
+
+  
+  
+</div>
+
+<!-- ══════════ CURVA P&L POR TRADE ══════════ -->
+<div class="section-divider"></div>
+<div class="section-label"><span class="num">▶</span>P&L por Trade</div>
+
+<div class="sub-title">P&L individual — Sim/Demo</div>
+<div class="chart-wrap" style="height:130px"><canvas id="chartBarSim"></canvas></div>
+
+<div class="sub-title">Curva de capital — Sim/Demo</div>
+<div class="chart-wrap" style="height:130px"><canvas id="chartCurveSim"></canvas></div>
+
+<div class="sub-title" style="margin-top:20px">P&L individual — Cuenta Fondeada</div>
+<div class="chart-wrap" style="height:130px"><canvas id="chartBarFunded"></canvas></div>
+
+<div class="sub-title">Curva de capital — Cuenta Fondeada</div>
+<div class="chart-wrap" style="height:130px"><canvas id="chartCurveFunded"></canvas></div>
+
+<script>
+(function() {
+  var isDark = matchMedia('(prefers-color-scheme:dark)').matches;
+  var tc = isDark ? '#8a9a9e' : '#7a7468';
+  var gc = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+
+  function makeBarChart(canvasId, data) {
+    if (!data || data.length === 0) { document.getElementById(canvasId).parentElement.style.display='none'; return; }
+    var labels = data.map(function(d) { return '#' + d.t; });
+    var pnls = data.map(function(d) { return d.pnl; });
+    new Chart(document.getElementById(canvasId), {
+      type: 'bar',
+      data: { labels: labels, datasets: [{ data: pnls, backgroundColor: pnls.map(function(v) { return v >= 0 ? 'rgba(39,153,149,0.78)' : 'rgba(192,57,43,0.78)'; }), borderRadius: 4, borderSkipped: false }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(ctx) { return (ctx.raw >= 0 ? '+' : '') + '$' + Math.abs(ctx.raw).toFixed(2); } } } }, scales: { x: { ticks: { color: tc, font: { size: 10 } }, grid: { color: gc } }, y: { ticks: { color: tc, font: { size: 10 }, callback: function(v) { return '$' + v; } }, grid: { color: gc } } } }
+    });
+  }
+
+  function makeCurveChart(canvasId, data, color) {
+    if (!data || data.length === 0) { document.getElementById(canvasId).parentElement.style.display='none'; return; }
+    var labels = data.map(function(d) { return '#' + d.t; });
+    var cums = data.map(function(d) { return d.cum; });
+    var lineColor = color || (cums[cums.length-1] >= 0 ? '#279995' : '#c0392b');
+    var fillColor = color ? color.replace(')', ',0.09)').replace('rgb(', 'rgba(') : (cums[cums.length-1] >= 0 ? 'rgba(39,153,149,0.09)' : 'rgba(192,57,43,0.09)');
+    new Chart(document.getElementById(canvasId), {
+      type: 'line',
+      data: { labels: labels, datasets: [{ data: cums, borderColor: lineColor, backgroundColor: fillColor, fill: true, tension: 0.3, pointBackgroundColor: cums.map(function(v) { return v >= 0 ? '#279995' : '#c0392b'; }), pointRadius: 4, borderWidth: 2 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(ctx) { return 'Acum.: $' + ctx.raw.toFixed(2); } } } }, scales: { x: { ticks: { color: tc, font: { size: 10 } }, grid: { display: false } }, y: { ticks: { color: tc, font: { size: 10 }, callback: function(v) { return '$' + v; } }, grid: { color: gc } } } }
+    });
+  }
+
+  var simData = [];
+  var fundedData = [];
+
+  makeBarChart('chartBarSim', simData);
+  makeCurveChart('chartCurveSim', simData);
+  makeBarChart('chartBarFunded', fundedData);
+  makeCurveChart('chartCurveFunded', fundedData);
+})();
+</script>
+
+<!-- ══════════════════════ SECCIÓN 2 — GAMEPLAN ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="gameplan" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">2</span>GamePlan vs Mercado Real</div>
+  <h2>Evaluación del Pre-Mercado</h2>
+  <p class="sub">Comparación entre el plan planteado y lo que realmente ocurrió en el mercado</p>
+  <div class="section-title"><span class="step">GAMEPLAN</span><h2>Game Plan — Evaluación de Cumplimiento</h2></div>
+<div class="gameplan-compare">
+  <h3>📋 Pre-Mercado: <span class="parcial">PARCIAL</span></h3>
+  <h4 style='margin-top:10px;color:var(--bear);font-size:13px'>❌ Desviaciones</h4><ul><li>No se generaron señales EduS Pro (MES PENDIENTE 0 / MNQ PENDIENTE 0): el plan quedó en categoría condicional y no hubo ejecución, por lo que la dirección SHORT predicha para ES/NQ/GC no tiene resultado comparable (veredicto real None → n/a).</li><li>CL fue marcado NO_OPERAR en el plan y quedó sin dato comparable (real None) pese a que el macro mostraba racha bajista de 5 días; el régimen de CL quedó sin explotar.</li><li>El precio operado en el log de NT8 (ES MAR27 venta 7459.5 a las 09:45:28 ET) es de sesión regular temprana, fuera de la ventana ASIA 19:00–02:00 ET para la que se redactó el gameplan; el plan y la ejecución real no están alineados en horario.</li><li>Todos los eventos del calendario figuraron con ACTUAL sin dato publicado (incluido FOMC Minutes), de modo que el gameplan no pudo contrastar la reacción real de los datos, solo los titulares.</li></ul>
+  <h4 style='margin-top:10px;color:var(--bull);font-size:13px'>✅ Aciertos</h4><ul><li>VIX proyectado 17.5 → real 16.82 ✓: la dirección y magnitud de la volatilidad se anticiparon correctamente.</li><li>Régimen de volatilidad esperado Baja → real Baja ✓.</li><li>Sesgo RISK-OFF/bajista validado por los hechos: tercera caída consecutiva de índices, oro en mínimo de más de un mes y dólar firme tras las minutas hawkish (titular 20:34 ET: más subidas de tipos en 2027; 18:15 ET: oro bajo $3,550 en mínimo de más de un mes).</li><li>La regla dura de no inventar pivotes con contexto congelado evitó entradas ciegas en un día de liquidez asiática reducida.</li></ul>
+  <h4 style='margin-top:10px;color:var(--text-muted);font-size:13px'>📖 Lecciones</h4><p style='font-size:13px;color:var(--text-muted)'>Con el export de niveles congelado (>36h) el sistema debe entrar en modo degradado explícito: usar solo niveles objetivos de la sesión previa (mín./cierre/máx. 29-dic) y precio actual, con sizing reducido y etiqueta 'condicional', como ya indicaba la alerta principal. Además, el gameplan ASIA no debe ser el único artefacto operativo: si el bot opera también la sesión regular temprana (evidenciado por la orden Sim101 ES MAR27 a las 09:45 ET), falta un gameplan de RTH con sus propios niveles, porque los niveles asiáticos (sanitarios por bank holidays) no sirven para la apertura de Nueva York. Por último, el calendario debe marcar correctamente el ACTUAL de eventos ya publicados (FOMC Minutes) para poder verificar la reacción real.</p>
+</div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN — VEREDICTO DE LA TESIS ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="veredicto" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">✓</span>Veredicto de la Tesis</div>
+  <h2>¿Se cumplió lo que esperábamos?</h2>
+  <p class="sub">Scorecard objetivo: predicciones verificables del gameplan vs. movimiento real del mercado (verdad base)</p>
+  <div class='ai-insight'><p>No hubo predicciones verificables en el gameplan del día para contrastar.</p></div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN 3 — VOLATILIDAD ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="volatilidad" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">3</span>Análisis de Volatilidad — VIX · ATR · Keltner</div>
+  <h2>Volatilidad Real de la Sesión</h2>
+  <p class="sub">VIX observado, ATR del día, Ancho del canal Keltner y validación contra el régimen de volatilidad</p>
+  <div class="section-title"><span class="step">VOLATILIDAD</span><h2>Análisis de Volatilidad — VIX / ATR</h2></div>
+<div class="card">
+  <div class="volatility-gauge">
+    <div class="gauge-item"><div class="g-label">VIX Observado</div><div class="g-value" style="font-size:16px">VIX 16.82 — volatilidad baja; +7.27% en 5d con racha de 3 días al alza, -8.49% en 20d, ATRx 0.65 y -35.87% desde máximo de 20d. Repunte contenido desde niveles muy comprimidos, coherente con el tercer día bajista de índices tras las minutas hawkish.</div></div>
+    <div class="gauge-item"><div class="g-label">Definiciones Correctas</div><div class="g-value" style="font-size:16px">PARCIAL</div></div>
+  </div>
+  <div class="info-box" style="margin-bottom:0">
+    <h3>📊 Relación VIX / ATR</h3>
+    <p>VIX 16.82 (bajo, en repunte de 3 sesiones) y ATRx ~1.44-1.59 describen un entorno de volatilidad baja con expansión incipiente alrededor de las minutas del FOMC. En este régimen la lógica EduS Pro exige stops en el mínimo del modelo mixto (ATR·StopATRx con suelo StopMinTicks) y targets con RRTarget de régimen Baja; nada de eso se aplicó hoy porque no hubo señal ni entrada.</p>
+  </div>
+  <div class="info-box" style="margin-bottom:0;margin-top:10px">
+    <h3>📈 ATR del día</h3>
+    <p>No hubo ATR capturado en la sesión porque no se generó ninguna señal EduS Pro (0 señales MES/MNQ) y el export de contexto estaba congelado. Con 0 señales no hay umbral de StopATRx/StopMinTicks ni RRTarget que validar contra el régimen activo.<br><br><strong>ATR Observado:</strong> Sin ATR de sesión por ausencia de señales. Referencia del panorama macro: ATRx ES 1.59 · NQ 1.47 · CL 1.45 · GC 1.44 (todos compatibles con régimen Baja/Media-baja).</p>
+  </div>
+  <div class="ai-insight" style="margin-top:14px">
+    <div class="ai-label">Nota de Volatilidad</div>
+    <p>La volatilidad fue baja y contenida (VIX 16.82, -35.87% desde el máximo de 20d) pese al evento ALTO del día (FOMC Minutes 14:00 ET) y a la tercera sesión de caída en índices. La ausencia de señales no fue un acierto de filtrado de volatilidad sino consecuencia del contexto de niveles congelado: el sistema no emitió ninguna señal de retroceso por no disponer de AVWAP, pendiente LR89, POC/VA ni LVN. Riesgo de haber operado a ciegas con pivotes inventados en un día de liquidez asiática mermada por Bank Holiday JPY (19:00 ET) y German Bank Holiday (31-12 02:02 ET).</p>
+  </div>
+</div>
+  
+</div>
+
+<!-- ══════════════════════ SECCIÓN 4 — TRADES ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="trades" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">4</span>Detalle de Operaciones</div>
+  <h2>Registro Completo de Trades</h2>
+  <p class="sub">Detalle de cada operación con zona de señal, indicadores en el momento de la entrada y resultado</p>
+
+  
+
+  <div class="sub-title">Trades Sim/Fondeo (agrupados por señal)</div>
+  <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>#</th><th>Estrategia</th><th>Inst</th><th>Dir</th><th>Entry</th><th>Exit</th><th>Entry Px</th><th>Exit Px</th><th>Qty</th><th>P&L</th><th>Zona/Señal</th><th>Salidas (T1/T2/Stop)</th><th>Cuenta</th></tr></thead>
+      <tbody>
+      
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-title" style="margin-top:20px">Trades Cuenta Fondeada / Live (agrupados por señal)</div>
+  <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>#</th><th>Estrategia</th><th>Inst</th><th>Dir</th><th>Entry</th><th>Exit</th><th>Entry Px</th><th>Exit Px</th><th>Qty</th><th>P&L</th><th>Señal Espejo</th><th>Salidas</th><th>Cuenta</th></tr></thead>
+      <tbody>
+      
+      </tbody>
+    </table>
+  </div>
+
+  
+  
+</div>
+
+<!-- ══════════════════════ SECCIÓN 5 — SEÑALES ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="senales" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">5</span>Señales del Indicador vs Ejecución</div>
+  <h2>Análisis Comparativo — Señal vs Trades</h2>
+  <p class="sub">Verificación de señales EduS Pro (PENDIENTE/ABRE/CIERRA/CANCELADA), ejecutadas, ignoradas y trades fuera de señal</p>
+  <div class="section-title"><span class="step">SEÑALES</span><h2>Señales EduS Pro — Correlación con Ejecuciones</h2></div>
+<div class="card">
+  
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;">
+      <div style="background:var(--surface);border-radius:10px;padding:14px;text-align:center;border-top:3px solid #279995;">
+        <div style="font-size:24px;font-weight:700;color:#279995;">0</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Señales emitidas</div>
+      </div>
+      <div style="background:var(--surface);border-radius:10px;padding:14px;text-align:center;border-top:3px solid #27ae60;">
+        <div style="font-size:24px;font-weight:700;color:#27ae60;">0</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Ejecutadas <span style="color:#27ae60;font-weight:600;">(0%)</span></div>
+      </div>
+      <div style="background:var(--surface);border-radius:10px;padding:14px;text-align:center;border-top:3px solid #e67e22;">
+        <div style="font-size:24px;font-weight:700;color:#e67e22;">0</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Ignoradas</div>
+      </div>
+      <div style="background:var(--surface);border-radius:10px;padding:14px;text-align:center;border-top:3px solid #c0392b;">
+        <div style="font-size:24px;font-weight:700;color:#c0392b;">0</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Fuera de señal</div>
+      </div>
+    </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+    <div>
+      <h3 style="font-size:13px;color:var(--text-muted);margin:0 0 10px">⚠️ Señales ignoradas que ganaron</h3>
+      <p style='color:var(--text-muted);font-size:12px;margin:0'>No hubo señales ganadoras ignoradas — buena ejecución.</p>
+    </div>
+    <div>
+      <h3 style="font-size:13px;color:var(--text-muted);margin:0 0 10px">🚫 Trades ejecutados sin señal activa</h3>
+      <p style='color:var(--text-muted);font-size:12px;margin:0'>Todos los trades ejecutados correspondían a señales activas.</p>
+    </div>
+  </div>
+  <div class="ai-insight" style="margin-top:12px;">
+    <div class="ai-label">📊 Análisis de Disciplina</div>
+    <p style="margin:6px 0;">No hubo señales EduS Pro ni trades en el resumen, así que la disciplina de seguimiento de señales no es evaluable hoy (0 señales ejecutadas, 0 trades fuera de señal, 0 señales ignoradas). Observación importante: el log de NT8 registra una orden Sim101 en ES MAR27 (Sell Limit 7474 → modificada a 7459.5 → Filled 09:45:28, con Stop1, Target1 7444.5 y Stop2 enviados) que NO aparece en los bloques de trades ni en el resumen global (0T). Esto es una desincronización entre el ejecutor y el registro de trades, no un trade analizable: falta el fill de salida y el PnL.</p>
+    <p style='margin:6px 0;color:var(--text-muted);font-size:12px;'><strong>Patrón:</strong> Sin decisiones operativas registradas en los bloques de trades. El único rastro es un flujo de órdenes Sim101 (entrada vendida con modificación de límite 10 segundos después y stop/target posteriores al fill) que no fue consolidado en el resumen; el patrón observable es de trazabilidad incompleta, no de indisciplina direccional.</p>
+    <p style='margin:6px 0;color:var(--text-muted);font-size:12px;'><strong>Impacto:</strong> No cuantificable (0 señales, 0 trades en el resumen). El posible trade Sim101 del log no puede valorarse sin el fill de salida; con 1 contrato ES y target a 7444.5 desde 7459.5 serían 15 puntos potenciales, pero es un dato no confirmado y no se incluye en el PnL.</p>
+  </div>
+</div>
+  
+</div>
+
+<!-- ══════════════════════ SECCIÓN 6 — DIAGNÓSTICO ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="diagnostico" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">6</span>Diagnóstico de la Sesión</div>
+  <h2>Análisis General y Conclusiones</h2>
+  <p class="sub">Evaluación cualitativa de la sesión, patrones identificados y aprendizajes</p>
+  <div class="section-title"><span class="step">ANALISIS</span><h2>Análisis General de la Sesión</h2></div>
+<div class="ai-insight">
+  <div class="ai-label">🤖 Análisis de IA</div>
+  <p>Sim: 0 trades, $0 | Cuenta Fondeada: 0 trades, $0. Sesión sin operativa ejecutada y sin señales EduS Pro activas (MES y MNQ: PENDIENTE 0, ABRE 0, CIERRA 0, CANCELADA 0) porque el contexto de niveles estaba congelado (MES 69.9h / MNQ 45.9h, máximo admitido 36h), por lo que no hay operativa real ni resultado paper que atribuir a las señales. El veredicto objetivo valida solo la parte de volatilidad/régimen de la tesis (VIX proyectado 17.5 → real 16.82 ✓; régimen esperado Baja → real Baja ✓; score 1.0), mientras que la dirección ES/NQ/CL/GC quedó sin dato comparable (real None → n/a), en un contexto de tercera caída consecutiva de Wall Street tras las minutas hawkish del FOMC del 30-12 14:00 ET. Aviso de cuentas: UProfitTrader notifica renovación próxima de suscripción y My Funded Futures recuerda 15 días restantes de trading sin tope de profit diario.</p>
+</div><div class="card" style="background:var(--header-gradient);color:white;border:none;">
+  <p style="font-size:14px;line-height:1.7;text-align:center;font-style:italic;">"Sesión vacía en operativa pero muy informativa: el mercado cumplió el guion de volatilidad (VIX 17.5 → 16.82 ✓, régimen Baja ✓) y el sesgo bajista se confirmó tras las minutas hawkish, pero el sistema no generó señales porque el contexto de niveles llevaba más de 36 horas congelado. El hallazgo más importante no es el mercado sino el propio sistema: el log muestra un trade Sim101 en ES MAR27 que el resumen no registró, y mientras no se reconcilien los fills no se puede confiar en el PnL ni en el análisis de stops. Mañana: contexto fresco, reconciliación de datos y cero improvisación; la disciplina de no inventar niveles hoy protegió la cuenta fondeada, y esa misma disciplina con datos limpios es la que construirá resultados."</p>
+</div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN — MEJORAS AL SISTEMA ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="mejoras" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">🔧</span>Mejoras al Sistema</div>
+  <h2>Mejoras propuestas — Estrategia y Ejecución</h2>
+  <p class="sub">Ajustes concretos detectados hoy, separados por componente y con evidencia (vacío si no hubo)</p>
+  <div style='display:grid;gap:14px;margin-top:12px'><div class='rules-box'><div class='rules-box-title'>📊 Mejoras Estrategia</div><ul style='margin:6px 0 0 18px'><li style='margin-bottom:8px'><strong>La estrategia EduS Pro depende totalmente del export de perfil para el retroceso AVWAP + LVN; con el contexto congelado no generó ninguna señal y el día quedó inoperable.</strong><br><span style='font-size:12px;color:#7a7468'>Evidencia: MES: INFORMACIÓN NO DISPONIBLE (último 28-12, 69.9h); MNQ: INFORMACIÓN NO DISPONIBLE (último 29-12, 45.9h); señales del día: PENDIENTE 0, ABRE 0, CIERRA 0, CANCELADA 0 en ambos instrumentos.</span><br><span style='font-size:13px'>→ Definir un modo degradado formal en EduS Pro: cuando el contexto esté congelado, calcular la tendencia solo con niveles objetivos de la sesión anterior (mín./cierre/máx. y precio actual) y emitir señales etiquetadas CONDICIONAL con sizing reducido, sin inventar LVN ni pivotes.</span></li><li style='margin-bottom:8px'><strong>El sesgo bajista del día (RISK-OFF tras minutas hawkish) y la volatilidad baja se confirmaron, pero la estrategia no pudo aprovecharlo por falta de señal.</strong><br><span style='font-size:12px;color:#7a7468'>Evidencia: Veredicto: VIX proyectado 17.5 → real 16.82 ✓, régimen esperado Baja → real Baja ✓; contexto macro ES -0.74% 5d, NQ -1.13% 5d racha -3d, GC -2.68% 5d, CL -10.63% 20d.</span><br><span style='font-size:13px'>→ Añadir un filtro de régimen macro explícito que, en régimen Baja con sesgo direccional claro validado, permita señales de retroceso a referencia simple (VWAP de sesión) con RR conservador cuando no haya LVN de perfil.</span></li></ul></div><div class='rules-box'><div class='rules-box-title'>⚙️ Mejoras Ejecución</div><ul style='margin:6px 0 0 18px'><li style='margin-bottom:8px'><strong>Se envió una orden límite y se modificó el precio 10 segundos después, terminando en fill 37 minutos más tarde; el trade no quedó registrado en el resumen.</strong><br><span style='font-size:12px;color:#7a7468'>Evidencia: Log NT8: 09:42:25 Sim101 ES MAR27 Sell Limit 7474 → 09:42:36 Change submitted a 7459.5 → 09:45:28 Filled a 7459.5, con Stop1, Target1 7444.5 y Stop2 enviados el mismo segundo. Resumen global: 0T, PnL $0.</span><br><span style='font-size:13px'>→ Registrar cada modificación de orden con motivo y trazar la orden completa (entrada, modificaciones, stops, target, salida) en el export de trades; bloquear nuevas entradas mientras exista una orden sin trade asociado.</span></li><li style='margin-bottom:8px'><strong>Se enviaron dos stops (Stop1 y Stop2) y un Target1 en el mismo segundo del fill, lo que sugiere salidas escalonadas sin que el resumen muestre su gestión.</strong><br><span style='font-size:12px;color:#7a7468'>Evidencia: Log NT8 09:45:28: Stop1 Submitted, Target1 (7444.5) Submitted, Stop2 Submitted para la misma posición Sim101.</span><br><span style='font-size:13px'>→ Documentar la lógica de salidas parciales (Stop1/Stop2/Target1) en la configuración del ejecutor y asegurar que el export las consolide como un solo trade con sus fills parciales y PnL neto.</span></li></ul></div></div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN — CUENTAS (FONDEO & BROKERS) ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="cuentas" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">🏦</span>Cuentas — Fondeo &amp; Brokers</div>
+  <h2>Novedades de cuentas — correos de fondeadoras y brokers</h2>
+  <p class="sub">Info de tus cuentas que llegó al correo: DD/pérdidas, payouts, cambios de reglas, avisos de plataforma (MFF, Uprofit, Earn2Trade, FundedNext, Take Profit · IBKR, NinjaTrader, Binance)</p>
+  <div class='ai-insight'><p>Sin correos recientes de fondeadoras o brokers. (Se leen de tu inbox por la ingesta; revisa que Gmail esté configurado.)</p></div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN 7 — ESTRATEGIAS ══════════════════════ -->
+<div id="estrategias-section" style="display:block">
+  <div class="sub-title">Resultados por Estrategia</div>
+  <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>Estrategia</th><th>Trades</th><th>W</th><th>L</th><th>Flat</th><th>WR</th><th>P&L</th></tr></thead>
+      <tbody><tr><td colspan="7" style="color:var(--text-muted);text-align:center">Sin datos de estrategias.</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN 8 — FONDEO ══════════════════════ -->
+<div id="fondeo-section" style="display:1">
+<div class="section-divider"></div>
+  <div class="section-label"><span class="num">8</span>Cuenta Fondeada</div>
+  <h2>Evaluación de la Cuenta Fondeada</h2>
+  <div class="kpi-grid" style="margin-bottom:14px">
+    <div class="kpi"><div class="kpi-label">Balance</div><div class="kpi-value" style="color:var(--teal)">—</div></div>
+    <div class="kpi"><div class="kpi-label">Drawdown</div><div class="kpi-value neg">— (—)</div></div>
+    <div class="kpi"><div class="kpi-label">Días Restantes</div><div class="kpi-value">— (aviso My Funded Futures del 17-12: 15 días restantes de trading sin tope de profit diario)</div></div>
+    <div class="kpi"><div class="kpi-label">Objetivo</div><div class="kpi-value" style="color:var(--gold)">—</div></div>
+  </div>
+  <div class="ai-insight"><div class="ai-label">Evaluación</div><p>No operé la fondeada hoy: 0 trades y 0 señales EduS Pro activas (contexto de niveles congelado). No hay PnL, drawdown ni objetivo que reportar, y no corresponde recomendar gestión de fondeo sin datos. La regla para la próxima sesión es mantener la cuenta en cero exposición mientras no exista señal válida con perfil actualizado (<36h) y verificar antes del open que el pipeline de registro captura los fills.</p></div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN 9 — DOFA ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="dofa" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">9</span>Matriz DOFA</div>
+  <h2>Análisis DOFA — 30 DIC 2026</h2>
+  <p class="sub">Fortalezas · Debilidades · Oportunidades · Amenazas del período analizado</p>
+  <div class="sub-title" style="margin-top:16px">DOFA — Sim/Demo</div>
+<div class="dofa-grid">
+  <div class="dofa-card F"><div class="dofa-title F">✅ Fortalezas</div><div class="dofa-item">La regla dura de no inventar pivotes con contexto congelado bloqueó entradas ciegas en un día de liquidez asiática reducida (Bank Holiday JPY y German Bank Holiday).</div><div class="dofa-item">El ejecutor Sim mostró flujo de órdenes funcional: entrada límite, modificación de precio, fill y envío inmediato de Stop1, Target1 y Stop2 (log 09:42:25–09:45:28).</div><div class="dofa-item">El sesgo de volatilidad (Baja) y la proyección de VIX (17.5 vs 16.82 real) fueron correctos.</div></div>
+  <div class="dofa-card D"><div class="dofa-title D">⚠️ Debilidades</div><div class="dofa-item">Grave desincronización de trazabilidad: el log muestra un fill Sim101 en ES MAR27 a 7459.5 con Stop1/Target1/Stop2 y el resumen reporta 0 trades y 0 PnL.</div><div class="dofa-item">El sistema quedó sin señales (0 en MES y MNQ) porque dependió por completo del export de niveles congelado; no existe modo degradado que use solo niveles objetivos de la sesión previa.</div><div class="dofa-item">Entry limit de 7474 modificada a 7459.5 diez segundos después: la estrategia no define reglas claras de persecución (chase) y reajuste de la orden límite.</div></div>
+  <div class="dofa-card O"><div class="dofa-title O">🔵 Oportunidades</div><div class="dofa-item">Implementar reconciliación automática fill-log vs resumen para recuperar el trade Sim101 y su PnL real de la sesión.</div><div class="dofa-item">Añadir un plan B degradado con niveles objetivo (mín./cierre/máx. 29-dic y precio actual) para no dejar el día en cero señales cuando falte el perfil.</div></div>
+  <div class="dofa-card A"><div class="dofa-title A">🔴 Amenazas</div><div class="dofa-item">Operar sin contexto de perfil en apertura RTH con liquidez baja puede producir barridas de niveles y stops barridos por ruido.</div><div class="dofa-item">El vencimiento de contexto (36h) coincide con periodos festivos en los que el export no se actualiza, dejando al bot sin señal justo en los días más difíciles.</div></div>
+</div><div class="sub-title" style="margin-top:16px">DOFA — Cuenta Fondeada</div>
+<div class="dofa-grid">
+  <div class="dofa-card F"><div class="dofa-title F">✅ Fortalezas</div><div class="dofa-item">No se operó la cuenta fondeada hoy (0 trades), lo que evitaría pérdidas en una sesión sin señales válidas y con contexto de niveles congelado.</div><div class="dofa-item">Regla de no improvisar niveles respetada: cero exposición real en un día de baja liquidez y noticias de alto impacto (FOMC Minutes).</div></div>
+  <div class="dofa-card D"><div class="dofa-title D">⚠️ Debilidades</div><div class="dofa-item">Cero operativa en la fondeada: no se capitalizó el sesgo bajista que sí validó el mercado (tercera caída de Wall Street, oro en mínimo de más de un mes) por falta de señales.</div><div class="dofa-item">Dependencia total de señales EduS Pro: si el contexto caduca, la cuenta fondeada queda inactiva y no hay plan alternativo controlado.</div></div>
+  <div class="dofa-card O"><div class="dofa-title O">🔵 Oportunidades</div><div class="dofa-item">Con régimen Baja confirmado y VIX 16.82, un sizing reducido sobre señales de retroceso en ES/NQ era el escenario natural; preparar el flujo para que el export de niveles se refresque antes de cada sesión.</div><div class="dofa-item">Renovación de UProfitTrader próxima y aviso de My Funded Futures (15 días restantes sin tope de profit diario): existe ventana para operar con disciplina si se restablecen las señales.</div></div>
+  <div class="dofa-card A"><div class="dofa-title A">🔴 Amenazas</div><div class="dofa-item">El aviso de My Funded Futures sobre quince días restantes sugiere presión de calendario: forzar trades sin señal para cumplir plazos es el principal riesgo de la fondeada.</div><div class="dofa-item">La desincronización log vs resumen haría inviable medir el drawdown real de la fondeada si ocurriera en esa cuenta.</div></div>
+</div>
+</div>
+
+<!-- ══════════════════════ SECCIÓN 10 — REGLAS ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="reglas" style="scroll-margin-top:52px">
+  <div class="section-label"><span class="num">10</span>Reglas Post-Mercado</div>
+  <h2>Recomendaciones y Reglas a Seguir</h2>
+  <p class="sub">Reglas críticas, ajustes de calidad y mejoras para las próximas sesiones</p>
+  <div class="section-title"><span class="step">RECOMENDACIONES</span><h2>Recomendaciones Finales</h2></div>
+<div class="sub-title" style="margin-top:16px">Recomendaciones — Sim/Demo</div><div class="rec-card"><h3>🔴 Regla Crítica Sim — Reconciliar log NT8 vs resumen antes de cerrar el día</h3><ul><li>El log registra el fill Sim101 ES MAR27 Sell 7459.5 a las 09:45:28 con Stop1/Target1/Stop2 y el resumen dice 0T: revisar manualmente en NinjaTrader el cierre de ese trade y su PnL antes de dar la sesión por cerrada.</li><li>No ejecutar ninguna entrada Sim adicional hasta confirmar que el pipeline de export captura fills y salidas.</li></ul></div><div class="rec-card"><h3>🟡 Calidad Sim — Modo degradado con niveles objetivos</h3><ul><li>Con el export de niveles congelado (>36h) no dejar el día en 0 señales: activar plan B solo con mín./cierre/máx. de la sesión previa y precio actual, etiquetado como condicional y con sizing reducido.</li><li>Etiquetar en el resumen las señales como DEGRADADO para que el análisis no confunda ausencia de señal con filtro de volatilidad.</li></ul></div><div class="rec-card"><h3>🟢 Mejora Sim — Reglas de reajuste de orden límite</h3><ul><li>Definir si se permite modificar el precio límite (7474 → 7459.5 en 10s) y bajo qué condiciones; registrar cada modificación con motivo y timestamp.</li><li>Separar el gameplan ASIA del gameplan de apertura RTH: la orden de las 09:42 ET opera fuera de la ventana 19:00–02:00 ET del gameplan.</li></ul></div><div class="sub-title" style="margin-top:16px">Recomendaciones — Cuenta Fondeada</div><div class="rec-card"><h3>🔴 Regla Crítica Fondeada — No forzar trades por presión de calendario</h3><ul><li>El aviso de My Funded Futures (15 días restantes sin tope de profit diario) y la renovación de UProfitTrader no deben traducirse en entradas sin señal: hoy 0 trades fue lo correcto con 0 señales activas.</li><li>Regla inmutable: sin señal EduS Pro activa y sin contexto de niveles válido, la fondeada queda en cero exposición.</li></ul></div><div class="rec-card"><h3>🟡 Calidad Fondeada — Precondición de contexto antes de abrir la sesión</h3><ul><li>Verificar antes de cada sesión que el export de niveles tenga menos de 36h y que existan AVWAP, pendiente LR89, POC/VA y LVN; si no, la fondeada no opera.</li><li>Exigir que cada trade fondeado tenga trazado su espejo: señal activa, zona y R:R planificado frente al ejecutado.</li></ul></div><div class="rec-card"><h3>🟢 Mejora Fondeada — Sizing por régimen y control de drawdown diario</h3><ul><li>En régimen Baja (VIX 16.82, ATRx ~1.4-1.6) mantener el sizing mínimo del modelo y un tope diario de pérdida definido antes de la primera entrada.</li><li>Si la cuenta fondeada sufre la desincronización de registro detectada en Sim, suspender operativa hasta que el PnL y el drawdown intraday sean verificables.</li></ul></div><div class="sub-title" style="margin-top:16px">Recomendaciones — Generales</div><div class="rec-card"><h3>🟢 Mejora general — Reconciliación de fills obligatoria</h3><ul><li>Crear un chequeo diario que compare el log de NinjaTrader con el resumen de trades y marque cualquier fill sin trade correspondiente (caso Sim101 ES MAR27 09:45:28).</li><li>Incluir en el resumen global el recuento de órdenes enviadas/filled/canceladas del log para detectar sesiones aparentemente vacías que sí tuvieron actividad.</li></ul></div><div class="rec-card"><h3>🟡 Calidad general — Refresco de contexto en periodos festivos</h3><ul><li>Programar el export de niveles antes de cada sesión relevante, evitando el vencimiento de 36h en días con festivos (JPY 19:00 ET, German 02:02 ET).</li><li>Cuando el calendario muestre ACTUAL sin publicar en eventos ya vencidos (FOMC Minutes 14:00 ET), marcar el dato como no verificado para no sesgar el gameplan.</li></ul></div><div class="rec-card"><h3>🟢 Mejora general — Alineación de gameplans por sesión</h3><ul><li>El gameplan ASIA (19:00–02:00 ET) no cubre la apertura RTH donde se envió la orden Sim101; añadir un gameplan RTH con sus propios niveles y ventana horaria.</li><li>Cerrar la sesión documentando si la tesis se cumplió (VIX 17.5 → 16.82 ✓, régimen Baja ✓) y dejando explícito qué no fue evaluable por falta de datos (dirección ES/NQ/CL/GC real None).</li></ul></div>
+
+<div class="section-title"><span class="step">INCIDENCIAS</span><h2>Bugs y Diagnóstico</h2></div>
+<div class="card">
+  
+    <div class="discrepancy-box" style="border-left-color:#c0392b;background:#fef5f5">
+      <h4 style="color:#c0392b;font-size:13px;margin-bottom:6px;">🛠️ Desincronización log NT8 vs resumen: fill Sim101 sin trade registrado <span style="font-size:9px;font-family:Space Mono;opacity:0.7">[ALTA]</span></h4>
+      <p style="font-size:12px;margin-bottom:6px">El log de NinjaTrader muestra la orden ae1f8ccc9bd74b308d5aef41fe9b0890/Sim101 en ES MAR27: Sell Limit 7474 enviada 09:42:25, modificada a 7459.5 a las 09:42:36, Filled a las 09:45:28, con Stop1 (09:45:28) y Target1 7444.5 (09:45:28) y Stop2 (09:45:28). El resumen global y los bloques de trades reportan 0T y PnL $0, por lo que el trade no fue registrado ni su salida/PnL es visible.</p>
+      <p style="font-size:12px;color:var(--teal);font-weight:600">✅ Revisar el export de trades de NinjaTrader para esa orden y recuperar el fill de salida; corregir el pipeline que consolida el log en el resumen y añadir una alerta cuando exista un fill en Sim/fondeada sin trade correspondiente.</p>
+    </div>
+    <div class="discrepancy-box" style="border-left-color:#c0392b;background:#fef5f5">
+      <h4 style="color:#c0392b;font-size:13px;margin-bottom:6px;">🛠️ Contexto de niveles congelado (>36h) deja al sistema sin señales <span style="font-size:9px;font-family:Space Mono;opacity:0.7">[ALTA]</span></h4>
+      <p style="font-size:12px;margin-bottom:6px">MES devuelve INFORMACIÓN NO DISPONIBLE (último 2026-12-28, hace 69.9h) y MNQ INFORMACIÓN NO DISPONIBLE (último 2026-12-29, hace 45.9h), ambos por encima del máximo de 36h. Resultado: 0 señales EduS Pro en la sesión (PENDIENTE 0, ABRE 0, CIERRA 0, CANCELADA 0) y ningún nivel AVWAP/LR89/POC/VA/LVN disponible.</p>
+      <p style="font-size:12px;color:var(--teal);font-weight:600">✅ Reparar/programar el export de perfil y validar antes de cada sesión que la antigüedad del contexto sea menor a 36h; añadir estado visual DEGRADADO y un plan B solo con niveles objetivo de la sesión previa.</p>
+    </div>
+    <div class="discrepancy-box" style="border-left-color:#279995;background:#fef3e2">
+      <h4 style="color:#279995;font-size:13px;margin-bottom:6px;">⚠️ Calendario económico sin ACTUAL en eventos ya publicados <span style="font-size:9px;font-family:Space Mono;opacity:0.7">[BAJA]</span></h4>
+      <p style="font-size:12px;margin-bottom:6px">Todos los eventos listados, incluido el evento ALTO USD FOMC Meeting Minutes (30-12 14:00 ET, publicado hace 7.9h), aparecen con 'ACTUAL sin dato publicado'. Esto impide verificar la reacción real de los datos en el gameplan.</p>
+      <p style="font-size:12px;color:var(--teal);font-weight:600">✅ Revisar el scrapeo/cruce de la columna ACTUAL en el calendario ForexFactory y distinguir 'dato no publicado' de 'sin captura'.</p>
+    </div>
+</div>
+  <div class="plan-card"><h3>Disciplina</h3><p>Mantener la regla de cero exposición sin señal EduS Pro válida y sin contexto de perfil actualizado (<36h); en la próxima sesión, revisar antes del primer trade que el export de niveles esté fresco y que no haya fills huérfanos en el log como el de Sim101 ES MAR27.</p></div><div class="plan-card"><h3>Sizing</h3><p>Régimen Baja confirmado (VIX 16.82, ATRx ~1.4-1.6): sizing mínimo del modelo con stop en el suelo del modelo mixto (ATR·StopATRx / StopMinTicks) y tope diario de pérdida definido antes de abrir; cualquier señal degradada (sin perfil) solo con tamaño reducido y etiqueta CONDICIONAL.</p></div><div class="plan-card"><h3>Senales</h3><p>Priorizar señales de retroceso AVWAP + LVN y, si el perfil falta, solo señales condicionales con niveles objetivos de la sesión previa; exigir que cada señal tenga ATR de sesión capturado, StopATRx y RRTarget explícitos antes de considerarse operable.</p></div><div class="plan-card"><h3>Horario</h3><p>Separar el gameplan ASIA (19:00–02:00 ET) del plan de apertura RTH: la orden registrada hoy (09:42-09:45 ET) quedó fuera de la ventana del gameplan. Con Bank Holiday JPY (19:00 ET) y German (02:02 ET), reducir operativa en Asia y concentrar la verificación de señales en la apertura regular.</p></div><div class="plan-card"><h3>Sistema</h3><p>Antes de la próxima sesión: (1) reparar el export de perfil para que MES/MNQ no superen 36h de antigüedad; (2) implementar reconciliación automática log NT8 vs resumen de trades y alertar de fills sin trade; (3) corregir la captura del campo ACTUAL del calendario económico.</p></div>
+</div>
+
+<!-- ══════════════════════ PLAN DE MEJORAS ══════════════════════ -->
+<div id="multi-account-section" style="display:0">
+<div class="section-divider"></div>
+  <div class="section-label"><span class="num">*</span>Comparativa por Cuenta</div>
+  <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>Cuenta</th><th>Trades</th><th>W</th><th>L</th><th>WR</th><th>P&L</th><th>Puntos por Mercado</th></tr></thead>
+      <tbody><tr><td colspan="7" style="text-align:center;color:var(--text-muted)">Sin datos</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════ YOUTUBE ══════════════════════ -->
+<div class="section-divider"></div>
+<div id="video" style="scroll-margin-top:52px">
+  <div class="yt-block">
+    <div class="yt-icon">
+      <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </div>
+    <div class="yt-text">
+      <div class="yt-title">Operativa en vivo — Canal EduS Trader</div>
+      <div class="yt-sub">YouTube · Sesiones diarias · Análisis y ejecución en tiempo real &middot; 30 DIC 2026</div>
+    </div>
+    <a class="yt-btn" href="https://www.youtube.com/@EduSTrader" target="_blank" rel="noopener noreferrer">Ver en YouTube →</a>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<footer>
+  <a href="javascript:history.back()" class="nav-back">← Volver</a> &middot;
+  <span class="brand-ft">Edu<span class="gold">S</span> Trader</span> &middot;
+  Post-Market Analysis &middot; 30 DIC 2026 &middot; Fuente: NinjaTrader 8
+</footer>
+
+</body>
+</html>
