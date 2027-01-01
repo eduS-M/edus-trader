@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduS Trader — Daily Strategic Game Plan | 1 ENE 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #142d37;
+    --navy-dark: #0d1f26;
+    --teal: #279995;
+    --gold: #b38665;
+    --gold-light: #d4a982;
+    --bg: #f2f0eb;
+    --surface: #ffffff;
+    --surface2: #f8f6f0;
+    --border: #e0dbd0;
+    --text: #1a1814;
+    --text-muted: #7a7468;
+    --bull: #279995;
+    --bull-bg: #e6f5f4;
+    --bear: #c0392b;
+    --bear-bg: #fdf0ee;
+    --chop: #b38665;
+    --chop-bg: #f6efe8;
+    --shadow: 0 2px 20px rgba(13,31,38,0.10);
+    --radius: 10px;
+    --header-gradient: linear-gradient(135deg, #142d37 0%, #034649 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .header {
+    background: var(--header-gradient);
+    color: white;
+    padding: 24px 40px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 1;
+  }
+  .header-left .logo-img {
+    height: 68px;
+    width: auto;
+    display: block;
+  }
+  .header-left .brand {
+    display: flex;
+    flex-direction: column;
+  }
+  .header-left .brand-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: white;
+    line-height: 1;
+  }
+  .header-left .brand-name .gold {
+    color: var(--gold);
+  }
+  .header-left .brand-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+  .header-right {
+    text-align: right;
+    z-index: 1;
+  }
+  .header-right .date {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .header-right .time {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 2px;
+  }
+  .header-right .prices {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .price-chip {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(179,134,101,0.35);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: white;
+  }
+  .price-chip span { color: var(--gold-light); font-weight: 700; }
+  .price-chip .chg-pos { color: var(--teal); }
+  .price-chip .chg-neg { color: #e87373; }
+  .vix-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 4px;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+  }
+  .vix-bajo { background: rgba(39,153,149,0.25); color: #6bcfcb; }
+  .vix-media { background: rgba(179,134,101,0.25); color: var(--gold-light); }
+  .vix-alta { background: rgba(224,130,50,0.25); color: #f5a623; }
+  .vix-extrema { background: rgba(224,82,82,0.25); color: #f07070; }
+  .vix-super { background: rgba(180,40,40,0.35); color: #ff5050; }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    margin-top: 36px;
+    position: relative;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin-left: 4px;
+  }
+  .section-title .step {
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 1.5px;
+    border: 1px solid rgba(179,134,101,0.3);
+  }
+  .section-title h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--navy);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead tr { background: var(--navy); color: white; }
+  thead th {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    color: var(--gold-light);
+  }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface2); }
+  tbody td { padding: 10px 14px; font-size: 13px; vertical-align: top; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Space Mono', monospace;
+  }
+  .badge-high { background: var(--bear-bg); color: var(--bear); }
+  .badge-med  { background: var(--chop-bg); color: var(--chop); }
+  .badge-low  { background: var(--bull-bg); color: var(--bull); }
+  .sentiment-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .sentiment-bar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 5px;
+  }
+  .sentiment-bar.s-risk-on::before { background: var(--bull); }
+  .sentiment-bar.s-risk-off::before { background: var(--bear); }
+  .sentiment-bar.s-mixed::before { background: var(--gold); }
+  .sentiment-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .sentiment-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+  .sentiment-value.s-risk-on { color: var(--bull); }
+  .sentiment-value.s-risk-off { color: var(--bear); }
+  .sentiment-value.s-mixed { color: var(--gold); }
+  .sentiment-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    flex: 1;
+    border-left: 1px solid var(--border);
+    padding-left: 20px;
+  }
+  .sentiment-desc strong { color: var(--text); }
+  .zones-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .zone-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .zone-header {
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px;
+    letter-spacing: 2px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .zone-header .ticker { color: white; font-family: 'DM Sans', sans-serif; font-size: 13px; letter-spacing: 0; }
+  .zone-header .price-ref {
+    margin-left: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+  }
+  .zone-body { padding: 12px 16px; }
+  .zone-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .zone-row:last-child { border-bottom: none; }
+  .zone-row .label { color: var(--text-muted); font-size: 12px; }
+  .zone-row .value {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .value-res { color: var(--bear); }
+  .value-sup { color: var(--bull); }
+  .value-poc { color: var(--navy); }
+  .value-neutral { color: var(--text); }
+  .zone-type {
+    font-size: 9px;
+    font-family: 'Space Mono', monospace;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 4px;
+  }
+  .type-hvn { background: var(--bull-bg); color: var(--bull); }
+  .type-lvn { background: var(--bear-bg); color: var(--bear); }
+  .type-poc { background: #e8edf7; color: var(--navy); }
+  .zone-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-left: 3px solid var(--gold);
+    padding: 8px 12px;
+    line-height: 1.5;
+  }
+  .zone-note strong { color: var(--navy); }
+  .prob-bar-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .prob-bar-container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--bull), var(--gold), var(--bear));
+  }
+  .prob-bar-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .prob-bar {
+    height: 16px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+  }
+  .prob-segment-bull { background: var(--bull); }
+  .prob-segment-bear { background: var(--bear); }
+  .prob-segment-chop { background: var(--gold); }
+  .prob-labels {
+    display: flex;
+    margin-top: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+  }
+  .prob-lbl { display: flex; align-items: center; gap: 5px; margin-right: 18px; }
+  .prob-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .scenarios-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .scenario-card {
+    border-radius: var(--radius);
+    border: 1.5px solid;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .scenario-card.bull { border-color: var(--bull); }
+  .scenario-card.bear { border-color: var(--bear); }
+  .scenario-card.chop { border-color: var(--gold); }
+  .scenario-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .scenario-card.bull .scenario-header { background: var(--bull-bg); }
+  .scenario-card.bear .scenario-header { background: var(--bear-bg); }
+  .scenario-card.chop .scenario-header { background: var(--chop-bg); }
+  .scenario-icon { font-size: 20px; }
+  .scenario-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px;
+    letter-spacing: 1.5px;
+  }
+  .scenario-card.bull .scenario-label { color: var(--bull); }
+  .scenario-card.bear .scenario-label { color: var(--bear); }
+  .scenario-card.chop .scenario-label { color: var(--gold); }
+  .scenario-prob {
+    margin-left: auto;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+  }
+  .scenario-card.bull .scenario-prob { color: var(--bull); }
+  .scenario-card.bear .scenario-prob { color: var(--bear); }
+  .scenario-card.chop .scenario-prob { color: var(--gold); }
+  .scenario-body {
+    background: var(--surface);
+    padding: 14px 16px;
+  }
+  .scenario-body-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  .scenario-row { margin-bottom: 8px; }
+  .scenario-row .s-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .scenario-row .s-value {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .targets-grid {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .target-group-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .target-list { display: flex; gap: 4px; flex-wrap: wrap; }
+  .target-chip {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .bull .target-chip { background: var(--bull-bg); color: var(--bull); }
+  .bear .target-chip { background: var(--bear-bg); color: var(--bear); }
+  .chop .target-chip { background: var(--chop-bg); color: var(--gold); }
+  .scenario-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 8px 10px;
+    border-radius: 6px;
+    line-height: 1.5;
+    border-left: 3px solid var(--gold);
+  }
+  .scenario-note strong { color: var(--text); }
+  .mag7-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .mag7-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .mag7-chip .ticker {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .mag7-chip .price { font-size: 13px; font-weight: 600; margin-top: 4px; }
+  .mag7-chip .change {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    margin-top: 2px;
+    font-weight: 700;
+  }
+  .mag7-chip .bias-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    margin: 6px auto 0;
+  }
+  .pos { color: var(--bull); }
+  .neg { color: var(--bear); }
+  .neu { color: var(--gold); }
+  .dot-pos { background: var(--bull); }
+  .dot-neg { background: var(--bear); }
+  .dot-neu { background: var(--gold); }
+  .directional-summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .directional-summary .icon { font-size: 20px; flex-shrink: 0; }
+  .directional-summary strong { color: var(--navy); }
+  .setup-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .setup-header {
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    padding: 10px 18px;
+  }
+  .setup-body { padding: 16px 18px; }
+  .setup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .setup-item .s-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .setup-item .s-value {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .highlight-level {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .alert-strip {
+    border-radius: var(--radius);
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .alert-strip .icon { font-size: 20px; flex-shrink: 0; }
+  .alert-strip.alert-info { background: #eef3fb; border: 1px solid #7da8d8; }
+  .alert-strip.alert-success { background: var(--bull-bg); border: 1px solid var(--teal); }
+  .alert-strip.alert-danger { background: var(--bear-bg); border: 1px solid var(--bear); }
+  .alert-strip.alert-warning { background: var(--chop-bg); border: 1px solid var(--gold); }
+  .mover-row-pos td:nth-child(2) { color: var(--bull); font-weight: 700; }
+  .mover-row-neg td:nth-child(2) { color: var(--bear); font-weight: 700; }
+  .banner-divider {
+    width: 100%;
+    height: 80px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: -8px 0 24px;
+    position: relative;
+    box-shadow: var(--shadow);
+  }
+  .banner-divider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .banner-divider .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(20,45,55,0.85) 0%, rgba(3,70,73,0.6) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .banner-divider .overlay span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 8px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .footer {
+    background: var(--header-gradient);
+    color: rgba(255,255,255,0.4);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-align: center;
+    padding: 18px;
+    letter-spacing: 1px;
+    margin-top: 40px;
+    border-top: 3px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .footer strong { color: var(--gold-light); }
+  .footer .brand-ft {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--gold-light);
+  }
+  .footer .brand-ft .gold { color: var(--gold); }
+  @media (max-width: 768px) {
+    .zones-grid { grid-template-columns: 1fr; }
+    .scenarios-grid { grid-template-columns: 1fr; }
+    .mag7-grid { grid-template-columns: repeat(4, 1fr); }
+    .header { flex-direction: column; gap: 14px; align-items: flex-start; }
+    .header-right { text-align: left; width: 100%; }
+    .header-right .prices { justify-content: flex-start; }
+    .setup-grid { grid-template-columns: 1fr; }
+    .scenario-body-inner { grid-template-columns: 1fr; }
+    .targets-grid { grid-template-columns: 1fr 1fr; }
+  }
+  /* Estado del mercado — badge dinámico */
+  .estado-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+  .estado-premarket  { background: rgba(179,134,101,.3); color: var(--gold-light); }
+  .estado-abierto    { background: rgba(39,153,149,.3);  color: #6bcfcb; }
+  .estado-postmarket { background: rgba(88,160,200,.3);  color: #88c8f0; }
+  .estado-overnight  { background: rgba(120,120,160,.2); color: #aaaacc; }
+
+  /* ─── PASO 06: Recomendador Señales HUD V7 ─── */
+  .rec-panel {
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .rec-panel-quant { border-top: 3px solid var(--teal); }
+  .rec-panel-ia    { border-top: 3px solid var(--gold); }
+  .rec-panel-header {
+    background: var(--navy);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .rec-panel-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: var(--teal);
+    color: var(--navy-dark);
+  }
+  .rec-tag-ia { background: var(--gold); }
+  .rec-panel-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+  }
+  .rec-panel-meta {
+    margin-left: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,.45);
+  }
+  .rec-panel-body { background: var(--surface); padding: 16px 18px; }
+  .rec-filtros {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    letter-spacing: .5px;
+  }
+  .rec-table-wrap { overflow-x: auto; }
+  .rec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .rec-table thead tr { background: var(--navy-dark); }
+  .rec-table .rec-mkt-head {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    padding: 8px 12px;
+    border-right: 1px solid rgba(255,255,255,.1);
+    text-align: center;
+  }
+  .rec-table .rec-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,.5);
+    padding: 5px 10px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,.05);
+  }
+  .rec-seg-row { border-bottom: 2px solid var(--border); }
+  .rec-seg-col { width: 110px; min-width: 90px; }
+  .rec-seg-label {
+    background: var(--surface2);
+    padding: 10px 12px;
+    border-right: 1px solid var(--border);
+    vertical-align: middle;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .rec-seg-ico { font-size: 16px; display: block; margin-bottom: 2px; }
+  .rec-senal-cell {
+    padding: 10px 12px;
+    border-right: 1px solid var(--border);
+    vertical-align: middle;
+    text-align: center;
+    font-size: 12px;
+  }
+  .rec-stats-cell {
+    padding: 8px 10px;
+    border-right: 1px solid var(--border);
+    vertical-align: middle;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .rec-exp-cell {
+    padding: 8px 10px;
+    border-right: 1px solid var(--border);
+    vertical-align: middle;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .rec-cell-empty {
+    padding: 10px 12px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    border-right: 1px solid var(--border);
+  }
+  .rec-detail-row { background: var(--surface2); }
+  .rec-detail-seg { border-right: 1px solid var(--border); }
+  .rec-detail-cell {
+    padding: 6px 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-right: 1px solid var(--border);
+    line-height: 1.6;
+  }
+  .rec-nota-ia { background: rgba(179,134,101,.04); }
+  .det-rank { color: var(--text-muted); margin-right: 2px; }
+  .det-dir  { color: var(--teal); font-size: 10px; font-family: 'Space Mono', monospace; }
+  .dir-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 3px;
+    vertical-align: middle;
+  }
+  .dir-long  { background: var(--bull-bg);  color: var(--bull); }
+  .dir-short { background: var(--bear-bg);  color: var(--bear); }
+  .dir-ambos { background: var(--chop-bg);  color: var(--chop); }
+  .exp-pos { color: var(--bull); }
+  .exp-neg { color: var(--bear); }
+  .wr-ok   { color: var(--bull); font-weight: 700; }
+  .mc-riesgo { color: var(--bear); }
+  .rec-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+  .rec-legend-note { flex: 1; text-align: right; font-size: 10px; }
+  /* Panel B */
+  .rec-subtab-ia .rec-subtab-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .rec-narrativa {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    background: rgba(179,134,101,.04);
+    border-radius: 0 6px 6px 0;
+  }
+  .rec-b2-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .rec-hud-card {
+    background: var(--navy-dark);
+    border: 1px solid rgba(179,134,101,.35);
+    border-radius: 8px;
+    padding: 14px 16px;
+    height: fit-content;
+  }
+  .rec-hud-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(179,134,101,.25);
+    padding-bottom: 6px;
+  }
+  .rec-hud-grid { display: flex; flex-direction: column; gap: 6px; }
+  .rec-hud-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  .rec-hud-key { color: rgba(255,255,255,.5); font-family: 'Space Mono', monospace; font-size: 10px; }
+  .rec-hud-val { color: white; font-weight: 600; }
+  .hud-on  { color: #6bcfcb; }
+  .hud-off { color: #e87373; }
+  .rec-hud-razon {
+    margin-top: 8px;
+    font-size: 11px;
+    color: rgba(255,255,255,.4);
+    line-height: 1.5;
+    font-style: italic;
+  }
+  @media (max-width: 768px) {
+    .rec-b2-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <img class="logo-img" src="/assets/logo.png" alt="EduS Trader" onerror="this.style.display='none'">
+    <div class="brand">
+      <div class="brand-name">Edu<span class="gold">S</span> Trader</div>
+      <div class="brand-sub">Daily Strategic Game Plan &middot; Mesa de Dinero</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="date">VIERNES 1 DE ENERO 2027</div>
+    <div class="time">
+      2:24 PM ET
+      <span class="estado-badge estado-abierto">🟢 MERCADO ABIERTO</span>
+      &middot; PREMERCADO USA PM
+    </div>
+    <div class="prices">
+      <div class="price-chip">ES <span>7,315.50</span> <span class="chg-neg">-1.03%</span></div>
+      <div class="price-chip">NQ <span>27,493.25</span> <span class="chg-neg">-1.17%</span></div>
+      <div class="price-chip">CL <span>80.87</span> <span class="chg-pos">+5.91%</span></div>
+      <div class="price-chip">GC <span>3,596.70</span> <span class="chg-pos">+1.79%</span></div>
+      <div class="price-chip">VIX <span>17.69</span> <span class="vix-badge vix-bajo">Bajo</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="banner-divider">
+  <img src="/banner.png" alt="" onerror="this.style.display='none'">
+  <div class="overlay"><span>1 ENE 2027 &middot; Game Plan</span></div>
+</div>
+
+<style>
+  .report-nav{position:sticky;top:0;z-index:50;display:flex;gap:8px;flex-wrap:wrap;
+    background:var(--navy);padding:10px 14px;border-radius:10px;margin:0 0 18px;box-shadow:var(--shadow)}
+  .report-nav a{color:var(--gold-light);text-decoration:none;font-weight:700;font-size:13px;
+    padding:6px 12px;border-radius:8px;letter-spacing:.3px;transition:background .15s}
+  .report-nav a:hover{background:rgba(255,255,255,.10);color:#fff}
+  .report-area{scroll-margin-top:72px;margin-bottom:8px}
+  .area-title{font-size:21px;font-weight:800;color:var(--navy);border-bottom:3px solid var(--gold);
+    padding-bottom:8px;margin:28px 0 16px}
+  .area-title span{font-weight:500;font-size:14px;color:var(--text-muted)}
+  html{scroll-behavior:smooth}
+</style>
+
+<div class="report-nav">
+  <a href="#marco">📊 Estructura del Mercado</a>
+  <a href="#plan">🎯 Plan y Recomendaciones</a>
+  <a href="#privado">🔒 Mesa (interno)</a>
+</div>
+
+<!-- ═══════════ ÁREA 1 · ESTRUCTURA DEL MERCADO ═══════════ -->
+<div id="marco" class="report-area">
+<div class="area-title">📊 Estructura del Mercado <span>— niveles y análisis técnico multi-temporal</span></div>
+
+<div class="section-title">
+  <span class="step">CONTEXTO</span>
+  <h2>Sentimiento Global &amp; Fundamentales</h2>
+</div>
+
+<div class="sentiment-bar s-risk-off">
+  <div>
+    <div class="sentiment-label">Global Sentiment</div>
+    <div class="sentiment-value s-risk-off">CERRADO / VIGILANTE</div>
+  </div>
+  <div class="sentiment-desc">
+    Reporte INTRADAY generado a las 2:20 PM ET (estado declarado: MERCADO ABIERTO, segmento UsaPm, ventana 14:00–16:30 ET), pero el calendario CME marca New Year's Day CERRADO TODO EL DÍA para ES/NQ (próxima reapertura Globex dom 03-Jan 17:00 CT / 18:00 ET): no hay cotización viva ni acción de precio en esta ventana y los precios son los cierres del 31-12-2026. El tono de fondo es risk-off por la escalada arancelaria de Trump (autos Canadá 35%, cobre +10%, opciones militares sobre Cuba) y el debate de nuevas subidas de la Fed en enero, con ES/NQ encadenando 4 días a la baja y Magníficas mayormente negativas. Tendencia y niveles de contexto NO DISPONIBLES (ctx congelado hace 38.3h, límite 36h): sin dirAVWAP, pendiente LR89, VAH/VAL ni LVN verificados, por lo que no se operará ningún mercado hoy.
+  </div>
+</div>
+
+<div class="alert-strip alert-warning">
+    <div class="icon">🚨</div>
+    <div>
+      <strong>CME CERRADO TODO EL DÍA — New Year's Day (01-01-2027)</strong>
+      Aunque el reporte se emite intraday a las 2:20 PM ET para la sesión USA PM (14:00–16:30 ET), el calendario CME de futuros de índices indica CERRADO TODO EL DÍA; la próxima reapertura Globex es dom 03-Jan 17:00 CT (18:00 ET). ES 7,315.50, NQ 27,493.25, CL 80.87, GC 3,596.70 y VIX 17.69 son cierres del 31-12-2026, no precios vivos: no iniciar posiciones, no hay rupturas ni retrocesos ejecutables hoy.
+    </div>
+  </div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>HORA ET</th>
+        <th>DATO / EVENTO</th>
+        <th>IMPACTO</th>
+        <th>CONSENSO</th>
+        <th>RESULTADO</th>
+        <th>REACCIÓN DEL MERCADO</th>
+        <th>NOTA DE LIQUIDEZ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+          <td><strong>01-01 08:00 ET [YA PUBLICADO]</strong></td>
+          <td style="color:var(--text)">Bank Holiday · CAD</td>
+          <td><span class="badge badge-low">BAJO</span></td>
+          <td style="color:var(--text-muted);font-size:12px">sin consenso en el contexto</td>
+          <td style="color:#94a3b8;font-weight:700;font-size:12px">NEUTRAL</td>
+          <td style="color:var(--text-muted);font-size:12px">sin dato verificado (Bank Holiday, ACTUAL sin dato publicado; PUBLICADO hace 6.3h). Sin reacción intradía el 01-01 por CME cerrado; referencia del último cierre 31-12: ES 7,315.50 (-1.03%), NQ 27,493.25 (-1.17%), CL 80.87 (+5.91%), GC 3,596.70 (+1.79%).</td>
+          <td style="color:var(--text-muted);font-size:12px">Feriado bancario canadiense; sin efecto en la ventana USA PM. No hay eventos económicos programados en 14:00–16:30 ET ni próximos en el calendario del contexto.</td>
+        </tr>
+<tr>
+          <td><strong>01-01 03:00 ET [YA PUBLICADO]</strong></td>
+          <td style="color:var(--text)">Bank Holiday · GBP</td>
+          <td><span class="badge badge-low">BAJO</span></td>
+          <td style="color:var(--text-muted);font-size:12px">sin consenso en el contexto</td>
+          <td style="color:#94a3b8;font-weight:700;font-size:12px">NEUTRAL</td>
+          <td style="color:var(--text-muted);font-size:12px">sin dato verificado (Bank Holiday, ACTUAL sin dato publicado; PUBLICADO hace 11.3h). Sin reacción intradía el 01-01 por CME cerrado; último cierre 31-12: ES 7,315.50, NQ 27,493.25, CL 80.87, GC 3,596.70.</td>
+          <td style="color:var(--text-muted);font-size:12px">Liquidez reducida en UK; sin catalizador para la sesión USA PM.</td>
+        </tr>
+<tr>
+          <td><strong>01-01 02:00 ET [YA PUBLICADO]</strong></td>
+          <td style="color:var(--text)">Bank Holiday · CHF</td>
+          <td><span class="badge badge-low">BAJO</span></td>
+          <td style="color:var(--text-muted);font-size:12px">sin consenso en el contexto</td>
+          <td style="color:#94a3b8;font-weight:700;font-size:12px">NEUTRAL</td>
+          <td style="color:var(--text-muted);font-size:12px">sin dato verificado (Bank Holiday, ACTUAL sin dato publicado; PUBLICADO hace 12.3h). Sin reacción intradía el 01-01 por CME cerrado; VIX sin cotización viva (último cierre 17.69).</td>
+          <td style="color:var(--text-muted);font-size:12px">Feriado Suiza; sin implicación para ES/NQ/CL/GC en USA PM.</td>
+        </tr>
+<tr>
+          <td><strong>01-01 02:01 ET [YA PUBLICADO]</strong></td>
+          <td style="color:var(--text)">French Bank Holiday · EUR</td>
+          <td><span class="badge badge-low">BAJO</span></td>
+          <td style="color:var(--text-muted);font-size:12px">sin consenso en el contexto</td>
+          <td style="color:#94a3b8;font-weight:700;font-size:12px">NEUTRAL</td>
+          <td style="color:var(--text-muted);font-size:12px">sin dato verificado (ACTUAL sin dato publicado; PUBLICADO hace 12.3h). Sin reacción intradía el 01-01 por CME cerrado; referencia 31-12: ES -1.03%, NQ -1.17%, CL +5.91%, GC +1.79%.</td>
+          <td style="color:var(--text-muted);font-size:12px">Feriado Francia; sin datos macro que muevan la ventana 14:00–16:30 ET.</td>
+        </tr>
+<tr>
+          <td><strong>01-01 02:02 ET [YA PUBLICADO]</strong></td>
+          <td style="color:var(--text)">German Bank Holiday · EUR</td>
+          <td><span class="badge badge-low">BAJO</span></td>
+          <td style="color:var(--text-muted);font-size:12px">sin consenso en el contexto</td>
+          <td style="color:#94a3b8;font-weight:700;font-size:12px">NEUTRAL</td>
+          <td style="color:var(--text-muted);font-size:12px">sin dato verificado (ACTUAL sin dato publicado; PUBLICADO hace 12.3h). Sin reacción intradía el 01-01 por CME cerrado; últimos cierres 31-12 sin cambios en el día.</td>
+          <td style="color:var(--text-muted);font-size:12px">Feriado Alemania; sin catalizador de volatilidad para USA PM.</td>
+        </tr>
+<tr>
+          <td><strong>01-01 02:03 ET [YA PUBLICADO]</strong></td>
+          <td style="color:var(--text)">Italian Bank Holiday · EUR</td>
+          <td><span class="badge badge-low">BAJO</span></td>
+          <td style="color:var(--text-muted);font-size:12px">sin consenso en el contexto</td>
+          <td style="color:#94a3b8;font-weight:700;font-size:12px">NEUTRAL</td>
+          <td style="color:var(--text-muted);font-size:12px">sin dato verificado (ACTUAL sin dato publicado; PUBLICADO hace 12.3h). Sin reacción intradía el 01-01 por CME cerrado; referencia VIX 17.69 (cierre 31-12, +5.17%).</td>
+          <td style="color:var(--text-muted);font-size:12px">Feriado Italia; calendario sin publicaciones de ALTO impacto ni pendientes para esta sesión.</td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+
+<div style="margin:16px 0"><div style="font-weight:700;margin-bottom:8px">📰 Análisis fundamental de noticias</div><div style="font-size:12px;color:var(--text-muted);margin-bottom:10px">Lectura de las últimas noticias de empresas/mercado que pueden mover el día. Si un tema no tiene titular en el contexto, se indica expresamente.</div>
+        <div style="border:1px solid var(--border,#334155);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface2)">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <strong style="font-size:14px">Escalada arancelaria de Trump: autos de Canadá al 35% y opciones militares sobre Cuba</strong>
+            <span style="font-size:11px;color:#dc2626;font-weight:700">IMPACTO ALTO</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin:4px 0 8px">
+            MACRO · [12:39 ET·ALTO·GENERAL] Trump keeps military options open on Cuba, raises Canadian auto tariffs - 13WMAZ · confianza ALTA
+          </div>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Hecho:</strong> En cadena de titulares de las últimas 6h (09:13–12:39 ET) Trump eleva los aranceles a autos y autopartes canadienses del 25% al 35%, un día después de prohibir vehículos chinos, y mantiene abiertas opciones militares sobre Cuba.</p>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Lectura fundamental:</strong> Riesgo geoeconómico y de cadena de suministro automotriz que presiona márgenes y apetito por riesgo; explica el sesgo bajista de 4 días en ES/NQ y el tono risk-off de cierre de año, con potencial de repunte de volatilidad en la reapertura.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
+            <div style="background:rgba(22,163,74,.10);border-left:3px solid #16a34a;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#16a34a">Escenario positivo</strong><br>Reapertura del 03-Jan con absorción del titular, sin repunte de VIX por encima del régimen Baja y estabilización de Magníficas.
+            </div>
+            <div style="background:rgba(220,38,38,.10);border-left:3px solid #dc2626;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#dc2626">Escenario negativo</strong><br>Represalias de Canadá o extensión arancelaria que eleven el VIX desde 17.69 y profundicen las caídas de ES/NQ (racha -4d).
+            </div>
+          </div>
+          <p style="margin:0 0 4px;font-size:12px"><strong>Señal para hoy:</strong> Solo vigilar: sin sesión CME el 01-01 no hay exposición posible; reevaluar el impacto en la reapertura Globex dom 03-Jan 18:00 ET.</p>
+          <div style="font-size:11px;color:var(--text-muted)">Activos: ES, NQ, CL, GC · Fuente: 13WMAZ / Gephardt Daily / WBUR / AOL.com / The Washington Post (12:39–09:13 ET)</div>
+        </div>
+        <div style="border:1px solid var(--border,#334155);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface2)">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <strong style="font-size:14px">Aranceles al cobre y efecto en materias primas / FCX</strong>
+            <span style="font-size:11px;color:#f59e0b;font-weight:700">IMPACTO MEDIO</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin:4px 0 8px">
+            SECTOR · [12:03 ET·BAJO·ES,NQ] Stock Market Today: S&amp;P 500 SPX 7,266, Nasdaq IXIC 24,493, Dow DJI 49,521; FCX +12.5%, 7,477 Upside Target - Tradin · confianza MEDIA
+          </div>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Hecho:</strong> Titular de 12:03 ET reporta FCX +12.5% con objetivo de 7,477, en línea con el titular de 11:08 ET sobre nuevos aranceles de Trump al cobre que empujan su precio un 10%, y registro de compras previas de cuentas de Trump en FCX (08:52 ET, 48h).</p>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Lectura fundamental:</strong> Proteccionismo sobre metales que favorece a productores domésticos pero eleva costes industriales y tensiona el comercio; no cambia el sesgo bajista de 20d de CL (-4.14%) ni GC (-4.62%)</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
+            <div style="background:rgba(22,163,74,.10);border-left:3px solid #16a34a;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#16a34a">Escenario positivo</strong><br>Rotación hacia materias primas y mineras con soporte en el complejo metálico sin presión adicional sobre índices.
+            </div>
+            <div style="background:rgba(220,38,38,.10);border-left:3px solid #dc2626;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#dc2626">Escenario negativo</strong><br>Costes más altos y represalias que lastran márgenes industriales dentro del S&amp;P 500.
+            </div>
+          </div>
+          <p style="margin:0 0 4px;font-size:12px"><strong>Señal para hoy:</strong> Solo vigilar; no hay cotización viva de FCX ni de futuros en la ventana USA PM del 01-01.</p>
+          <div style="font-size:11px;color:var(--text-muted)">Activos: ES, CL, GC · Fuente: TradinNEWS / The Maltese Herald / 24/7 Wall St.</div>
+        </div>
+        <div style="border:1px solid var(--border,#334155);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface2)">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <strong style="font-size:14px">Perspectiva del oro tras el rebote a $3,578</strong>
+            <span style="font-size:11px;color:#f59e0b;font-weight:700">IMPACTO MEDIO</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin:4px 0 8px">
+            MERCADO · [12:18 ET·MEDIO·GC] Gold Price Forecast — XAU/USD Rebounds to $3,578, $3,779 Target Opens Above $3,663 - TradingNEWS · confianza MEDIA
+          </div>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Hecho:</strong> El 12:18 ET TradingNEWS sitúa el rebote de XAU/USD en $3,578 con objetivo $3,779 por encima de $3,663; a las 11:41 ET Investing News Network publica &#x27;Gold&#x27;s $7,000 Dream: Revisiting VRIC Predictions&#x27; y a las 10:50 ET Money Crashers destaca tasas, dólar y miedo como motores del oro.</p>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Lectura fundamental:</strong> Narrativa alcista para el metal en un entorno de incertidumbre arancelaria y de tasas, coherente con el cierre de GC en 3,596.70 (+1.79%, 89.26% del rango del 31-12) pese a la caída de -4.62% en 20d.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
+            <div style="background:rgba(22,163,74,.10);border-left:3px solid #16a34a;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#16a34a">Escenario positivo</strong><br>Confirmación de la zona $3,663 en XAU/USD y continuación del rebote desde el cierre 3,596.70 en GC.
+            </div>
+            <div style="background:rgba(220,38,38,.10);border-left:3px solid #dc2626;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#dc2626">Escenario negativo</strong><br>Reversión del rebote y vuelta a la referencia de mínimo de last_session 3,519.40.
+            </div>
+          </div>
+          <p style="margin:0 0 4px;font-size:12px"><strong>Señal para hoy:</strong> Solo vigilar: los niveles $3,578/$3,663/$3,779 corresponden a XAU/USD en el titular, no a niveles verificados del contrato GC; sin operación el 01-01.</p>
+          <div style="font-size:11px;color:var(--text-muted)">Activos: GC · Fuente: TradingNEWS / Investing News Network / Money Crashers</div>
+        </div>
+        <div style="border:1px solid var(--border,#334155);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface2)">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <strong style="font-size:14px">Riesgo de más subidas de la Fed en enero y presión a bancos</strong>
+            <span style="font-size:11px;color:#dc2626;font-weight:700">IMPACTO ALTO</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin:4px 0 8px">
+            MACRO · [11:34 ET·ALTO·GENERAL] US banks in 2027: two more Fed rate increases could squeeze profits - CEO Magazyn · confianza MEDIA
+          </div>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Hecho:</strong> A las 11:34 ET CEO Magazyn advierte de dos subidas adicionales de tasas de la Fed en 2027 que comprimirían márgenes bancarios; a las 10:35 ET Yahoo Finance y AOL.com publican &#x27;If the Fed Hikes Again in January, Here&#x27;s What History Says Is Coming for the Stock Market&#x27;.</p>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Lectura fundamental:</strong> Riesgo de política monetaria más restrictiva de lo descontado: impacta negativamente en valoración de índices (ES/NQ) y puede sostener al dólar presionando a GC y CL a pesar del rebote del 31-12.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
+            <div style="background:rgba(22,163,74,.10);border-left:3px solid #16a34a;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#16a34a">Escenario positivo</strong><br>Mensajes de la Fed que desactiven el escenario de subida en enero y permitan estabilizar ES/NQ tras el -1.03%/-1.17% del 31-12.
+            </div>
+            <div style="background:rgba(220,38,38,.10);border-left:3px solid #dc2626;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#dc2626">Escenario negativo</strong><br>Confirmación de subida en enero con expansión del VIX por encima de 17.69 y nueva pierna bajista en índices.
+            </div>
+          </div>
+          <p style="margin:0 0 4px;font-size:12px"><strong>Señal para hoy:</strong> Solo vigilar; sin cotización viva de futuros ni de VIX en la sesión USA PM del 01-01.</p>
+          <div style="font-size:11px;color:var(--text-muted)">Activos: ES, NQ, GC, CL · Fuente: CEO Magazyn / Yahoo Finance / AOL.com (11:34–10:35 ET)</div>
+        </div>
+        <div style="border:1px solid var(--border,#334155);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface2)">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <strong style="font-size:14px">Valoración de Wall Street y burbuja de $1.5 Trillón al entrar en 2027</strong>
+            <span style="font-size:11px;color:#16a34a;font-weight:700">IMPACTO BAJO</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin:4px 0 8px">
+            MERCADO · [11:26 ET·BAJO·NQ] Wall Street Is Entering 2027 With a $1.5 Trillion Bubble (No, Not AI) Possibly Bursting Before Our Eyes - Nasdaq · confianza BAJA
+          </div>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Hecho:</strong> Titular de 11:26 ET de Nasdaq sobre una burbuja de $1.5 Trillón no ligada a IA que podría pincharse; se suma al contexto de NQ lateral en 20d (-0.59%), racha -4d y -2.76% en 5d.</p>
+          <p style="margin:0 0 6px;font-size:13px"><strong>Lectura fundamental:</strong> Advertencia de riesgo de valoración que refuerza la cautela en tecnología, en línea con Magníficas mayormente a la baja y movers negativos (MU -2.34%, ORCL -2.03%).</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
+            <div style="background:rgba(22,163,74,.10);border-left:3px solid #16a34a;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#16a34a">Escenario positivo</strong><br>Rotación sectorial ordenada sin impacto en el índice general.
+            </div>
+            <div style="background:rgba(220,38,38,.10);border-left:3px solid #dc2626;padding:7px 9px;border-radius:6px;font-size:12px">
+              <strong style="color:#dc2626">Escenario negativo</strong><br>Descompresión de múltiplos en tecnología que acelere pérdidas en NQ por debajo de 27,267.00.
+            </div>
+          </div>
+          <p style="margin:0 0 4px;font-size:12px"><strong>Señal para hoy:</strong> Solo vigilar; sin operación el 01-01 ni señales de contexto disponibles.</p>
+          <div style="font-size:11px;color:var(--text-muted)">Activos: NQ, ES · Fuente: Nasdaq (11:26 ET)</div>
+        </div></div>
+
+<div class="alert-strip alert-info">
+    <div class="icon">⚠️</div>
+    <div>
+      <strong>Contexto de niveles y tendencia NO DISPONIBLE (congelado 38.3h)</strong>
+      EduS_ContextExport congelado en 2026-12-31 (hace 38.3h; máximo 36h) para ES y NQ: sin AVWAP dinámico, LR89, perfil POC/VAH/VAL ni LVN. Según la estrategia EduS Pro, sin LVN en el camino NO hay entrada; no se inventan pivotes y solo se usan referencias objetivas OHLC de last_session/prior_session.
+    </div>
+  </div>
+
+<div class="card"><div class="alert-strip alert-info" style="border-left:4px solid #38bdf8;padding:10px 12px;background:var(--surface2);border-radius:8px;margin-bottom:14px"><strong>📅 Calendario CME:</strong><br>CALENDARIO CME — FUTUROS DE ÍNDICES (ES/NQ, mini y micro):<br>  HOY 2027-01-01 (Vie): New Year&#x27;s Day — CERRADO TODO EL DÍA — próxima reapertura Globex: dom 03-Jan 17:00 CT (18:00 ET).</div><div class="alert-strip alert-warning" style="border-left:4px solid #f59e0b;padding:10px 12px;background:var(--chop-bg);border-radius:8px;margin-bottom:14px">⚠️ <strong>Niveles: información no disponible para:</strong> ES: ctx congelado, último 2026-12-31 (38.4h); NQ: ctx congelado, último 2026-12-31 (38.4h).</div><div style="margin-bottom:14px"><div style="font-weight:700;margin-bottom:6px">🌐 Panorama macro (~30 días)</div><table style="width:100%"><thead><tr><th>Mercado</th><th>Precio</th><th>5d</th><th>20d</th><th>Sesgo</th></tr></thead><tbody><tr><td><strong>ES</strong></td><td>7315.5</td><td>-2.39%</td><td>-1.35%</td><td style="color:#dc2626;font-weight:700">bajista</td></tr><tr><td><strong>NQ</strong></td><td>27493.25</td><td>-2.76%</td><td>-0.59%</td><td style="color:#9ca3af;font-weight:700">lateral</td></tr><tr><td><strong>CL</strong></td><td>80.87</td><td>-0.07%</td><td>-4.14%</td><td style="color:#dc2626;font-weight:700">bajista</td></tr><tr><td><strong>GC</strong></td><td>3596.7</td><td>-1.37%</td><td>-4.62%</td><td style="color:#dc2626;font-weight:700">bajista</td></tr><tr><td><strong>VIX</strong></td><td>17.69</td><td>19.37%</td><td>-4.17%</td><td style="color:#dc2626;font-weight:700">bajista</td></tr></tbody></table></div><div><div style="font-weight:700;margin-bottom:6px">🧠 Reglas aprendidas (de la operativa real, verdad base = mercado)</div><ul style='margin:4px 0 0 18px'><li>**PM · CL sesgo SHORT** → acertó 9/10 (90%). Mantener este sesgo en CL durante PM. Evidencia: 2026-12-11, 2026-12-15, 2026-12-18, 2026-12-24, 2026-12-25, 2026-12-28</li><li>**PM · ES sesgo LONG** → acertó 10/12 (83%). Mantener este sesgo en ES durante PM. Evidencia: 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-21, 2026-12-24, 2026-12-25</li><li>**PM · NQ sesgo LONG** → acertó 8/10 (80%). Mantener este sesgo en NQ durante PM. Evidencia: 2026-12-11, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-25, 2026-12-28</li><li>**ASIA · NQ sesgo LONG** → acertó 4/5 (80%). Mantener este sesgo en NQ durante ASIA. Evidencia: 2026-12-16, 2026-12-17, 2026-12-20, 2026-12-23, 2026-12-28</li><li>**PM · ES sesgo SHORT** → acertó 14/18 (78%). Mantener este sesgo en ES durante PM. Evidencia: 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-14, 2026-12-15</li><li>**PM · GC sesgo SHORT** → acertó 18/24 (75%). Mantener este sesgo en GC durante PM. Evidencia: 2026-12-16, 2026-12-18, 2026-12-21, 2026-12-24, 2026-12-25, 2026-12-28</li></ul></div></div>
+
+<div class="section-title">
+  <span class="step">ESTRUCTURA</span>
+  <h2>Análisis Estructural — Niveles y Técnico</h2>
+</div>
+
+<div style="margin:0 0 16px"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><strong style="font-size:14px">📊 Estructura y áreas de ruptura</strong><span style="font-size:12px;color:var(--text-muted)">Sentimiento estructural: MIXTO</span></div><div style="font-size:13px;margin-bottom:10px;line-height:1.5">Última sesión completa 31-12-2026: ES 7,387.75/7,393.50/7,272.00/7,315.50 (-1.03%, close_pos 35.80%), NQ 27,810.50/27,884.00/27,267.00/27,493.25 (-1.17%, close_pos 36.67%), CL 77.43/81.64/77.19/80.87 (+5.91%, close_pos 82.70%) y GC 3,537.40/3,606.00/3,519.40/3,596.70 (+1.79%, close_pos 89.26%). VIX cerró 17.69 (+5.17%) en el 15.64% de su rango 17.36–19.47, con régimen Baja pese al repunte semanal (+19.37% 5d). Deja un sesgo mixto: índices bajistas cerrando en la mitad baja de su rango, energía y oro rebotando cerca de máximos; el 01-01 no hay sesión CME.</div><table style="width:100%;margin-bottom:14px"><thead><tr><th>Mercado</th><th>Tendencia</th><th>Área sup. a romper</th><th>Área inf. a romper</th><th>Retroceso</th><th>LVN entrada</th></tr></thead><tbody><tr><td><strong>ES</strong></td><td><span style="color:#94a3b8;font-weight:700">NO DISPONIBLE (CTX CONGELADO HACE 38.3H &gt; 36H; SIN DIRAVWAP NI PENDIENTE LR89 VERIFICADOS)</span></td><td style="font-size:12px">7,393.50 (máx 31-12, referencia OHLC; no VAH/ORB verificado). Sin ruptura ejecutable hoy.</td><td style="font-size:12px">7,272.00 (mín 31-12, referencia OHLC; no VAL/ORB verificado). Sin ruptura ejecutable hoy.</td><td style="font-size:12px">AVWAP dinámico y LR89 NO DISPONIBLES (ctx congelado); sin retroceso estructural definible.</td><td style="font-size:12px">—</td></tr><tr><td><strong>NQ</strong></td><td><span style="color:#94a3b8;font-weight:700">NO DISPONIBLE (CTX CONGELADO HACE 38.3H &gt; 36H; SIN DIRAVWAP NI PENDIENTE LR89 VERIFICADOS)</span></td><td style="font-size:12px">27,884.00 (máx 31-12, referencia OHLC; no VAH/ORB verificado).</td><td style="font-size:12px">27,267.00 (mín 31-12, referencia OHLC; no VAL/ORB verificado).</td><td style="font-size:12px">AVWAP dinámico y LR89 NO DISPONIBLES (ctx congelado).</td><td style="font-size:12px">—</td></tr><tr><td><strong>CL</strong></td><td><span style="color:#94a3b8;font-weight:700">NO DISPONIBLE (SIN CONTEXTO DE NIVELES NI DIRAVWAP/LR89 PARA CL; CTX CONGELADO HACE 38.3H)</span></td><td style="font-size:12px">81.64 (máx 31-12, referencia OHLC).</td><td style="font-size:12px">77.19 (mín 31-12, referencia OHLC) y 76.18 (mín 30-12).</td><td style="font-size:12px">AVWAP/LR89 NO DISPONIBLES; sin retroceso estructural verificado.</td><td style="font-size:12px">—</td></tr><tr><td><strong>GC</strong></td><td><span style="color:#94a3b8;font-weight:700">NO DISPONIBLE (SIN CONTEXTO DE NIVELES NI DIRAVWAP/LR89 PARA GC; CTX CONGELADO HACE 38.3H)</span></td><td style="font-size:12px">3,606.00 (máx 31-12, referencia OHLC). El $3,663 del titular 12:18 ET es XAU/USD, no nivel de GC.</td><td style="font-size:12px">3,519.40 (mín 31-12) y 3,524.70 (mín 30-12).</td><td style="font-size:12px">AVWAP/LR89 NO DISPONIBLES; sin retroceso estructural verificado.</td><td style="font-size:12px">—</td></tr></tbody></table><div style="font-weight:700;margin:4px 0 8px">🚀 Plan de ruptura por escenario</div><div style="border:1px solid var(--border,#334155);border-radius:10px;padding:10px 12px;margin-bottom:10px"><div style="font-weight:700;margin-bottom:6px">ES · Rupturas y retroceso</div><div style="font-size:11px;color:var(--text-muted);margin:2px 0 6px">Tendencia: LARGO (~30d): bajista, -1.35% en 20d, -2.39% en 5d, racha -4d, ATRx0.84, desde máx20 -2.39%. MEDIANO (~4d): dos cierres consecutivos a la baja (7,391.50 → 7,315.50) con mínimos decrecientes 7,359.00 → 7,272.00 (LH/LL). CORTO (~4h): no disponible; precio congelado en el cierre 31-12 por CME cerrado el 01-01.</div><div style="border-left:3px solid #16a34a;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#16a34a">Alcista</strong> · trigger: Solo condicional para reapertura dom 03-Jan: ruptura confirmada de 7,393.50 (máx 31-12) con contexto refrescado; NO ejecutable el 01-01. · entrada: Sin entrada hoy (mercado cerrado). En reapertura: retroceso a AVWAP/LR tras romper 7,393.50 y solo si existe LVN en el camino. · stop: No aplicable hoy; en reapertura, bajo 7,359.00 / LR89 según contexto refrescado. · target: T1: 7,393.50 (nivel roto, solo referencia) · T2: 7,472.00 (máx 30-12). · invalidación: Cierre de vuelta bajo 7,393.50 o ausencia de LVN en el retroceso.</div><div style="border-left:3px solid #dc2626;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#dc2626">Bajista</strong> · trigger: Solo condicional para reapertura: ruptura confirmada de 7,272.00 (mín 31-12); NO ejecutable el 01-01. · entrada: Sin entrada hoy. En reapertura: corto en retroceso a AVWAP/LR89 antes del LVN, coherente con tendencia 20d bajista y racha -4d. · stop: No aplicable hoy; en reapertura, sobre 7,315.50 / AVWAP según contexto. · target: T1: 7,272.00 (nivel roto, solo referencia); sin nivel inferior verificado en el contexto. · invalidación: Recuperación de 7,315.50 o falta de LVN en el camino.</div><div style="border-left:3px solid #f59e0b;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#f59e0b">Lateral</strong> · trigger: Rango objetivo 7,272.00–7,393.50 de last_session (referencias OHLC, no VAH/VAL); NO ejecutable el 01-01. · entrada: Sin entrada hoy; en reapertura solo fade de extremos si la estructura refrescada lo confirma y hay LVN. · stop: No aplicable hoy; fuera del rango 7,272.00–7,393.50. · target: Zona media de referencia 7,315.50–7,359.00. · invalidación: Ruptura confirmada fuera de 7,272.00–7,393.50.</div></div><div style="border:1px solid var(--border,#334155);border-radius:10px;padding:10px 12px;margin-bottom:10px"><div style="font-weight:700;margin-bottom:6px">NQ · Rupturas y retroceso</div><div style="font-size:11px;color:var(--text-muted);margin:2px 0 6px">Tendencia: LARGO (~30d): lateral, -0.59% en 20d, -2.76% en 5d, racha -4d, ATRx0.82, desde máx20 -2.76%. MEDIANO (~4d): dos cierres bajistas con mínimos decrecientes 27,631.00 → 27,267.00 y máximos decrecientes 28,196.00 → 27,884.00 (LH/LL). CORTO (~4h): no disponible; sin cotización viva el 01-01.</div><div style="border-left:3px solid #16a34a;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#16a34a">Alcista</strong> · trigger: Condicional a reapertura: ruptura de 27,884.00 con contexto refrescado; NO ejecutable el 01-01. · entrada: Sin entrada hoy; en reapertura, largo en retroceso a AVWAP/LR tras romper 27,884.00 con LVN en el camino. · stop: No aplicable hoy; bajo 27,631.00 en reapertura. · target: T1: 27,884.00 (nivel roto) · T2: 28,196.00 (máx 30-12). · invalidación: Reingreso bajo 27,884.00 o sin LVN verificable.</div><div style="border-left:3px solid #dc2626;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#dc2626">Bajista</strong> · trigger: Condicional a reapertura: ruptura de 27,267.00 (mín 31-12); NO ejecutable el 01-01. · entrada: Sin entrada hoy; coherente con LH/LL reciente y racha -4d si el contexto confirma tendencia bajista. · stop: No aplicable hoy; sobre 27,493.25 en reapertura. · target: T1: 27,267.00 (nivel roto); sin nivel inferior verificado en el contexto. · invalidación: Recuperación de 27,493.25 o ausencia de LVN.</div><div style="border-left:3px solid #f59e0b;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#f59e0b">Lateral</strong> · trigger: Rango 27,267.00–27,884.00 de last_session (referencias OHLC); NO ejecutable el 01-01. · entrada: Sin entrada hoy; fade de extremos solo con estructura refrescada y LVN. · stop: No aplicable hoy; fuera de 27,267.00–27,884.00. · target: Zona 27,493.25–27,631.00. · invalidación: Ruptura confirmada del rango.</div></div><div style="border:1px solid var(--border,#334155);border-radius:10px;padding:10px 12px;margin-bottom:10px"><div style="font-weight:700;margin-bottom:6px">CL · Rupturas y retroceso</div><div style="font-size:11px;color:var(--text-muted);margin:2px 0 6px">Tendencia: LARGO (~30d): bajista, -4.14% en 20d, -0.07% en 5d, desde máx20 -4.14%, ATRx1.0, racha 1d. MEDIANO (~4d): reversión alcista del 31-12 desde 76.36 a 80.87 (HL tras LL del 30-12). CORTO (~4h): no disponible; sin negociación el 01-01.</div><div style="border-left:3px solid #16a34a;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#16a34a">Alcista</strong> · trigger: Condicional a reapertura: superar 81.64 tras el +5.91% del 31-12; NO ejecutable el 01-01. · entrada: Sin entrada hoy; requiere contexto refrescado y LVN en el retroceso. · stop: No aplicable hoy; bajo 77.19 en reapertura. · target: T1: 81.64 (nivel roto); sin nivel superior verificado en el contexto. · invalidación: Pérdida de 80.87 / 77.19.</div><div style="border-left:3px solid #dc2626;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#dc2626">Bajista</strong> · trigger: Condicional: pérdida de 77.19 (mín 31-12); NO ejecutable el 01-01. · entrada: Sin entrada hoy; alineado con el sesgo PM CL SHORT validado (9/10) y tendencia 20d bajista, solo con estructura refrescada. · stop: No aplicable hoy; sobre 80.87 en reapertura. · target: T1: 77.19 · T2: 76.18 (mín 30-12). · invalidación: Recuperación de 80.87 o falta de LVN.</div><div style="border-left:3px solid #f59e0b;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#f59e0b">Lateral</strong> · trigger: Rango 77.19–81.64 de last_session (referencias OHLC); NO ejecutable el 01-01. · entrada: Sin entrada hoy. · stop: No aplicable hoy; fuera de 77.19–81.64. · target: Zona de cierre 80.87 / open 77.43. · invalidación: Ruptura confirmada del rango.</div></div><div style="border:1px solid var(--border,#334155);border-radius:10px;padding:10px 12px;margin-bottom:10px"><div style="font-weight:700;margin-bottom:6px">GC · Rupturas y retroceso</div><div style="font-size:11px;color:var(--text-muted);margin:2px 0 6px">Tendencia: LARGO (~30d): bajista, -4.62% en 20d, -1.37% en 5d, desde máx20 -5.39%, ATRx0.76, racha 1d. MEDIANO (~4d): rebote del 31-12 desde 3,533.60 hasta 3,596.70 tras el cierre bajo del 30-12. CORTO (~4h): no disponible; sin cotización viva el 01-01.</div><div style="border-left:3px solid #16a34a;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#16a34a">Alcista</strong> · trigger: Condicional: ruptura de 3,606.00 (máx 31-12) con contexto refrescado; NO ejecutable el 01-01. · entrada: Sin entrada hoy; el rebote y los titulares de oro (12:18 ET) son solo vigilancia. · stop: No aplicable hoy; bajo 3,537.40 en reapertura. · target: T1: 3,606.00 (nivel roto); sin nivel superior verificado para el contrato GC en el contexto. · invalidación: Reingreso bajo 3,606.00 o ausencia de LVN.</div><div style="border-left:3px solid #dc2626;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#dc2626">Bajista</strong> · trigger: Condicional: pérdida de 3,524.70 / 3,519.40; NO ejecutable el 01-01. · entrada: Sin entrada hoy; alineado con tendencia 20d bajista y sesgo PM GC SHORT (18/24, 75%) solo con estructura refrescada. · stop: No aplicable hoy; sobre 3,596.70 en reapertura. · target: T1: 3,524.70 · T2: 3,519.40. · invalidación: Recuperación de 3,596.70 o sin LVN.</div><div style="border-left:3px solid #f59e0b;padding:6px 9px;margin-bottom:6px;background:var(--surface2);border-radius:6px;font-size:12px"><strong style="color:#f59e0b">Lateral</strong> · trigger: Rango 3,519.40–3,606.00 de last_session (referencias OHLC); NO ejecutable el 01-01. · entrada: Sin entrada hoy. · stop: No aplicable hoy; fuera de 3,519.40–3,606.00. · target: Zona 3,537.40–3,583.00. · invalidación: Ruptura confirmada del rango.</div></div></div>
+
+<div class="zones-grid">
+  <div class="zone-card">
+      <div class="zone-header">
+        <span>ES</span>
+        <span class="ticker">S&P 500 E-mini · 610 Tick</span>
+        <span class="price-ref">Ref: 7,315.50</span>
+      </div>
+      <div class="zone-body">
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">RESISTENCIAS</div>
+        <div class="zone-row"><span class="label">Máx 31-12 (last_session) <span class="zone-type type-referencia ohlc">Referencia OHLC</span></span><span class="value value-res">7,393.50</span></div>
+<div class="zone-row"><span class="label">Máx 30-12 (prior_session) <span class="zone-type type-referencia ohlc">Referencia OHLC</span></span><span class="value value-res">7,472.00</span></div>
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:10px 0 6px">SOPORTES</div>
+        <div class="zone-row"><span class="label">Mín 31-12 (last_session) <span class="zone-type type-referencia ohlc">Referencia OHLC</span></span><span class="value value-sup">7,272.00</span></div>
+<div class="zone-row"><span class="label">Mín 30-12 (prior_session) <span class="zone-type type-referencia ohlc">Referencia OHLC</span></span><span class="value value-sup">7,359.00</span></div>
+        <div class="zone-note"><strong>Wyckoff / Market Profile:</strong> Cierre 31-12 en 7,315.50, dentro del rango 7,272.00–7,393.50 (close_pos 35.80%, rango 121.50, -1.03%), por debajo del cierre previo 7,391.50: distribución/continuación bajista de corto plazo con 4 días negativos y -2.39% en 5d. Sin perfil de volumen ni POC/VAH/VAL/LVN verificados (ctx congelado 38.3h), por lo que solo se marcan referencias OHLC; no hay acción de precio viva el 01-01.</div>
+      </div>
+    </div>
+<div class="zone-card">
+      <div class="zone-header">
+        <span>NQ</span>
+        <span class="ticker">Nasdaq 100 E-mini · 377 Tick</span>
+        <span class="price-ref">Ref: 27,493.25</span>
+      </div>
+      <div class="zone-body">
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">RESISTENCIAS</div>
+        <div class="zone-row"><span class="label">Máx 31-12 (last_session) <span class="zone-type type-referencia ohlc">Referencia OHLC</span></span><span class="value value-res">27,884.00</span></div>
+<div class="zone-row"><span class="label">Máx 30-12 (prior_session) <span class="zone-type type-referencia ohlc">Referencia OHLC</span></span><span class="value value-res">28,196.00</span></div>
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:10px 0 6px">SOPORTES</div>
+        <div class="zone-row"><span class="label">Mín 31-12 (last_session) <span class="zone-type type-referencia ohlc">Referencia OHLC</span></span><span class="value value-sup">27,267.00</span></div>
+<div class="zone-row"><span class="label">Mín 30-12 (prior_session) <span class="zone-type type-referencia ohlc">Referencia OHLC</span></span><span class="value value-sup">27,631.00</span></div>
+        <div class="zone-note"><strong>Wyckoff / Market Profile:</strong> Cierre 31-12 en 27,493.25 (close_pos 36.67% del rango 27,267.00–27,884.00, 617 puntos, -1.17%), tras cerrar el 30-12 en el 33.32% de su rango: presión vendedora sostenida con 4 días a la baja y -2.76% en 5d, dentro de un panorama lateral en 20d (-0.59%). Perfil POC/VA/LVN y AVWAP/LR no disponibles por ctx congelado; sin sesión viva el 01-01.</div>
+      </div>
+    </div>
+<div class="zone-card">
+      <div class="zone-header">
+        <span>CL</span>
+        <span class="ticker">Crude Oil WTI · Continuo</span>
+        <span class="price-ref">Ref: 80.87</span>
+      </div>
+      <div class="zone-body">
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">RESISTENCIAS</div>
+        <div class="zone-row"><span class="label">Máx 31-12 (last_session) <span class="zone-type type-referencia ohlc">Referencia OHLC</span></span><span class="value value-res">81.64</span></div>
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:10px 0 6px">SOPORTES</div>
+        <div class="zone-row"><span class="label">Mín 31-12 (last_session) <span class="zone-type type-referencia ohlc">Referencia OHLC</span></span><span class="value value-sup">77.19</span></div>
+<div class="zone-row"><span class="label">Mín 30-12 (prior_session) <span class="zone-type type-referencia ohlc">Referencia OHLC</span></span><span class="value value-sup">76.18</span></div>
+        <div class="zone-note"><strong>Wyckoff / Market Profile:</strong> Fuerte expansión alcista el 31-12 de 77.43 a 80.87 (+5.91%, rango 4.45, close_pos 82.70%) que recupera casi todo el -3.26% del 30-12 y deja el precio cerca del máximo 81.64, en un marco de 20d bajista (-4.14%) y ATRx1.0. Sin perfil ni LVN del contexto; Lutas de oferta/demanda no confirmables sin volumen de la sesión 01-01 (CME cerrado).</div>
+      </div>
+    </div>
+<div class="zone-card">
+      <div class="zone-header">
+        <span>GC</span>
+        <span class="ticker">Gold · Continuo</span>
+        <span class="price-ref">Ref: 3,596.70</span>
+      </div>
+      <div class="zone-body">
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">RESISTENCIAS</div>
+        <div class="zone-row"><span class="label">Máx 31-12 (last_session) <span class="zone-type type-referencia ohlc">Referencia OHLC</span></span><span class="value value-res">3,606.00</span></div>
+        <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:10px 0 6px">SOPORTES</div>
+        <div class="zone-row"><span class="label">Mín 31-12 (last_session) <span class="zone-type type-referencia ohlc">Referencia OHLC</span></span><span class="value value-sup">3,519.40</span></div>
+<div class="zone-row"><span class="label">Mín 30-12 (prior_session) <span class="zone-type type-referencia ohlc">Referencia OHLC</span></span><span class="value value-sup">3,524.70</span></div>
+        <div class="zone-note"><strong>Wyckoff / Market Profile:</strong> Cierre 31-12 en 3,596.70 (+1.79%, rango 86.60 entre 3,519.40 y 3,606.00, close_pos 89.26%), recuperando el -0.86% del 30-12 y situándose justo bajo el máximo de la sesión; panorama 20d bajista (-4.62%, desde máx20 -5.39%) con ATRx0.76 comprimido. Sin POC/VA/LVN verificados ni negociación viva el 01-01; el nivel $3,663 del titular corresponde a XAU/USD, no a este contrato.</div>
+      </div>
+    </div>
+</div>
+
+<div class="alert-strip alert-info">
+    <div class="icon">📊</div>
+    <div>
+      <strong>Contexto Market Profile / Wyckoff:</strong><br>
+      <strong>ES:</strong> Cierre 31-12 en 7,315.50, dentro del rango 7,272.00–7,393.50 (close_pos 35.80%, rango 121.50, -1.03%), por debajo del cierre previo 7,391.50: distribución/continuación bajista de corto plazo con 4 días negativos y -2.39% en 5d. Sin perfil de volumen ni POC/VAH/VAL/LVN verificados (ctx congelado 38.3h), por lo que solo se marcan referencias OHLC; no hay acción de precio viva el 01-01.<br><strong>NQ:</strong> Cierre 31-12 en 27,493.25 (close_pos 36.67% del rango 27,267.00–27,884.00, 617 puntos, -1.17%), tras cerrar el 30-12 en el 33.32% de su rango: presión vendedora sostenida con 4 días a la baja y -2.76% en 5d, dentro de un panorama lateral en 20d (-0.59%). Perfil POC/VA/LVN y AVWAP/LR no disponibles por ctx congelado; sin sesión viva el 01-01.<br><strong>CL:</strong> Fuerte expansión alcista el 31-12 de 77.43 a 80.87 (+5.91%, rango 4.45, close_pos 82.70%) que recupera casi todo el -3.26% del 30-12 y deja el precio cerca del máximo 81.64, en un marco de 20d bajista (-4.14%) y ATRx1.0. Sin perfil ni LVN del contexto; Lutas de oferta/demanda no confirmables sin volumen de la sesión 01-01 (CME cerrado).<br><strong>GC:</strong> Cierre 31-12 en 3,596.70 (+1.79%, rango 86.60 entre 3,519.40 y 3,606.00, close_pos 89.26%), recuperando el -0.86% del 30-12 y situándose justo bajo el máximo de la sesión; panorama 20d bajista (-4.62%, desde máx20 -5.39%) con ATRx0.76 comprimido. Sin POC/VA/LVN verificados ni negociación viva el 01-01; el nivel $3,663 del titular corresponde a XAU/USD, no a este contrato.
+    </div>
+  </div>
+
+<div class="section-title">
+  <span class="step">BREADTH</span>
+  <h2>Contexto Corporativo — Market Breadth</h2>
+</div>
+
+<div style="font-family:'Space Mono',monospace; font-size:10px; letter-spacing:1.5px; color:var(--text-muted); margin-bottom:10px;">4.1 &middot; Magníficas (Mag 7 + SPCX) — Sesgo Direccional</div>
+
+<div class="mag7-grid">
+  <div class="mag7-chip">
+        <div class="ticker">AAPL</div>
+        <div class="price" style="font-size:12px">$337.02</div>
+        <div class="change neg">-0.89%</div>
+        <div class="bias-dot dot-neg"></div>
+      </div>
+<div class="mag7-chip">
+        <div class="ticker">MSFT</div>
+        <div class="price" style="font-size:12px">$457.30</div>
+        <div class="change neg">-0.82%</div>
+        <div class="bias-dot dot-neg"></div>
+      </div>
+<div class="mag7-chip">
+        <div class="ticker">GOOGL</div>
+        <div class="price" style="font-size:12px">$281.15</div>
+        <div class="change neu">-0.26%</div>
+        <div class="bias-dot dot-neu"></div>
+      </div>
+<div class="mag7-chip">
+        <div class="ticker">AMZN</div>
+        <div class="price" style="font-size:12px">$270.00</div>
+        <div class="change neg">-0.70%</div>
+        <div class="bias-dot dot-neg"></div>
+      </div>
+<div class="mag7-chip">
+        <div class="ticker">NVDA</div>
+        <div class="price" style="font-size:12px">$134.84</div>
+        <div class="change neg">-1.19%</div>
+        <div class="bias-dot dot-neg"></div>
+      </div>
+<div class="mag7-chip">
+        <div class="ticker">META</div>
+        <div class="price" style="font-size:12px">$702.17</div>
+        <div class="change neg">-0.40%</div>
+        <div class="bias-dot dot-neg"></div>
+      </div>
+<div class="mag7-chip">
+        <div class="ticker">TSLA</div>
+        <div class="price" style="font-size:12px">$390.15</div>
+        <div class="change pos">+0.75%</div>
+        <div class="bias-dot dot-pos"></div>
+      </div>
+<div class="mag7-chip">
+        <div class="ticker">SPCX</div>
+        <div class="price" style="font-size:12px">$152.21</div>
+        <div class="change pos">+0.86%</div>
+        <div class="bias-dot dot-pos"></div>
+      </div>
+</div>
+
+<div class="directional-summary">
+    <div class="icon">🧭</div>
+    <div><strong>Sesgo Mag 7:</strong> De las 8 Magnificas (Mag 7 + SPCX), 5 cierran negativas (AAPL -0.89%, MSFT -0.82%, AMZN -0.70%, NVDA -1.19% el peor, META -0.40%), GOOGL está neutra pero ligeramente a la baja (-0.26%), y solo 2 suben (TSLA +0.75%, SPCX +0.86%): 6/8 con sesgo bajista, lectura negativa para ES y especialmente NQ, coherente con los cierres de índices del 31-12 (-1.03% ES, -1.17% NQ) y la racha -4d. Los porcentajes corresponden a la sesión 2026-12-31 vs cierre anterior en tiempo real after-hours del bloque MARKET BREADTH; el 01-01 no hay sesión ni movimiento after-hours porque el mercado está cerrado por New Year's Day.</div>
+  </div>
+
+<div style="font-family:'Space Mono',monospace; font-size:10px; letter-spacing:1.5px; color:var(--text-muted); margin-bottom:4px;">4.2 &middot; Top Movers S&amp;P 500 — Sesión 2026-12-31 · actualizado 14:20 ET</div>
+<div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;">% CAMBIO = sesión del 2026-12-31 vs cierre anterior · TIEMPO REAL = after-hours vs cierre de la sesión · fuente: intradía 15m + after-hours</div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>TICKER</th>
+        <th>% SESIÓN</th>
+        <th>TIEMPO REAL</th>
+        <th>VOL. RELATIVO</th>
+        <th>CAUSA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="mover-row-neg">
+          <td><strong>GE</strong></td>
+          <td>-2.98%</td>
+          <td style="font-size:12px">—</td>
+          <td style="font-size:12px">0.6×</td>
+          <td style="font-size:12px">sin catalyst identificado en el contexto</td>
+        </tr>
+<tr class="mover-row-neg">
+          <td><strong>MU</strong></td>
+          <td>-2.34%</td>
+          <td style="font-size:12px">—</td>
+          <td style="font-size:12px">0.6×</td>
+          <td style="font-size:12px">sin catalyst identificado en el contexto</td>
+        </tr>
+<tr class="mover-row-neg">
+          <td><strong>ORCL</strong></td>
+          <td>-2.03%</td>
+          <td style="font-size:12px">—</td>
+          <td style="font-size:12px">0.5×</td>
+          <td style="font-size:12px">sin catalyst identificado en el contexto</td>
+        </tr>
+<tr class="mover-row-neg">
+          <td><strong>V</strong></td>
+          <td>-2.00%</td>
+          <td style="font-size:12px">—</td>
+          <td style="font-size:12px">1.2×</td>
+          <td style="font-size:12px">sin catalyst identificado en el contexto</td>
+        </tr>
+<tr class="mover-row-neg">
+          <td><strong>MA</strong></td>
+          <td>-1.91%</td>
+          <td style="font-size:12px">—</td>
+          <td style="font-size:12px">0.6×</td>
+          <td style="font-size:12px">sin catalyst identificado en el contexto</td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+
+
+</div><!-- /#marco -->
+
+<!-- ═══════════ ÁREA 2 · PLAN Y RECOMENDACIONES ═══════════ -->
+<div id="plan" class="report-area">
+<div class="area-title">🎯 Plan y Recomendaciones <span>— qué hago hoy, según el análisis</span></div>
+
+<div class="card" style="border-left:4px solid var(--gold)"><div style="font-weight:700;margin-bottom:6px">🎯 Tesis del día — predicción verificable</div><table style="width:100%"><tr><td style="text-align:center;padding:8px"><strong>ES</strong><br><span style="color:#6b7280;font-weight:700">NO_OPERAR</span></td><td style="text-align:center;padding:8px"><strong>NQ</strong><br><span style="color:#6b7280;font-weight:700">NO_OPERAR</span></td><td style="text-align:center;padding:8px"><strong>CL</strong><br><span style="color:#6b7280;font-weight:700">NO_OPERAR</span></td><td style="text-align:center;padding:8px"><strong>GC</strong><br><span style="color:#6b7280;font-weight:700">NO_OPERAR</span></td></tr></table><div style="margin-top:8px;font-size:13px;color:var(--text-muted)">VIX proyectado <strong>17.69</strong> · Régimen <strong>Baja</strong> · No operar: ES, NQ, CL, GC</div><div style="margin-top:6px;font-style:italic">&ldquo;Durante la ventana 14:00–16:30 ET del 01-01-2027 no habrá variación de precio ni operaciones en ES/NQ/CL/GC porque el CME permanece cerrado por New Year's Day, manteniéndose los cierres del 31-12-2026 (ES 7,315.50, NQ 27,493.25, CL 80.87, GC 3,596.70) con VIX sin cotización viva sobre su último cierre 17.69.&rdquo;</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px">Compromiso falsable: el agente lo puntúa solo al cierre (ciclo de aprendizaje). Todo el plan de abajo debe ser coherente con esta tesis.</div></div>
+
+<div class="section-title">
+  <span class="step">ESCENARIOS</span>
+  <h2>Matriz de Escenarios — Plan de Batalla</h2>
+</div>
+
+<div class="prob-bar-container">
+  <div class="prob-bar-title">Distribución de Probabilidades Estimadas</div>
+  <div class="prob-bar">
+    <div class="prob-segment-bull" style="width:10%"></div>
+    <div class="prob-segment-chop" style="width:80%"></div>
+    <div class="prob-segment-bear" style="width:10%"></div>
+  </div>
+  <div class="prob-labels">
+    <div class="prob-lbl"><div class="prob-dot dot-pos"></div> Alcista 10%</div>
+    <div class="prob-lbl"><div class="prob-dot dot-neu"></div> Lateral 80%</div>
+    <div class="prob-lbl"><div class="prob-dot dot-neg"></div> Bajista 10%</div>
+  </div>
+</div>
+
+<div class="scenarios-grid">
+  <div class="scenario-card bull">
+    <div class="scenario-header">
+      <span class="scenario-icon">🟢</span>
+      <div>
+        <div class="scenario-label">ESCENARIO A — ALCISTA</div>
+        <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--bull)">Bullish Case</div>
+      </div>
+      <div class="scenario-prob">10%</div>
+    </div>
+    <div class="scenario-body">
+      <div class="scenario-body-inner">
+        <div class="scenario-row">
+          <div class="s-label">Trigger / Condición</div>
+          <div class="s-value">No aplicable en la ventana 14:00–16:30 ET del 01-01 (CME cerrado). Solo se activaría en reapertura dom 03-Jan 18:00 ET con ruptura confirmada de los máximos del 31-12 y contexto refrescado.</div>
+        </div>
+        <div class="scenario-row">
+          <div class="s-label">Estrategia</div>
+          <div class="s-value">Hoy: sin exposición. En reapertura: largo por retroceso a AVWAP/LR tras romper 7,393.50 (ES) o 27,884.00 (NQ), entry antes del LVN, stop bajo el nivel roto/AVWAP.</div>
+        </div>
+        <div class="scenario-row">
+          <div class="s-label">Invalidación</div>
+          <div class="s-value" style="color:var(--bear)">Cualquier operación hoy queda invalidada por el cierre CME; en reapertura, reingreso bajo el máximo roto o ausencia de LVN en el camino.</div>
+        </div>
+      </div>
+      <div class="targets-grid"><div class="target-group"><div class="target-group-label">ES</div><div class="target-list"><span class="target-chip">T1: 7,393.50</span><span class="target-chip">T2: 7,472.00</span></div></div> <div class="target-group"><div class="target-group-label">NQ</div><div class="target-list"><span class="target-chip">T1: 27,884.00</span><span class="target-chip">T2: 28,196.00</span></div></div> <div class="target-group"><div class="target-group-label">CL</div><div class="target-list"><span class="target-chip">T1: 81.64</span><span class="target-chip">T2: sin nivel superior verificado (máx 31-12 = 81.64)</span></div></div> <div class="target-group"><div class="target-group-label">GC</div><div class="target-list"><span class="target-chip">T1: 3,606.00</span><span class="target-chip">T2: sin nivel superior verificado para GC (máx 31-12 = 3,606.00)</span></div></div></div>
+      <div class="scenario-note" style="background:rgba(77,186,118,0.05)"><strong>Nota:</strong> Escenario de baja probabilidad durante el feriado; targets son referencias OHLC de last_session/prior_session, no proyecciones intradía.</div>
+    </div>
+  </div>
+<div class="scenario-card bear">
+    <div class="scenario-header">
+      <span class="scenario-icon">🔴</span>
+      <div>
+        <div class="scenario-label">ESCENARIO B — BAJISTA</div>
+        <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--bear)">Bearish Case</div>
+      </div>
+      <div class="scenario-prob">10%</div>
+    </div>
+    <div class="scenario-body">
+      <div class="scenario-body-inner">
+        <div class="scenario-row">
+          <div class="s-label">Trigger / Condición</div>
+          <div class="s-value">No aplicable el 01-01 (CME cerrado). Condicional a reapertura: ruptura confirmada de los mínimos del 31-12 (ES 7,272.00, NQ 27,267.00) con presión arancelaria/Fed y contexto refrescado.</div>
+        </div>
+        <div class="scenario-row">
+          <div class="s-label">Estrategia</div>
+          <div class="s-value">Hoy: sin exposición. En reapertura: corto en retroceso a AVWAP/LR89 antes del LVN, alineado con la tendencia 20d bajista de ES/CL/GC.</div>
+        </div>
+        <div class="scenario-row">
+          <div class="s-label">Invalidación</div>
+          <div class="s-value" style="color:var(--bear)">Mercado cerrado hoy; en reapertura, recuperación del cierre 31-12 o sin LVN verificable.</div>
+        </div>
+      </div>
+      <div class="targets-grid"><div class="target-group"><div class="target-group-label">ES</div><div class="target-list"><span class="target-chip">T1: 7,272.00</span><span class="target-chip">T2: sin nivel inferior verificado (mín 31-12 = 7,272.00)</span></div></div> <div class="target-group"><div class="target-group-label">NQ</div><div class="target-list"><span class="target-chip">T1: 27,267.00</span><span class="target-chip">T2: sin nivel inferior verificado (mín 31-12 = 27,267.00)</span></div></div> <div class="target-group"><div class="target-group-label">CL</div><div class="target-list"><span class="target-chip">T1: 77.19</span><span class="target-chip">T2: 76.18</span></div></div> <div class="target-group"><div class="target-group-label">GC</div><div class="target-list"><span class="target-chip">T1: 3,524.70</span><span class="target-chip">T2: 3,519.40</span></div></div></div>
+      <div class="scenario-note" style="background:rgba(224,82,82,0.05)"><strong>Nota:</strong> La racha -4d de ES/NQ y los titulares de riesgo mantienen este sesgo vigente para la reapertura, no para el 01-01.</div>
+    </div>
+  </div>
+<div class="scenario-card chop">
+    <div class="scenario-header">
+      <span class="scenario-icon">🟡</span>
+      <div>
+        <div class="scenario-label">ESCENARIO C — LATERAL</div>
+        <div style="font-size:11px;font-family:'Space Mono',monospace;color:var(--chop)">Chop / Rango</div>
+      </div>
+      <div class="scenario-prob">80%</div>
+    </div>
+    <div class="scenario-body">
+      <div class="scenario-body-inner">
+        <div class="scenario-row">
+          <div class="s-label">Trigger / Condición</div>
+          <div class="s-value">Estado dominante de la ventana USA PM del 01-01-2027: CME New Year's Day CERRADO TODO EL DÍA, sin cotización viva ni movimiento de precios; VIX sin cotización (último cierre 17.69, régimen Baja).</div>
+        </div>
+        <div class="scenario-row">
+          <div class="s-label">Estrategia</div>
+          <div class="s-value">No operar ningún instrumento. Mantener los cierres del 31-12 como única referencia y diferir el plan a la reapertura Globex dom 03-Jan 17:00 CT (18:00 ET) tras refrescar el contexto (≤36h).</div>
+        </div>
+        <div class="scenario-row">
+          <div class="s-label">Invalidación</div>
+          <div class="s-value" style="color:var(--chop)">Solo dejaría de aplicar si el CME abriera en la ventana, lo cual contradice el calendario del contexto.</div>
+        </div>
+      </div>
+      <div class="targets-grid"><div class="target-group"><div class="target-group-label">ES</div><div class="target-list"><span class="target-chip">T1 Long: 7,315.50</span><span class="target-chip">T1 Short: 7,315.50 (sin movimiento)</span></div></div> <div class="target-group"><div class="target-group-label">NQ</div><div class="target-list"><span class="target-chip">T1 Long: 27,493.25</span><span class="target-chip">T1 Short: 27,493.25 (sin movimiento)</span></div></div> <div class="target-group"><div class="target-group-label">CL</div><div class="target-list"><span class="target-chip">T1: 80.87 (sin movimiento)</span></div></div> <div class="target-group"><div class="target-group-label">GC</div><div class="target-list"><span class="target-chip">T1: 3,596.70 (sin movimiento)</span></div></div></div>
+      <div class="scenario-note" style="background:rgba(138,108,0,0.05)"><strong>Regla crítica:</strong> 80% refleja ausencia total de negociación, no un rango operatorio; no fade de extremos porque no hay extremos intradía.</div>
+    </div>
+  </div>
+</div>
+
+<div class='card' style='border-left:4px solid #e67e22'><div style='font-size:17px;font-weight:800;margin-bottom:4px'>🌇 Plan de sesión — USA PM <span style='color:var(--text-muted);font-weight:500;font-size:14px'>(14:00–16:30 ET (Viernes 01-01-2027))</span></div><div style='font-size:13.5px;color:var(--text)'>NO OPERAR ningún mercado en esta sesión: el calendario CME declara New Year's Day CERRADO TODO EL DÍA para ES/NQ, no hay precios vivos ni acción del precio a las 2:20 PM ET, y el contexto de niveles/tendencia está congelado hace 38.3h (>36h), sin AVWAP/LR89 ni LVN verificados. El mejor plan es permanecer fuera, registrar la sesión sin riesgo y reevaluar el plan en la reapertura Globex dom 03-Jan 18:00 ET con contexto actualizado, manteniendo el sesgo bajista de fondo (ES -1.35% 20d y racha -4d; NQ racha -4d) y el riesgo arancelario/Fed como driver principal.</div><div style='overflow-x:auto'><table style='width:100%;border-collapse:collapse;font-size:13px;margin-top:8px'><thead><tr style='text-align:left;color:var(--text-muted)'><th style='padding:6px 8px'>Franja</th><th style='padding:6px 8px'>Volatilidad</th><th style='padding:6px 8px'>Mercados foco</th><th style='padding:6px 8px'>Plan</th><th style='padding:6px 8px'>Sizing</th></tr></thead><tbody><tr><td style='font-weight:600'>14:00–14:20 ET</td><td>Baja (sin negociación — CME cerrado)</td><td>Ninguno</td><td>Solo lectura del calendario y del contexto: confirmar cierre CME, contexto congelado 38.3h y ausencia de eventos macro en 14:00–16:30 ET. Sin tendencia operable ni área a romper; retroceso AVWAP/LR y LVN no disponibles.</td><td>Sin exposición (0)</td></tr><tr><td style='font-weight:600'>14:20–15:30 ET</td><td>Baja (sin negociación — CME cerrado)</td><td>Ninguno</td><td>No se proyectan rupturas de ES 7,393.50/7,272.00 ni de NQ 27,884.00/27,267.00 porque no hay cotización viva; sin retroceso a AVWAP/LR ni LVN de entrada. Monitorizar únicamente titulares (aranceles Canadá 35%, cobre, Fed enero) para la reapertura.</td><td>Sin exposición (0)</td></tr><tr><td style='font-weight:600'>15:30–16:30 ET</td><td>Baja (sin negociación — CME cerrado)</td><td>Ninguno</td><td>Cierre de la ventana USA PM sin posiciones; VIX último cierre 17.69 (Baja) sin cotización, sin reversiones de cierre que gestionar. Diferir el setup de retroceso a AVWAP/LR + LVN al dom 03-Jan 18:00 ET.</td><td>Sin exposición (0)</td></tr></tbody></table></div><div style='margin-top:12px;padding:12px;border:1px solid var(--border-color,#e2e8f0);border-radius:10px;background:var(--surface,#f8fafc)'><div style='font-weight:700;font-size:14px'>🎚️ BASE (mas probable) <span style='color:var(--text-muted);font-weight:500'>· VIX 17.69 (último cierre 31-12; sin cotización viva el 01-01) · Régimen Baja</span></div><div style='overflow-x:auto'><table style='width:100%;border-collapse:collapse;font-size:12px;margin-top:6px'><thead><tr style='text-align:left;color:var(--text-muted)'><th style='padding:5px 7px'>Mercado</th><th style='padding:5px 7px'>Tick-bar</th><th style='padding:5px 7px'>Tendencia</th><th style='padding:5px 7px'>Área sup.</th><th style='padding:5px 7px'>Área inf.</th><th style='padding:5px 7px'>Retroceso</th><th style='padding:5px 7px'>LVN</th><th style='padding:5px 7px'>Operar</th><th style='padding:5px 7px'>Sizing</th></tr></thead><tbody><tr><td style='font-weight:600'>ES</td><td>377</td><td style='font-size:12px'>NO DISPONIBLE (ctx congelado 38.3h; sin dirAVWAP ni LR89). Referencia de fondo: bajista 20d (-1.35%), racha -4d, LH/LL en 30-12 y 31-12.</td><td style='font-size:12px'>7,393.50 (máx 31-12, solo referencia OHLC)</td><td style='font-size:12px'>7,272.00 (mín 31-12, solo referencia OHLC)</td><td style='font-size:12px'>AVWAP dinámico / LR89 no disponibles</td><td style='font-size:12px'>—</td><td style='font-weight:700'>NO</td><td>NO OPERAR (CME cerrado; sin LVN)</td></tr><tr><td style='font-weight:600'>NQ</td><td>377</td><td style='font-size:12px'>NO DISPONIBLE (ctx congelado 38.3h; sin dirAVWAP ni LR89). Referencia de fondo: lateral 20d (-0.59%), racha -4d, LH/LL en 30-12 y 31-12.</td><td style='font-size:12px'>27,884.00 (máx 31-12, solo referencia OHLC)</td><td style='font-size:12px'>27,267.00 (mín 31-12, solo referencia OHLC)</td><td style='font-size:12px'>AVWAP dinámico / LR89 no disponibles</td><td style='font-size:12px'>—</td><td style='font-weight:700'>NO</td><td>NO OPERAR (CME cerrado; sin LVN)</td></tr></tbody></table></div></div><div style='margin-top:12px;padding:12px;border:1px solid var(--border-color,#e2e8f0);border-radius:10px;background:var(--surface,#f8fafc)'><div style='font-weight:700;font-size:14px'>🎚️ ALTERNO (si la volatilidad sube/baja durante la sesion) <span style='color:var(--text-muted);font-weight:500'>· VIX Sin cotización el 01-01; referencia 17.69 (Baja). Escenario de VIX >Alta se evalúa únicamente en reapertura dom 03-Jan 18:00 ET · Régimen Baja (no operable hoy; si en reapertura el régimen pasa a Alta, MICRO obligatorio)</span></div><div style='overflow-x:auto'><table style='width:100%;border-collapse:collapse;font-size:12px;margin-top:6px'><thead><tr style='text-align:left;color:var(--text-muted)'><th style='padding:5px 7px'>Mercado</th><th style='padding:5px 7px'>Tick-bar</th><th style='padding:5px 7px'>Tendencia</th><th style='padding:5px 7px'>Área sup.</th><th style='padding:5px 7px'>Área inf.</th><th style='padding:5px 7px'>Retroceso</th><th style='padding:5px 7px'>LVN</th><th style='padding:5px 7px'>Operar</th><th style='padding:5px 7px'>Sizing</th></tr></thead><tbody><tr><td style='font-weight:600'>ES</td><td>377</td><td style='font-size:12px'>NO DISPONIBLE hoy (ctx congelado); en reapertura confirmar dirAVWAP + pendiente LR89 contra el sesgo 20d bajista y racha -4d</td><td style='font-size:12px'>7,393.50 (máx 31-12, referencia OHLC)</td><td style='font-size:12px'>7,272.00 (mín 31-12, referencia OHLC)</td><td style='font-size:12px'>AVWAP dinámico / LR89 no disponibles hoy</td><td style='font-size:12px'>—</td><td style='font-weight:700'>NO</td><td>NO OPERAR hoy; MICRO en reapertura si régimen >= Alta</td></tr><tr><td style='font-weight:600'>NQ</td><td>377</td><td style='font-size:12px'>NO DISPONIBLE hoy (ctx congelado); en reapertura confirmar dirAVWAP + pendiente LR89, con LH/LL recientes y riesgo de valoración/aranceles</td><td style='font-size:12px'>27,884.00 (máx 31-12, referencia OHLC)</td><td style='font-size:12px'>27,267.00 (mín 31-12, referencia OHLC)</td><td style='font-size:12px'>AVWAP dinámico / LR89 no disponibles hoy</td><td style='font-size:12px'>—</td><td style='font-weight:700'>NO</td><td>NO OPERAR hoy; MICRO en reapertura si régimen >= Alta</td></tr></tbody></table></div></div></div>
+
+<div class="section-title">
+  <span class="step">EJECUCIÓN</span>
+  <h2>Estrategia Operativa — Mesa &lt; 14:00–16:30 ET ET</h2>
+</div>
+
+<div class="setup-box">
+    <div class="setup-header">⚡ SETUP PRIMARIO — NO OPERAR — CME cerrado por New Year's Day (01-01-2027)</div>
+    <div class="setup-body">
+      <div class="setup-item">
+        <div class="s-label">Descripción</div>
+        <div class="s-value">No hay sesión de futuros en la ventana 14:00–16:30 ET: sin cotizaciones vivas, sin ruptura de área y sin retroceso a AVWAP/LR. El contexto de niveles está congelado hace 38.3h (>36h), por lo que tampoco hay LVN en el camino; cualquier entrada sería especulativa sobre datos del 31-12.</div>
+      </div>
+      <div class="setup-grid"><div class="setup-item"><div class="s-label">Mercado</div><div class="s-value" style="font-weight:600">CERRADO TODO EL DÍA (próxima reapertura dom 03-Jan 17:00 CT / 18:00 ET)</div></div><div class="setup-item"><div class="s-label">Entry</div><div class="s-value" style="font-weight:600">Ninguna — sin exposición</div></div><div class="setup-item"><div class="s-label">Stop</div><div class="s-value" style="font-weight:600">No aplicable</div></div><div class="setup-item"><div class="s-label">Target T1</div><div class="s-value" style="font-weight:600">No aplicable</div></div><div class="setup-item"><div class="s-label">Target T2</div><div class="s-value" style="font-weight:600">No aplicable</div></div><div class="setup-item"><div class="s-label">R:R</div><div class="s-value" style="font-weight:600">N/A</div></div><div class="setup-item"><div class="s-label">Prob.</div><div class="s-value" style="font-weight:600">0% de setup válido hoy</div></div></div>
+    </div>
+  </div>
+<div class="setup-box">
+    <div class="setup-header">⚡ SETUP SECUNDARIO — Condicional para reapertura Globex dom 03-Jan 18:00 ET (requiere contexto refrescado)</div>
+    <div class="setup-body">
+      <div class="setup-item">
+        <div class="s-label">Descripción</div>
+        <div class="s-value">Plan diferido, NO ejecutable el 01-01: tras refrescar EduS_ContextExport (≤36h) y confirmar dirAVWAP + pendiente LR89, buscar la ruptura del área superior 7,393.50 / inferior 7,272.00 en ES (o 27,884.00 / 27,267.00 en NQ), el retroceso al AVWAP dinámico o LR89 y entrar ANTES de tocar un LVN verificado; sin LVN no hay entrada.</div>
+      </div>
+      <div class="setup-grid"><div class="setup-item"><div class="s-label">Condicion</div><div class="s-value" style="font-weight:600">Contexto ≤36h + VIX conocido + LVN verificado en el camino</div></div><div class="setup-item"><div class="s-label">Entry</div><div class="s-value" style="font-weight:600">Retroceso a AVWAP/LR tras ruptura confirmada, antes del LVN</div></div><div class="setup-item"><div class="s-label">Stop</div><div class="s-value" style="font-weight:600">Mixto Keltner/ATR bajo/sobre AVWAP según dirección</div></div><div class="setup-item"><div class="s-label">Sesgo de fondo</div><div class="s-value" style="font-weight:600">Bajista en ES (20d -1.35%, racha -4d); NQ lateral 20d con LH/LL reciente</div></div></div>
+    </div>
+  </div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>HORA ET</th>
+        <th>ZONA CRÍTICA</th>
+        <th>ACCIÓN RECOMENDADA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+          <td><strong>14:00-14:20 ET</strong></td>
+          <td><span class="badge badge-low">Intraday USA PM — CERRADO (New Year's Day)</span></td>
+          <td style="font-size:12px">Generar reporte sin abrir posiciones; verificar calendario CME y estado del contexto</td>
+        </tr>
+<tr>
+          <td><strong>14:20-16:30 ET</strong></td>
+          <td><span class="badge badge-low">Ventana USA PM no ejecutable</span></td>
+          <td style="font-size:12px">No iniciar posiciones en ES/NQ/CL/GC; sin stops que gestionar porque no hay cotización viva</td>
+        </tr>
+<tr>
+          <td><strong>dom 03-Jan 18:00 ET</strong></td>
+          <td><span class="badge badge-low">Reapertura Globex</span></td>
+          <td style="font-size:12px">Refrescar contexto (≤36h), revisar impacto acumulado de aranceles/Fed y redefinir AVWAP/LR y LVN antes de operar</td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-strip alert-success">
+    <div class="icon">✅</div>
+    <div>
+      <strong>Reglas de la Mesa — 1 ENE 2027:</strong><br>
+            1. Respetar el calendario CME: 01-01-2027 CERRADO TODO EL DÍA; ninguna operación en la ventana 14:00–16:30 ET<br>      2. No inventar niveles, AVWAP, LR89, POC ni LVN cuando el contexto está congelado (38.3h > 36h)<br>      3. Estrategia EduS Pro: sin LVN en el camino NO hay entrada; entrar siempre ANTES de tocarlo<br>      4. Stops SIEMPRE activos en cuanto haya negociación viva; sizing según régimen VIX y DD disponible de la cuenta fondeada<br>      5. Cuenta fondeada: MICRO obligatorio si el régimen esperado es Alta o superior; sin exposición hoy<br>
+    </div>
+  </div>
+
+
+
+<div class="section-title">
+  <span class="step">RECOMENDACIÓN</span>
+  <h2>Recomendación EduS Pro</h2>
+</div>
+
+<div class="rec-panel rec-panel-ia">
+  <div class="rec-panel-header">
+    <span class="rec-panel-tag rec-tag-ia">ESTRATEGIA</span>
+    <span class="rec-panel-title">🎯 Recomendación EduS Pro (estructura + volatilidad)</span>
+  </div>
+  <div class="rec-panel-body">
+    <div class="rec-narrativa">La sesión USA PM (14:00–16:30 ET) del 01-01-2027 no es operable: el calendario CME marca New Year's Day CERRADO TODO EL DÍA, por lo que no hay formación de área, ruptura ni retroceso en vivo, y los precios son los cierres del 31-12. Además, el contexto de niveles está congelado hace 38.3h (límite 36h), así que no hay dirAVWAP, pendiente LR89, VAH/VAL ni LVN verificados para ES/NQ: por la lógica EduS Pro, sin LVN en el camino NO existe entrada, y no se inventan pivotes. En VOLATILIDAD el último VIX conocido es 17.69 (régimen Baja, +5.17% el 31-12 cerrando en el 15.64% de su rango), pero no cotiza hoy, por lo que la guía de operatividad por régimen no se puede aplicar a una sesión inexistente. El registro de señales del 31-12 tampoco invita a forzar: ES 12 aperturas/12 cierres con win 25.0% y R -0.0, NQ 5/5 con win 40.0% y R 0.11. Conclusión: probabilidad estimada de un setup válido hoy = 0%; reevaluar tendencia y niveles en la reapertura Globex del dom 03-Jan a las 18:00 ET, priorizando el sentido bajista de fondo (ES 20d -1.35%, NQ racha -4d) y solo entrando con LVN confirmado.</div>
+    <div style="font-size:11px;color:#64748b;margin-top:8px">Sin backtesting: la recomendación se basa en la tendencia (dirAVWAP + pendiente LR), las áreas de ruptura (superior/inferior) y la volatilidad del contexto.</div>
+  </div>
+</div>
+
+</div><!-- /#plan -->
+
+<!-- ═══════════ ÁREA 3 · MESA (INTERNO) ═══════════ -->
+<div id="privado" class="report-area">
+<div class="area-title">🔒 Mesa (interno) <span>— correos de fondeo/broker y alertas del log de NT8</span></div>
+
+<div style='margin-bottom:14px'><div style='font-weight:700;margin-bottom:6px'>🏦 Cuentas — fondeadoras &amp; brokers (1 remitentes, últimos 30 días)</div><table style='width:100%'><thead><tr><th>Remitente</th><th>Cat</th><th>Asunto</th></tr></thead><tbody><tr><td><strong>My Funded Futures</strong></td><td>fondeo</td><td>17-12 · Clock&#x27;s Ticking: 15 Days Left to Trade with No Daily Profit Cap</td></tr><tr><td><strong></strong></td><td>fondeo</td><td>14-12 · Up to $100K on Signature this month. No daily profit cap.</td></tr><tr><td><strong></strong></td><td>fondeo</td><td>06-12 · Would you take that trade anyway?</td></tr></tbody></table><div style='font-size:11px;color:var(--text-muted);margin-top:4px'>Antes de operar: revisa avisos de DD/pérdidas, payouts, cambios de reglas o suspensiones.</div></div><div class="alert-strip alert-success" style="border-left:4px solid #16a34a;padding:10px 12px;background:var(--chop-bg);border-radius:8px;margin-bottom:14px">✅ <strong>Log de NT8:</strong> sin alertas relevantes hoy.</div>
+
+</div><!-- /#privado -->
+
+</div><!-- /.container -->
+
+<div class="footer">
+  <span class="brand-ft">Edu<span class="gold">S</span> Trader</span> &middot; DAILY STRATEGIC GAME PLAN &middot; 1 ENE 2027 &middot; 2:24 PM ET &mdash; <span style="opacity:.7">MERCADO ABIERTO</span><br>
+  Este documento es solo para uso interno de la mesa de dinero. No constituye asesoramiento financiero.<br>
+  ES SEP26 &middot; NQ SEP26 &middot; CL AUG26 &middot; GC AUG26
+</div>
+
+</body>
+</html>
